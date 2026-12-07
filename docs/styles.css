@@ -165,3 +165,43 @@ img { display: block; max-width: 100%; }
   .section { padding-block: 18px; }
   .day-list li, .checklist li { break-inside: avoid; }
 }
+
+.character-guide { max-width: 920px; }
+.character-hero { padding-block: clamp(34px, 7vw, 75px) clamp(30px, 5vw, 52px); }
+.character-hero h1 { margin-block: 9px 14px; font-size: clamp(2.35rem, 6.5vw, 4.7rem); letter-spacing: -.065em; }
+.character-hero > p:not(.eyebrow) { color: var(--muted); max-width: 52ch; }
+.site-header a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+.jump-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.jump-links a { display: inline-flex; align-items: center; min-height: 38px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); text-decoration: none; font-size: .88rem; font-weight: 750; }
+.jump-links a:hover { border-color: var(--green); text-decoration: underline; }
+.entry-steps { margin: 0; padding-inline-start: 1.45em; }
+.entry-steps li { padding-inline-start: .35em; padding-block: .35em; }
+.entry-steps li::marker { color: var(--accent); font-weight: 850; }
+.area-links { margin-bottom: 18px; }
+.shop-search { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--white); margin-bottom: 14px; }
+.shop-search label { display: block; margin-bottom: 6px; font-weight: 750; }
+.search-controls { display: flex; gap: 8px; }
+.search-controls input, .search-controls button { min-height: 44px; border: 1px solid var(--green); border-radius: 8px; padding: 8px 12px; font: inherit; }
+.search-controls input { background: white; color: var(--ink); min-width: 0; flex: 1; }
+.search-controls button { background: var(--green); color: var(--white); flex: none; cursor: pointer; }
+.shop-search p, .shop-area > p { margin-top: 7px; color: var(--muted); font-size: .92rem; }
+.shop-area { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 3vw, 24px); margin-top: 12px; scroll-margin-top: 12px; }
+.shop-area h3 { font-size: clamp(1.2rem, 4vw, 1.6rem); }
+.shop-area > .shop-area-meta { color: var(--accent); font-weight: 750; }
+.shop-floor { padding-top: 15px; margin-top: 15px; border-top: 1px solid var(--line); }
+.shop-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 8px 0 0; padding: 0; list-style: none; }
+.shop-list li { overflow-wrap: anywhere; background: var(--paper); border-radius: 6px; padding: 6px 9px; }
+.shop-list a { display: inline-flex; align-items: center; min-height: 26px; }
+.shop-list small { display: block; color: var(--muted); font-size: .8rem; }
+.fares td { white-space: normal; }
+.trip-extras { margin-top: 12px; }
+.character-credit { margin-top: 16px; color: var(--muted); font-size: .9rem; }
+@media (max-width: 540px) {
+  .shop-list { grid-template-columns: 1fr; }
+}
+@media print {
+  .jump-links, .shop-search { display: none !important; }
+  .shop-area[hidden], .shop-floor[hidden] { display: block !important; }
+  .shop-list li[hidden] { display: list-item !important; }
+  .shop-list li { break-inside: avoid; }
+}
