@@ -38,10 +38,19 @@ function filterShops() {
 }
 
 query.addEventListener('input', filterShops);
-reset.addEventListener('click', () => {
+
+function clearShopQuery() {
   query.value = '';
   filterShops();
   query.focus();
+}
+
+reset.addEventListener('click', clearShopQuery);
+query.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.isComposing && query.value) {
+    event.preventDefault();
+    clearShopQuery();
+  }
 });
 for (const area of areas) {
   for (const shortcut of document.querySelectorAll(`a[href="#${area.id}"]`)) {

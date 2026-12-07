@@ -26,3 +26,18 @@ for (const item of document.querySelectorAll('.checklist input[type="checkbox"]'
     savePreference(storageKey, String(item.checked));
   });
 }
+
+// 인쇄할 때 접혀 있는 질문과 답도 함께 나오도록 펼쳤다가 되돌린다.
+const closedDetails = new Set();
+window.addEventListener('beforeprint', () => {
+  for (const item of document.querySelectorAll('details:not([open])')) {
+    closedDetails.add(item);
+    item.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const item of closedDetails) {
+    item.open = false;
+  }
+  closedDetails.clear();
+});
