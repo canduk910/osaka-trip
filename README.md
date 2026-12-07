@@ -8,7 +8,7 @@
 python3 -m http.server 8000 --directory docs
 ```
 
-브라우저에서 http://localhost:8000 을 엽니다. 빌드나 패키지 설치가 필요 없습니다. 선택한 코스와 체크 상태는 사용 중인 브라우저에 저장됩니다.
+브라우저에서 http://localhost:8000 을 엽니다. 빌드나 패키지 설치가 필요 없습니다. 체크리스트 상태는 사용 중인 브라우저에 저장됩니다.
 
 ## GitHub Pages
 

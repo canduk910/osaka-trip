@@ -14,28 +14,6 @@ function savePreference(key, value) {
   }
 }
 
-const routePicker = document.querySelector('.route-picker');
-const routeOptions = [...routePicker.querySelectorAll('input[name="route"]')];
-const savedRouteId = readPreference('route');
-const savedRoute = routeOptions.find(option => option.value === savedRouteId);
-
-if (savedRoute) {
-  savedRoute.checked = true;
-}
-
-function showSelectedRoute() {
-  for (const option of routeOptions) {
-    document.getElementById(option.value).hidden = !option.checked;
-  }
-}
-
-routePicker.addEventListener('change', event => {
-  showSelectedRoute();
-  savePreference('route', event.target.value);
-});
-showSelectedRoute();
-routePicker.hidden = false;
-
 for (const item of document.querySelectorAll('.checklist input[type="checkbox"]')) {
   const storageKey = `check:${item.id}`;
   const saved = readPreference(storageKey);

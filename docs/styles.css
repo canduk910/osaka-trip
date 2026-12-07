@@ -25,17 +25,6 @@ p, small { overflow-wrap: anywhere; }
 img { display: block; max-width: 100%; }
 .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 
-.sr-only, .route-option input {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .skip-link {
   position: fixed;
   z-index: 1;
@@ -95,29 +84,19 @@ img { display: block; max-width: 100%; }
 .section { padding-block: clamp(31px, 5vw, 58px); border-top: 1px solid var(--line); }
 .section-heading { margin-bottom: 22px; }
 .section-heading h2 { font-size: clamp(1.65rem, 4vw, 2.55rem); letter-spacing: -.045em; }
-.section-heading p, .itinerary header p { margin-top: 6px; color: var(--muted); }
-.route-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
-.route-option { position: relative; cursor: pointer; }
-.route-card { display: grid; align-content: start; min-height: 114px; height: 100%; gap: 4px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: var(--white); word-break: keep-all; }
-.route-card strong { color: var(--ink); font-size: 1.16rem; line-height: 1.3; }
-.route-card span { font-size: .83rem; }
-.route-code { color: var(--accent); font-weight: 800; }
-.route-option:hover .route-card { border-color: var(--green); }
-.route-option input:focus-visible + .route-card { outline: 3px solid var(--accent); outline-offset: 3px; }
-.route-option input:checked + .route-card { border-color: var(--green); background: var(--green); color: #e2ebe6; }
-.route-option input:checked + .route-card strong, .route-option input:checked + .route-card .route-code { color: var(--white); }
+.section-heading p { margin-top: 6px; color: var(--muted); }
+.itinerary-nav { margin-bottom: 16px; }
 
-.itinerary { border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 28px); background: var(--white); }
+.itinerary { border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 28px); background: var(--white); scroll-margin-top: 12px; }
 .itinerary + .itinerary { margin-top: 18px; }
-.itinerary[hidden] + .itinerary { margin-top: 0; }
-.itinerary h3 { font-size: 1.45rem; }
+.itinerary h3 { margin-top: 6px; font-size: clamp(1.3rem, 3vw, 1.65rem); }
 .day-list, .checklist { list-style: none; margin: 0; padding: 0; }
 .day-list { margin-top: 16px; }
-.day-list li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding-block: 15px; border-top: 1px solid var(--line); }
-.day-list li:last-child { padding-bottom: 0; }
-.day-list time { align-self: start; color: var(--green); font-variant-numeric: tabular-nums; font-weight: 800; }
-.day-list time span { margin-left: 2px; }
+.day-list li { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 10px 16px; padding-block: 15px; border-top: 1px solid var(--line); }
+.slot { align-self: start; color: var(--green); font-variant-numeric: tabular-nums; font-weight: 800; }
 .day-list p { margin-top: 4px; color: var(--muted); }
+.itinerary-note { border-radius: 8px; padding: 14px; background: var(--paper); }
+.itinerary-note p { margin-top: 5px; color: var(--muted); }
 
 .checklist li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 18px; border-bottom: 1px solid var(--line); padding-block: 16px; }
 .checklist li:first-child { border-top: 1px solid var(--line); }
@@ -143,11 +122,8 @@ img { display: block; max-width: 100%; }
   .site-header { align-items: flex-start; padding-block: 13px; flex-direction: column; gap: 2px; }
   .hero { grid-template-columns: 1fr; }
   .hero-figure { max-width: 520px; }
-  .route-picker { gap: 7px; }
-  .route-card { padding: 9px; min-height: 0; }
-  .route-card strong { font-size: 1rem; }
-  .route-card span { font-size: .75rem; }
-  .day-list li { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+  .day-list li { grid-template-columns: 1fr; gap: 4px; }
+  .slot { font-size: .87rem; }
   .checklist a { margin-left: 31px; }
 }
 @media (max-width: 460px) {
@@ -157,13 +133,11 @@ img { display: block; max-width: 100%; }
 @media print {
   :root { background: white; }
   .shell { width: 100%; }
-  .site-header, .hero-figure, .primary-link, .route-picker, .footer, .skip-link { display: none !important; }
-  .itinerary[hidden] { display: block !important; }
-  .itinerary[hidden] + .itinerary { margin-top: 18px; }
+  .site-header, .hero-figure, .primary-link, .footer, .skip-link { display: none !important; }
   .hero { display: block; padding-block: 16px; }
   .hero h1 { font-size: 2.25rem; }
   .section { padding-block: 18px; }
-  .day-list li, .checklist li { break-inside: avoid; }
+  .day-list li, .itinerary-note, .checklist li { break-inside: avoid; }
 }
 
 .character-guide { max-width: 920px; }

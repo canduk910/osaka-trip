@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="초등 저학년과 떠나는 오사카 3박 4일. 여행 코스와 예약 일정을 비교하고, 우메다·신사이바시·난바 캐릭터 가게 68곳을 찾아보세요.">
+  <meta name="description" content="초등 저학년과 떠나는 오사카 3박 4일. 난바에서 출발하는 4일 일정, 2월 2일 USJ, 아이와 갈 식당과 공항 교통을 확인하세요.">
   <meta name="theme-color" content="#f7f4eb">
   <title>오사카 겨울 가족여행</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
@@ -18,7 +18,7 @@
       <a href="#routes">여행 코스</a>
       <a href="./characters.html">캐릭터 가게</a>
       <a href="#checklist">준비하기</a>
-      <a href="#practical">현지 정보</a>
+      <a href="#practical">교통·비용</a>
     </nav>
   </header>
   <main id="main">
@@ -26,8 +26,8 @@
       <div class="hero-copy">
         <p class="eyebrow"><time datetime="2027-01-31">2027.01.31</time> <span aria-hidden="true">—</span> <time datetime="2027-02-03">02.03</time> <span class="hero-duration">3박 4일</span></p>
         <h1 id="title">오사카 겨울<br>가족여행<span>.</span></h1>
-        <p class="hero-intro">초등학교 1학년과 함께하는 오사카. 마리오의 세계, 손으로 만드는 컵라면, 눈썰매 중 아이가 가장 기대하는 하루부터 골라보세요.</p>
-        <a class="primary-link" href="#routes">여행 코스 보기 <span aria-hidden="true">↘</span></a>
+        <p class="hero-intro">초등학교 1학년과 함께하는 오사카. 신사이바시 포켓몬센터, 이케다 컵누들 만들기, 2월 2일 유니버설 스튜디오 재팬을 난바 숙소에서 오가는 4일 일정이에요.</p>
+        <a class="primary-link" href="#routes">날짜별 일정 보기 <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="hero-figure">
         <img src="./assets/osaka-castle.webp" alt="겨울 아침, 해자 너머로 보이는 오사카성" width="1450" height="967" fetchpriority="high">
@@ -35,94 +35,103 @@
       </figure>
     </section>
 
-    <section class="shell section routes" id="routes" aria-labelledby="routes-title">
+    <section class="shell section" id="routes" aria-labelledby="routes-title">
       <div class="section-heading">
-        <h2 id="routes-title">우리 가족의 여행 코스</h2>
-        <p>월·화 이틀을 중심으로 짜고, 첫날과 마지막 날은 한 곳만 들러도 충분해요.</p>
+        <h2 id="routes-title">3박 4일 상세 일정</h2>
+        <p>난바 숙소를 기준으로 짰어요. 2월 2일 USJ는 확정이고, 표에 적힌 이동·식사 시각은 가족 일정의 목표예요.</p>
       </div>
+      <nav class="jump-links itinerary-nav" aria-label="날짜별 일정">
+        <a href="#day-1">1/31 일 · 도착</a>
+        <a href="#day-2">2/1 월 · 이케다</a>
+        <a href="#day-3">2/2 화 · USJ</a>
+        <a href="#day-4">2/3 수 · 귀국</a>
+      </nav>
 
-      <fieldset class="route-picker" hidden>
-        <legend class="sr-only">여행 코스 선택</legend>
-        <label class="route-option">
-          <input type="radio" name="route" value="route-a" aria-controls="route-a" checked>
-          <span class="route-card"><span class="route-code">A안 · 난바</span><strong>마리오와 포켓몬</strong><span>USJ · 닌텐도 뮤지엄</span></span>
-        </label>
-        <label class="route-option">
-          <input type="radio" name="route" value="route-b" aria-controls="route-b">
-          <span class="route-card"><span class="route-code">B안 · 난바</span><strong>실내 체험</strong><span>수족관 · 컵누들 만들기</span></span>
-        </label>
-        <label class="route-option">
-          <input type="radio" name="route" value="route-c" aria-controls="route-c">
-          <span class="route-card"><span class="route-code">C안 · 우메다</span><strong>눈썰매와 빛 축제</strong><span>고베 · 교토</span></span>
-        </label>
-      </fieldset>
-
-      <article class="itinerary" id="route-a" aria-labelledby="route-a-title">
-        <header><h3 id="route-a-title">마리오와 포켓몬</h3><p>마리오가 첫 번째라면 이 코스. 월요일만 뮤지엄 추첨 결과에 맞춰 바꿔요.</p></header>
+      <article class="itinerary" id="day-1" aria-labelledby="day-1-title">
+        <header><p class="eyebrow"><time datetime="2027-01-31">1월 31일 일요일</time></p><h3 id="day-1-title">난바 도착, 포켓몬센터와 도톤보리</h3></header>
         <ol class="day-list">
-          <li><time datetime="2027-01-31">1/31 <span>일</span></time><div><h4>포켓몬센터 DX와 도톤보리</h4><p>난바에 짐을 맡기고 신사이바시 다이마루 본관 9F로 가요. 카페는 예약했을 때 들러요. 체력이 남으면 <a href="./characters.html#shinsaibashi">옆 파르코 6F</a>의 짱구·레고·지브리나 난바 쪽 덴덴타운에서 한 곳을 골라요.</p></div></li>
-          <li><time datetime="2027-02-01">2/1 <span>월</span></time><div><h4>닌텐도 뮤지엄 또는 컵누들 뮤지엄</h4><p>당첨이면 우지에서 뮤지엄과 점심. 여유가 있으면 뵤도인도 들러요. 좌석을 못 구했다면 이케다에서 컵라면을 꾸미거나, 기차를 좋아하면 교토 철도박물관을 골라요. 오사카 안에서 쉬엄쉬엄 보내고 싶다면 <a href="./characters.html#south">루쿠아 사우스 13F</a>도 대안이에요.</p></div></li>
-          <li><time datetime="2027-02-02">2/2 <span>화</span></time><div><h4>유니버설 스튜디오 재팬</h4><p>슈퍼 닌텐도 월드 구역 입장을 먼저 챙기고, 가장 타고 싶은 놀이기구부터. 앉아서 쉬는 점심 시간을 남겨요.</p></div></li>
-          <li><time datetime="2027-02-03">2/3 <span>수</span></time><div><h4>세츠분 또는 난바에서 짧은 오전</h4><p>스미요시 타이샤 의식이 오전에 맞으면 들러요. 점심 뒤에는 짐을 찾아 공항으로 이동해요.</p></div></li>
+          <li><span class="slot">13:00~14:30</span><div><h4>난바에 짐을 맡기고 늦은 점심</h4><p>입국·수하물 수령 후 간사이공항역에서 공항급행(약 45분)이나 전석 지정 라피트(최단 34분)로 난카이 난바까지 가요. 제2터미널로 도착하면 공항역까지 무료 셔틀이 먼저예요. 짐을 맡긴 뒤 역과 연결된 난바CITY에서 먹어요.</p></div></li>
+          <li><span class="slot">15:00~16:30</span><div><h4>포켓몬센터 오사카 DX</h4><p>미도스지선 난바 → 신사이바시 한 정거장 또는 도보 약 15~20분. 다이마루 신사이바시 본관 9층이 목적지예요. 카페를 잡았다면 16시 이후가 여유롭고, 피곤하면 9층만 보고 나와요. 여유가 있을 때만 <a href="./characters.html#shinsaibashi">옆 파르코 6층</a>에서 짱구·레고·지브리 중 한 곳을 골라요.</p></div></li>
+          <li><span class="slot">17:00~19:00</span><div><h4>도톤보리 이른 저녁과 글리코 간판</h4><p>신사이바시에서 에비스바시 쪽으로 걸어 내려와요. 따뜻한 저녁을 먹고 사진을 찍은 뒤 숙소로 돌아가면 첫날 동선이 한 방향으로 끝나요.</p></div></li>
         </ol>
+        <div class="itinerary-note"><h4>이날 식사</h4><p><strong>점심</strong> 난바CITY 본관 B1층 <a href="https://nambacity.com/shopresearch/392">사치후쿠야 카페</a>의 어린이 함박 또는 남관 1층 <a href="https://nambacity.com/shopresearch/646">시로키츠네</a>의 우동. <strong>저녁</strong> <a href="https://www.d-imai.com/shops/honten/">도톤보리 이마이 본점</a>의 키츠네우동(공식 메뉴 930엔). 오코노미야키가 당기면 <a href="https://shop.chibo.com/detail/28/">치보 도톤보리 빌딩점</a>, 짧게 먹고 쉬고 싶으면 <a href="https://www.551horai.co.jp/shop/list/13/">551 호라이 본점</a> 부타만·슈마이 포장도 좋아요.</p></div>
       </article>
 
-      <article class="itinerary" id="route-b" aria-labelledby="route-b-title">
-        <header><h3 id="route-b-title">실내 체험</h3><p>수족관, 만들기, 놀이를 하루에 하나씩. 날씨에 따라 오후를 조절하기 쉬워요.</p></header>
+      <article class="itinerary" id="day-2" aria-labelledby="day-2-title">
+        <header><p class="eyebrow"><time datetime="2027-02-01">2월 1일 월요일</time></p><h3 id="day-2-title">이케다에서 컵누들 만들기</h3></header>
         <ol class="day-list">
-          <li><time datetime="2027-01-31">1/31 <span>일</span></time><div><h4>가이유칸 수족관</h4><p>난바에 짐을 맡기고 덴포잔으로. 고래상어를 보고, 날씨와 체력이 맞으면 대관람차를 추가해요.</p></div></li>
-          <li><time datetime="2027-02-01">2/1 <span>월</span></time><div><h4>이케다에서 나만의 컵누들 만들기</h4><p>입장 직후 정리권을 받아요. 오후에는 쉬거나, 환승할 여유가 있으면 EXPOCITY의 니프레루 한 곳을 골라요.</p></div></li>
-          <li><time datetime="2027-02-02">2/2 <span>화</span></time><div><h4>키즈플라자 오사카</h4><p>직접 놀고 체험한 뒤 덴진바시스지에서 점심. 맑으면 덴노지 동물원, 비가 오면 시립과학관 전시를 오후 후보로 둬요.</p></div></li>
-          <li><time datetime="2027-02-03">2/3 <span>수</span></time><div><h4>세츠분 또는 난바에서 짧은 오전</h4><p>스미요시 타이샤 의식이 오전에 맞으면 들러요. 시간이 빠듯하면 숙소 근처에서 에호마키를 맛봐요.</p></div></li>
+          <li><span class="slot">09:00~10:00</span><div><h4>난바 → 우메다 → 한큐 이케다</h4><p>미도스지선 난바 → 우메다에서 내려 <strong>한큐 오사카우메다</strong> 표지판을 따라가요. 한큐 다카라즈카선 이케다 정차 급행으로 약 20분, 이케다역 마스미초 방면 출구에서 도보 약 5분이에요. 숙소부터 50~60분을 잡아요.</p></div></li>
+          <li><span class="slot">10:00~12:00</span><div><h4>마이컵누들 또는 예약한 하트 치킨라멘</h4><p>입장 무료. 마이컵누들은 입장 직후 당일 정리권을 받고 컵당 500엔이며 체험은 약 45분이에요. 치킨라멘은 약 70분, 2명 이상 예약이 필요하고 초1 아이는 중학생 이상과 한 조로 참여해요. 1/30~2/28에는 하트 모양을 만들어요. 예약을 골랐다면 10:50 회차가 이 동선에 잘 맞아요.</p></div></li>
+          <li><span class="slot">12:30~15:00</span><div><h4>우메다에서 점심, 난바에서 휴식</h4><p>한큐로 우메다에 돌아와 점심을 먹고 14~15시에 숙소 복귀를 목표로 해요. 아이가 더 보고 싶고 입장 시간이 맞으면 <a href="./characters.html#south">루쿠아 사우스 13층</a>에서 닌텐도 오사카 또는 토미카 한 곳만. 정리권을 기다려야 하면 바로 돌아가요. 이케다 이동을 줄이고 싶으면 오전 전체를 <a href="https://www.kidsplaza.or.jp/info/">키즈플라자</a>로 바꿀 수 있어요.</p></div></li>
         </ol>
+        <div class="itinerary-note"><h4>이날 식사</h4><p><strong>점심</strong> 루쿠아 B2층 <a href="https://www.lucua.jp/shopguide/id856.html">북극성</a> 어린이 오므라이스. 우메다에서 줄이 길면 <a href="https://www.lucua.jp/shopguide/restaurant.html">같은 층 푸드홀</a>이나 난바 숙소 근처에서 먹어요. <strong>17:30 저녁</strong> 난바CITY 본관 B1층 <a href="https://nambacity.com/shopresearch/389">돈카츠 KYK</a> 어린이 런치 또는 사치후쿠야 정식.</p></div>
+        <div class="source-links"><a href="https://www.cupnoodles-museum.jp/en/osaka_ikeda/guide/access/">이케다 교통 ↗</a><a href="https://www.cupnoodles-museum.jp/en/osaka_ikeda/attractions/mc-factory/">마이컵누들 ↗</a><a href="https://www.cupnoodles-museum.jp/en/osaka_ikeda/news/">하트 라멘 공지 ↗</a><a href="https://www.cupnoodles-museum.jp/reservation/osaka_ikeda/?lang=en">치킨라멘 예약 ↗</a></div>
       </article>
 
-      <article class="itinerary" id="route-c" aria-labelledby="route-c-title">
-        <header><h3 id="route-c-title">눈썰매와 빛 축제</h3><p>눈놀이를 특히 좋아할 때. 고베와 교토를 오가는 만큼 이동과 휴식 시간을 넉넉히 잡아요.</p></header>
+      <article class="itinerary" id="day-3" aria-labelledby="day-3-title">
+        <header><p class="eyebrow"><time datetime="2027-02-02">2월 2일 화요일</time></p><h3 id="day-3-title">USJ · 슈퍼 닌텐도 월드</h3></header>
         <ol class="day-list">
-          <li><time datetime="2027-01-31">1/31 <span>일</span></time><div><h4>오사카성 또는 도톤보리</h4><p>우메다에 짐을 맡기고 한 곳만 골라요. 매화는 여행 직전 개화 상황을 확인해요.</p></div></li>
-          <li><time datetime="2027-02-01">2/1 <span>월</span></time><div><h4>롯코산 눈썰매와 고베 루미나리에</h4><p>오전에는 스노랜드, 하산 후에는 실내에서 이른 저녁. 해가 지면 루미나리에 한 구역만 보고 오사카로 돌아와요.</p></div></li>
-          <li><time datetime="2027-02-02">2/2 <span>화</span></time><div><h4>교토 철도박물관</h4><p>신칸센과 증기기관차를 보고 점심을 먹어요. 운전 시뮬레이터는 사전 구매가 필요하고, 후시미이나리는 여유가 있으면 도리이 초입만 걸어요.</p></div></li>
-          <li><time datetime="2027-02-03">2/3 <span>수</span></time><div><h4>우메다에서 기념품 구경</h4><p><a href="./characters.html#south">루쿠아 사우스 13F</a>의 닌텐도나 포켓몬센터는 10시 개점이에요. <a href="./characters.html#entry">정리권</a> 때문에 입장이 늦어지면 <a href="./characters.html#umeda">루쿠아 8F의 지브리·미피</a>로 바꾸고, 짐을 찾아 오사카역에서 공항으로 가요.</p></div></li>
+          <li><span class="slot">07:35~08:30</span><div><h4>난바 출발, 게이트 도착</h4><p>아침은 전날 숙소 근처에서 사두면 편해요. <strong>한신 오사카난바</strong> → 니시쿠조 → JR 유메사키선 유니버설시티. 개장 09:00을 가정해 07:35~07:45 숙소 출발, 08:15~08:30 게이트 도착을 목표로 해요. 2/2 공식 운영 시간은 12/7 확인 시 미공개였으니 공지 후 이 시간대를 조정하세요.</p></div></li>
+          <li><span class="slot">입장 직후</span><div><h4>슈퍼 닌텐도 월드 입장 시간부터 확보</h4><p>방문일을 지정한 스튜디오 패스는 파크 입장권이에요. 구역 입장 확약이 포함된 사전권·익스프레스 패스를 샀다면 지정 시간에 맞추고, 없으면 입장 직후 공식 앱에서 가족 QR을 묶어 구역 정리권을 확인해요. 사전권이 있다면 포함 놀이기구와 시간도 확인해요.</p></div></li>
+          <li><span class="slot">예약 시간</span><div><h4>마리오카트와 요시부터, 동키콩은 체력에 맞춰</h4><p>보호자 동반 시 <strong>마리오카트·동키콩 107cm, 요시 92cm</strong> 이상이에요. 92~106cm면 요시와 구역 구경, 92cm 미만이면 구역 산책·사진·숍으로 짜요. 마리오카트와 동키콩을 둘 다 원하는 경우에도 가장 기대하는 하나를 먼저 타요. 구역 입장이 늦게 잡히면 원더랜드를 먼저 돌아요.</p></div></li>
+          <li><span class="slot">11:00~14:00</span><div><h4>이른 점심과 실내 휴식</h4><p>닌텐도 월드 입장 시간에 맞춰 점심을 앞뒤로 조정하고, 13시 전후에 실내에서 앉아 쉬어요. 비나 바람이 강하면 당일 앱에서 야외 라이드 운영을 보고 실내 식사와 쇼·숍으로 시간을 돌려요.</p></div></li>
+          <li><span class="slot">15:00~18:00</span><div><h4>원더랜드 또는 미니언, 저녁 전에 퇴장</h4><p>오후에는 아이가 원하는 구역 하나만 골라요. 17~18시 퇴장 후 시티워크에서 먹거나, 많이 지쳤다면 바로 난바로 돌아와요. 일반 1일권은 중간에 나갔다 돌아오는 식사 동선으로 짜지 마세요.</p></div></li>
         </ol>
+        <div class="itinerary-note"><h4>이날 식사</h4><p><strong>점심</strong> <a href="https://www.usj.co.jp/web/en/us/restaurants/kinopios-cafe">키노피오 카페</a>의 11세 이하용 어린이 세트(공식 메뉴 1,800엔). 입점 접수 방식과 시간은 방문일 안내를 확인해요. 시간이 맞지 않으면 원더랜드 <a href="https://www.usj.co.jp/web/en/us/restaurants/snoopys-backlot-cafe">스누피 백롯 카페</a>의 볼로네제 파스타를 나눠 먹어요. 스누피 키즈밀은 6세 이하용이에요. <strong>저녁</strong> 시티워크 5층 <a href="https://ucw.jp/restaurant/detail/4/">시노부안</a>의 우동·덮밥 또는 같은 층 <a href="https://ucw.jp/restaurant/detail/8/">후게츠 USA</a> 오코노미야키.</p></div>
+        <div class="source-links"><a href="https://www.usj.co.jp/web/ja/jp/park-guide/schedule/park-hour">운영 시간 ↗</a><a href="https://www.usj.co.jp/web/en/us/park-guide/schedule/attraction-closure">휴지 시설 ↗</a><a href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket">구역 정리권 ↗</a><a href="https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction">키 제한 ↗</a><a href="https://www.usj.co.jp/web/en/us/service-guide/park-entry">파크 입장 규정 ↗</a></div>
+      </article>
+
+      <article class="itinerary" id="day-4" aria-labelledby="day-4-title">
+        <header><p class="eyebrow"><time datetime="2027-02-03">2월 3일 수요일</time></p><h3 id="day-4-title">세츠분 또는 난바, 간사이공항</h3></header>
+        <ol class="day-list">
+          <li><span class="slot">09:30~12:00</span><div><h4>짐 맡기기, 오전 행사 시간이 맞으면 신사 방문</h4><p>체크아웃 후 짐을 맡겨요. 스미요시 타이샤 활쏘기 의식이 오전에 열려 11:30까지 끝난다는 안내가 있을 때만 방문해요. 난카이 난바에서 <strong>보통열차</strong>로 스미요시타이샤역까지 약 10분. 12시 전후 난바 복귀가 어렵거나 행사 시각이 미확정이면 난바에서 기념품과 에호마키를 골라요.</p></div></li>
+          <li><span class="slot">12:00~13:20</span><div><h4>점심과 짐 회수</h4><p>난바역 근처에서 먹고 13:15~13:20에 짐 회수를 목표로 해요. 항공사 출발 터미널과 열차·버스 운행을 다시 확인하세요.</p></div></li>
+          <li><span class="slot">13:35~15:10</span><div><h4>탑승 터미널까지 이동</h4><p><strong>제2터미널 또는 미확정</strong>이면 난카이 난바 13:35 라피트(공항역 14:12, 이후 셔틀)나 OCAT 13:40 직행버스(제2터미널 14:39 예정)를 우선 검토해요. <strong>제1터미널 확정</strong>이면 14:05 라피트(공항역 14:41)도 후보예요. 현재 평일 시간표 예시이므로 여행일 운행을 확인하세요. 목표는 15:10까지 출발 터미널에 도착하는 거예요.</p></div></li>
+        </ol>
+        <div class="itinerary-note"><h4>이날 식사</h4><p><strong>점심</strong> 난바CITY <a href="https://nambacity.com/shopresearch/646">시로키츠네</a> 우동 또는 <a href="https://nambacity.com/shopresearch/392">사치후쿠야</a> 정식. 도톤보리 이마이 본점은 수요일 정기휴무예요. <strong>공항에서 배고프면</strong> 제2터미널 보안검색 전 <a href="https://www.kansai-airport.or.jp/en/dine/d083">코코스</a>는 수속 여유가 있을 때, 제1터미널은 <a href="https://www.kansai-airport.or.jp/en/shop-and-dine/dine">국제선 보안검색 후 식당</a>을 확인해요.</p></div>
+        <div class="source-links"><a href="https://sumiyoshitaisha.net/events/annualevents/02.html">스미요시 타이샤 행사 ↗</a><a href="https://www.nankai.co.jp/en_railway/access-timetable">난카이 시간표 ↗</a><a href="https://www.kate.co.jp/en/timetable/detail/OC">OCAT 버스 ↗</a><a href="https://www.kansai-airport.or.jp/en/faq/1101">제2터미널 셔틀 ↗</a></div>
       </article>
     </section>
 
     <section class="shell section" id="checklist" aria-labelledby="checklist-title">
       <div class="section-heading">
         <h2 id="checklist-title">출발 전 체크리스트</h2>
-        <p>예약과 운영 정보는 2026년 12월 3일 기준이에요.</p>
+        <p>공식 정보 2026년 12월 7일 확인. 선택 항목은 이용할 때만 확인하세요.</p>
       </div>
       <ul class="checklist">
-        <li><label><input type="checkbox" id="museum"><span><strong>닌텐도 뮤지엄 당첨·결제 확인</strong><small>2월분 응모자 기준 12/1 결과 발표, 당첨 시 12/7 23:59 결제 마감. 관람객 전원 여권 원본과 QR 티켓 준비.</small></span></label><a href="https://museum.nintendo.com/en/guide/visit-flow/index.html">공식 예매 안내 <span aria-hidden="true">↗</span></a></li>
-        <li><label><input type="checkbox" id="cafe"><span><strong>포켓몬 카페 오사카 좌석 확인</strong><small>1/31분은 12/1 18:00에 오픈. 도착일은 16시 이후가 여유롭고, 2월분 접수는 별도 공지.</small></span></label><a href="https://www.pokemon-cafe.jp/ko/cafe/news/261124_3490.html">공식 예약 공지 <span aria-hidden="true">↗</span></a></li>
-        <li><label><input type="checkbox" id="usj"><span><strong>USJ 방문일과 놀이기구 키 기준 확인</strong><small>보호자 동반 시 마리오카트·동키콩 107cm, 요시 86cm 이상. 구역 사전 입장권 또는 당일 앱 정리권 확인.</small></span></label><a href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket">USJ 구역 입장 안내 <span aria-hidden="true">↗</span></a></li>
-        <li><label><input type="checkbox" id="lucua-entry"><span><strong>우메다 쇼핑을 한다면 루쿠아 정리권 확인</strong><small>방문 전날과 당일 아침에 10~13F 공용 입장과 닌텐도·포켓몬센터 등 매장별 안내를 확인.</small></span></label><a href="./characters.html#entry">정리권 받는 법 <span aria-hidden="true">↗</span></a></li>
-        <li><label><input type="checkbox" id="airport"><span><strong>공항으로 갈 열차와 출발 터미널 확인</strong><small>짐 찾는 시간과 제2터미널 셔틀까지 계산하고 항공사의 체크인 안내를 확인.</small></span></label><a href="https://www.kansai-airport.or.jp/en/faq/1101">공항 셔틀 안내 <span aria-hidden="true">↗</span></a></li>
+        <li><label><input type="checkbox" id="usj"><span><strong>2월 2일 날짜 지정 스튜디오 패스와 아이 키 확인</strong><small>마리오카트·동키콩은 보호자 동반 107cm, 요시는 92cm 이상.</small></span></label><a href="https://www.usj.co.jp/web/en/us/tickets">USJ 공식 입장권 ↗</a></li>
+        <li><label><input type="checkbox" id="usj-entry"><span><strong>USJ 운영시간과 닌텐도 월드 입장 방식 확인</strong><small>QR을 공식 앱에 등록. 사전권이 없으면 당일 구역 정리권 확인.</small></span></label><a href="#day-3">USJ 당일 동선 ↗</a></li>
+        <li><label><input type="checkbox" id="cafe"><span><strong>포켓몬 카페를 원하면 1월 31일 좌석 확인</strong><small>1월분 예약은 이미 열렸어요. 도착일에는 16시 이후를 권장해요.</small></span></label><a href="https://www.pokemon-cafe.jp/ko/cafe/news/261124_3490.html">예약 공지 ↗</a></li>
+        <li><label><input type="checkbox" id="ikeda"><span><strong>이케다 체험 고르기</strong><small>마이컵누들은 당일 정리권. 하트 치킨라멘은 2명 이상 사전 예약.</small></span></label><a href="#day-2">체험과 예약 ↗</a></li>
+        <li><label><input type="checkbox" id="lucua-entry"><span><strong>우메다에 들르면 루쿠아 정리권 확인</strong><small>건물 공용권과 매장 정리권은 각각 확인하세요.</small></span></label><a href="./characters.html#entry">정리권 안내 ↗</a></li>
+        <li><label><input type="checkbox" id="airport"><span><strong>귀국편 터미널, 짐 보관, 공항행 교통 확인</strong><small>제2터미널이면 공항역에서 셔틀 시간까지 더해요.</small></span></label><a href="#day-4">귀국일 이동 ↗</a></li>
       </ul>
     </section>
 
     <section class="shell section practical" id="practical" aria-labelledby="practical-title">
-      <div class="section-heading"><h2 id="practical-title">현지에서 확인할 것</h2></div>
-      <div class="info-grid">
-        <article><h3>요일별 휴관</h3><p>월요일은 덴노지 동물원과 오사카 시립과학관, 화요일은 닌텐도 뮤지엄과 컵누들 뮤지엄, 수요일은 교토 철도박물관이 정기휴관이에요. 키즈플라자는 둘째·셋째 월요일이 정기휴관이에요.</p><div class="source-links"><a href="https://www.kidsplaza.or.jp/info/">키즈플라자 ↗</a><a href="https://www.kyotorailwaymuseum.jp/en/">철도박물관 ↗</a></div></article>
-        <article><h3>만들기 체험</h3><p>마이컵누들은 당일 정리권, 컵당 500엔. 치킨라멘 만들기는 예약이 필요하고 초등 1~3학년은 중학생 이상과 한 조로 참여해요.</p><div class="source-links"><a href="https://www.cupnoodles-museum.jp/en/osaka_ikeda/attractions/mc-factory/">마이컵누들 ↗</a><a href="https://www.cupnoodles-museum.jp/en/osaka_ikeda/attractions/cr-factory/">치킨라멘 ↗</a></div></article>
-        <article><h3>겨울 행사</h3><p>루미나리에는 1/29~2/7 해 질 무렵부터 21:30까지. 메리켄 파크 유료 구역은 평일 사전권 성인 500엔, 보호자 동반 초등생은 무료예요. 가이유칸 시즌 조명은 방문 전인 1/12 종료 예정이에요.</p><div class="source-links"><a href="https://kobe-luminarie.jp/ticket/">루미나리에 ↗</a><a href="https://www.kaiyukan.com/press/261110_kaiyukan_illumination_2026.pdf#page=2">가이유칸 조명 ↗</a></div></article>
-        <article><h3>마지막 날 세츠분</h3><p>2027년 세츠분은 2/3. 스미요시 타이샤는 활쏘기 의식을 안내하고 있어요. 오전 관람 여부는 행사 시각과 공항 이동 시간을 보고 정해요.</p><div class="source-links"><a href="https://sumiyoshitaisha.net/events/annualevents/02.html">신사 행사 ↗</a><a href="https://www.nankai.co.jp/en_railway/access-fromkix">난카이 열차 ↗</a></div></article>
-      </div>
-      <details class="budget">
-        <summary>핵심 입장료 비교</summary>
+      <div class="section-heading"><h2 id="practical-title">교통과 여행 비용</h2><p>공항과 시내 이동의 편도 운임이에요. 소요 시간에는 환승과 걷기를 따로 더하세요.</p></div>
+      <div class="budget fares">
         <table>
-          <caption>교통·식사·선택 체험 별도</caption>
-          <thead><tr><th scope="col">포함 항목</th><th scope="col">성인 1명 + 초등생</th><th scope="col">성인 2명 + 초등생</th></tr></thead>
+          <caption>난바 숙소 기준, 성인·초등학생 편도</caption>
+          <thead><tr><th scope="col">구간</th><th scope="col">성인</th><th scope="col">초등학생</th></tr></thead>
           <tbody>
-            <tr><th scope="row">A · 닌텐도 뮤지엄</th><td>4,400엔</td><td>7,700엔</td></tr>
-            <tr><th scope="row">B · 키즈플라자 + 컵누들 1개</th><td>2,800엔</td><td>4,300엔</td></tr>
-            <tr><th scope="row">C · 롯코산 + 철도박물관</th><td>6,200엔</td><td>10,500엔</td></tr>
+            <tr><th scope="row">간사이공항 ↔ 난카이 난바 · 공항급행</th><td>970엔</td><td>490엔</td></tr>
+            <tr><th scope="row">간사이공항 ↔ 난카이 난바 · 라피트 보통석</th><td>1,670엔</td><td>840엔</td></tr>
+            <tr><th scope="row">간사이공항 ↔ 난바 OCAT · 리무진</th><td>1,400엔</td><td>700엔</td></tr>
+            <tr><th scope="row">난바 ↔ 신사이바시 · 미도스지선</th><td>190엔</td><td>100엔</td></tr>
+            <tr><th scope="row">난바 ↔ 이케다 · 미도스지선과 한큐</th><td>520엔</td><td>260엔</td></tr>
+            <tr><th scope="row">오사카난바 ↔ 유니버설시티 · 한신과 JR</th><td>400엔</td><td>200엔</td></tr>
+            <tr><th scope="row">난카이 난바 ↔ 스미요시타이샤 · 보통</th><td>240엔</td><td>120엔</td></tr>
           </tbody>
         </table>
-        <p><a href="https://www.usj.co.jp/web/ja/jp/tickets/buy/price-calendar">USJ</a>와 <a href="https://www.kaiyukan.com/info/ticket/kaiyukan/">가이유칸</a>은 날짜별 요금을 확인하세요. <a href="https://www.rokkosan.com/ski/lang/?lang=en">롯코산 눈썰매 대여</a>는 1대 500엔입니다.</p>
-      </details>
+        <div class="source-links"><a href="https://www.nankai.co.jp/traffic/express/rapit.html">난카이 ↗</a><a href="https://subway.osakametro.co.jp/guide/fare/fare/price.php">오사카 메트로 ↗</a><a href="https://www.hankyu.co.jp/ticket/index.html">한큐 ↗</a><a href="https://www.hanshin.co.jp/ticket/">한신 ↗</a><a href="https://www.usj.co.jp/web/en/us/access/train">USJ 철도 안내 ↗</a></div>
+      </div>
+      <div class="info-grid trip-extras">
+        <article><h3>초등학생 교통카드</h3><p>실물 어린이 ICOCA는 JR 서일본 창구에서 아이 여권을 보여주고 현금 2,000엔으로 발급해요. 500엔은 보증금이고 1,500엔이 충전돼요. 창구가 붐비면 난카이 어린이 승차권을 먼저 사고 여행 중에 발급하거나 매번 어린이 표를 사도 돼요.</p><div class="source-links"><a href="https://www.jr-odekake.net/icoca/purchase/icoca.html">어린이 ICOCA ↗</a></div></article>
+        <article><h3>난바역 이름과 공항 대안</h3><p>공항은 <strong>난카이 난바</strong>, USJ는 한신 <strong>오사카난바</strong>가 출발점이에요. 난카이선이 지연되면 JR 난바 옆 <strong>OCAT 리무진</strong>의 좌석·도로 상황을 확인하고, 버스도 어려우면 덴노지 경유 JR을 확인하세요.</p><div class="source-links"><a href="https://www.nankai.co.jp/en_railway/traffic/station/namba.html">난카이 난바역 ↗</a><a href="https://www.kate.co.jp/en/timetable/detail/OC">OCAT 시간표 ↗</a><a href="https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/">JR 하루카 ↗</a></div></article>
+        <article><h3>가족 예산을 잡을 때</h3><p>공항급행과 표의 도시 구간을 모두 왕복하고 스미요시에 들르면 대략 성인 4,640엔, 초등학생 2,340엔이에요. <strong>성인 1명+아이 1명 6,980엔</strong>, <strong>성인 2명+아이 1명 11,620엔</strong>이 교통 기준이며 식사, ICOCA 보증금, 라피트 차액은 별도예요. 마이컵누들은 500엔/개, 치킨라멘은 성인 1,200엔·초등생 600엔이에요. USJ 입장권과 선택 익스프레스는 날짜·상품별로 합산해요.</p><div class="source-links"><a href="https://www.usj.co.jp/web/ja/jp/tickets/buy/price-calendar">USJ 가격 달력 ↗</a><a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass">익스프레스 패스 ↗</a></div></article>
+        <article><h3>식당 줄이 길 때</h3><p>일요일 저녁 도톤보리와 USJ 점심은 앞당겨요. 대기가 25분을 넘으면 당일 일정의 대안 식당으로 옮겨요. 식당 링크는 공식 매장·시설 안내이며 여행 직전에 영업시간과 휴무를 확인하세요.</p><div class="source-links"><a href="https://nambacity.com/papamama/food01.html">난바CITY 어린이 메뉴 ↗</a><a href="https://usjfoodallergy.usj.co.jp/en/search_restaurant">USJ 음식 알레르기 안내 ↗</a></div></article>
+      </div>
     </section>
   </main>
   <footer class="shell footer"><p>오사카 겨울 가족여행</p><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></footer>
