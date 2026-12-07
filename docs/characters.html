@@ -2,25 +2,28 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="우메다, 신사이바시, 난바의 캐릭터 숍 68곳과 가족 쇼핑 동선, 루쿠아 사우스 정리권, 오사카 교통 안내.">
-  <meta name="theme-color" content="#eef2f5">
+  <meta name="theme-color" content="#f2f4f7">
   <title>오사카 캐릭터 가게 · 오사카 겨울 가족여행</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./guide.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261208">
+  <script src="./guide.js?v=20261208" defer></script>
   <script src="./characters.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header class="shell site-header" id="top">
-    <a class="wordmark" href="./">오사카 가족여행 <span>2027 겨울</span></a>
-    <nav class="site-nav" aria-label="가이드 메뉴">
-      <a href="./#overview">일정</a>
-      <a href="./characters.html" aria-current="page">캐릭터 가게</a>
-      <a href="./#checklist">준비</a>
-      <a href="./#practical">교통·비용</a>
-    </nav>
+  <header class="app-bar" id="top">
+    <div class="shell app-bar-inner">
+      <a class="wordmark" href="./">오사카 가족여행 <span>2027 겨울</span></a>
+      <nav class="tabbar" aria-label="주 메뉴">
+        <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>홈</span></a>
+        <a href="./itinerary.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>일정</span></a>
+        <a href="./transport.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.5" cy="13.8" r=".6"/><circle cx="14.5" cy="13.8" r=".6"/></svg><span>교통</span></a>
+        <a href="./checklist.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>준비</span></a>
+        <a href="./characters.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M9 14.2c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><circle cx="9.3" cy="10.3" r=".7"/><circle cx="14.7" cy="10.3" r=".7"/></svg><span>캐릭터</span></a>
+      </nav>
+    </div>
   </header>
   <main id="main" class="shell character-guide">
     <header class="character-hero">
@@ -39,8 +42,8 @@
     <section class="section" id="family" aria-labelledby="family-title">
       <div class="section-heading"><h2 id="family-title">우리 여행에 넣는다면</h2></div>
       <div class="info-grid">
-        <article><h3>1/31 일요일 · 신사이바시 → 난바</h3><p>다이마루 본관 9F 포켓몬센터 DX에 먼저 가요. 여유가 있으면 바로 옆 파르코 6F에서 짱구·레고·지브리 중 한 곳을 골라 도톤보리로 이동해요. 카페 좌석은 예약이 필요해요.</p><div class="source-links"><a href="#shinsaibashi">신사이바시 매장</a><a href="./#day-1">첫날 상세 일정</a></div></article>
-        <article><h3>2/1 월요일 · 우메다 한 곳만 선택</h3><p>이케다에서 돌아오는 길에 아이 체력과 정리권 시간이 맞으면 루쿠아 사우스 13F의 닌텐도·포켓몬·토미카 중 한 곳을 골라요. 줄이 길면 난바 숙소로 돌아가 2/2 USJ를 앞두고 쉬어요.</p><div class="source-links"><a href="#entry">정리권 확인</a><a href="./#day-2">월요일 상세 일정</a></div></article>
+        <article><h3>1/31 일요일 · 신사이바시 → 난바</h3><p>다이마루 본관 9F 포켓몬센터 DX에 먼저 가요. 여유가 있으면 바로 옆 파르코 6F에서 짱구·레고·지브리 중 한 곳을 골라 도톤보리로 이동해요. 카페 좌석은 예약이 필요해요.</p><div class="source-links"><a href="#shinsaibashi">신사이바시 매장</a><a href="./itinerary.html#day-1">첫날 상세 일정</a></div></article>
+        <article><h3>2/1 월요일 · 우메다 한 곳만 선택</h3><p>이케다에서 돌아오는 길에 아이 체력과 정리권 시간이 맞으면 루쿠아 사우스 13F의 닌텐도·포켓몬·토미카 중 한 곳을 골라요. 줄이 길면 난바 숙소로 돌아가 2/2 USJ를 앞두고 쉬어요.</p><div class="source-links"><a href="#entry">정리권 확인</a><a href="./itinerary.html#day-2">월요일 상세 일정</a></div></article>
       </div>
     </section>
 
