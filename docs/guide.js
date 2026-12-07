@@ -27,6 +27,16 @@ for (const item of document.querySelectorAll('.checklist input[type="checkbox"]'
   });
 }
 
+const dateNav = document.querySelector('.date-nav');
+if (dateNav && 'ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    const height = dateNav.offsetHeight;
+    if (height) {
+      document.documentElement.style.setProperty('--nav-h', `${height}px`);
+    }
+  }).observe(dateNav);
+}
+
 // 인쇄할 때 접혀 있는 질문과 답도 함께 나오도록 펼쳤다가 되돌린다.
 const closedDetails = new Set();
 window.addEventListener('beforeprint', () => {

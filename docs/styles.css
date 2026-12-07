@@ -31,7 +31,7 @@
   --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --num: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", var(--sans);
   --date-col: 5.25rem;
-  --nav-h: 52px;
+  --nav-h: max(52px, calc(3.8rem - 8px));
 
   font-family: var(--sans);
   font-size: 100%;
@@ -150,8 +150,10 @@ img { display: block; max-width: 100%; }
 /* 활동 무늬: 색이 없어도 구분되도록 */
 .seg { display: inline-block; }
 .seg.move { background: repeating-linear-gradient(135deg, var(--blue) 0 2px, var(--blue-soft) 2px 5px); }
+.seg.move.tentative { outline: 1.5px dashed var(--ink); outline-offset: -1.5px; }
 .seg.play { background: var(--berry); }
 .seg.meal { background: radial-gradient(circle, var(--mustard) 1.1px, transparent 1.5px) 0 0 / 5px 5px, var(--mustard-soft); }
+.seg.meal.move { border-bottom: 3px solid var(--blue); }
 .seg.rest { background: var(--pine-soft); box-shadow: inset 0 0 0 1.5px var(--pine); }
 .seg.meal.rest { background: radial-gradient(circle, var(--mustard) 1.1px, transparent 1.5px) 0 0 / 5px 5px, var(--pine-soft); box-shadow: inset 0 0 0 1.5px var(--pine); }
 .seg.play.flex { background: linear-gradient(90deg, var(--berry) 45%, rgba(184, 40, 90, .12)); box-shadow: inset -2px 0 0 0 var(--surface); }
@@ -195,7 +197,9 @@ img { display: block; max-width: 100%; }
   text-decoration: none;
   font-size: .9rem;
   font-weight: 650;
-  white-space: nowrap;
+  line-height: 1.25;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
 }
 .date-nav a b { font-family: var(--num); font-weight: 800; font-variant-numeric: tabular-nums; }
 .date-nav a:hover { border-color: var(--blue); color: var(--blue); }
@@ -306,7 +310,8 @@ img { display: block; max-width: 100%; }
 .budget tbody th { font-weight: 600; }
 .budget td { white-space: nowrap; font-family: var(--num); font-variant-numeric: tabular-nums; }
 .fares td { white-space: normal; }
-.practical .fares td, .practical .fares thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+.practical .fares th, .practical .fares td { overflow-wrap: anywhere; }
+.practical .fares td, .practical .fares thead th:not(:first-child) { text-align: right; }
 .trip-extras { margin-top: 12px; }
 
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; border-top: 1px solid var(--rule); padding-block: 24px 32px; color: var(--slate); font-size: .9rem; }
@@ -389,14 +394,14 @@ details.budget + details.budget { margin-top: 8px; }
   .budget { padding: 14px; }
   .budget table { font-size: .875rem; }
   .budget th, .budget td { padding-inline: 4px; }
-}
-@media (max-width: 360px) {
   .ruler { grid-template-columns: 1fr; }
-  .ruler li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 8px; padding: 8px 0 8px 12px; border-top: 0; border-left: 6px solid var(--rule); }
+  .ruler li { display: grid; grid-template-columns: minmax(0, 6.2rem) minmax(0, 1fr); gap: 8px; padding: 8px 0 8px 12px; border-top: 0; border-left: 6px solid var(--rule); overflow-wrap: anywhere; }
   .ruler li:nth-child(2) { border-left-color: var(--steel); }
   .ruler li:nth-child(3) { border-left-color: var(--ink); }
   .ruler li + li::before { left: -12px; top: 0; width: 18px; height: 0; border-left: 0; border-top: 2px solid var(--ink); }
   .ruler span { margin-top: 0; }
+}
+@media (max-width: 360px) {
   .date-nav { gap: 4px; }
   .date-nav a { flex-direction: column; gap: 0; font-size: .78rem; line-height: 1.2; }
 }
@@ -408,7 +413,7 @@ details.budget + details.budget { margin-top: 8px; }
 @media print {
   :root, body { background: white; }
   .shell { width: 100%; }
-  .site-header nav, .hero-figure, .footer, .skip-link, .date-nav, .quick-jump, .jump-links, .shop-search { display: none !important; }
+  .site-header nav, .hero-figure, .footer, .skip-link, .date-nav, .quick-jump, .jump-links, .shop-search, .interactive-hint { display: none !important; }
   .hero { display: block; padding-block: 8px; }
   .hero h1 { font-size: 1.9rem; }
   .hero-intro { display: block; }
@@ -421,11 +426,12 @@ details.budget + details.budget { margin-top: 8px; }
   .terminal-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .legs li { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 8px; padding-bottom: 12px; }
   .seg, .kind::before, .track, .ruler li, .badge, .day-list li.is-rest, .legs li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .day-keys span { display: inline !important; }
   a { color: inherit; }
+  .source-links:has(.print-url), .checklist li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .source-links:has(.print-url) a, .checklist a { display: block; min-height: 0; break-inside: avoid; }
+  .checklist a { margin-inline-start: 34px; }
   a.print-url::after, a[data-print]::after { content: " " attr(href); display: block; font-size: .72rem; font-weight: 400; color: #444; overflow-wrap: anywhere; word-break: break-all; }
   a[data-print]::after { content: " " attr(data-print); }
-  .source-links a.print-url, .checklist a.print-url, .checklist a[data-print] { display: inline-block; max-width: 100%; }
   details::details-content { content-visibility: visible; display: block; }
   .shop-area[hidden], .shop-floor[hidden] { display: block !important; }
   .shop-list li[hidden] { display: list-item !important; }

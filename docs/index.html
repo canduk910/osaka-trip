@@ -38,7 +38,7 @@
     <section class="shell overview" id="overview" aria-labelledby="overview-title">
       <div class="overview-head">
         <h2 id="overview-title">4일 한눈에</h2>
-        <p>날짜를 누르면 상세 일정으로 가요. 시각은 가족 일정의 목표예요.</p>
+        <p><span class="interactive-hint">날짜를 누르면 상세 일정으로 가요. </span>시각은 가족 일정의 목표예요.</p>
       </div>
       <div class="axis" aria-hidden="true"><span style="--t:9">9시</span><span style="--t:12">12시</span><span style="--t:15">15시</span><span style="--t:18">18시</span></div>
       <ol class="days">
@@ -47,9 +47,9 @@
             <span class="day-date"><b>1/31</b> 일</span>
             <span class="day-title">도착, 포켓몬센터와 도톤보리</span>
             <span class="track" aria-hidden="true">
-              <i class="seg meal" style="--s:13;--e:14.5"></i><i class="seg play" style="--s:15;--e:16.5"></i><i class="seg meal" style="--s:17;--e:19"></i><i class="seg rest" style="--s:19;--e:21"></i>
+              <i class="seg meal move" style="--s:13;--e:14.5"></i><i class="seg play" style="--s:15;--e:16.5"></i><i class="seg meal" style="--s:17;--e:19"></i><i class="seg rest" style="--s:19;--e:21"></i>
             </span>
-            <span class="day-keys"><span><b>13:00</b> 난바 점심</span><span><b>15:00</b> 포켓몬센터</span><span><b>17:00</b> 저녁</span></span>
+            <span class="day-keys"><span><b>13:00</b> 난바 이동·점심</span><span><b>15:00</b> 포켓몬센터</span><span><b>17:00</b> 저녁</span></span>
           </a>
         </li>
         <li>
@@ -67,9 +67,9 @@
             <span class="day-date"><b>2/2</b> 화</span>
             <span class="day-title">USJ 확정, 운영 시간은 미공개</span>
             <span class="track" aria-hidden="true">
-              <i class="seg move" style="--s:7.58;--e:8.5"></i><i class="mark tentative" style="--s:9"></i><i class="seg play flex" style="--s:9;--e:11"></i><i class="seg meal rest" style="--s:11;--e:14"></i><i class="seg play flex" style="--s:15;--e:18"></i>
+              <i class="seg move tentative" style="--s:7.58;--e:8.5"></i><i class="mark tentative" style="--s:9"></i><i class="seg play flex" style="--s:9;--e:11"></i><i class="seg meal rest" style="--s:11;--e:14"></i><i class="seg play flex" style="--s:15;--e:18"></i>
             </span>
-            <span class="day-keys"><span><b>07:35</b> 출발</span><span><b>09:00</b> 개장 가정</span><span><b>11~14시</b> 점심·실내 휴식</span></span>
+            <span class="day-keys"><span><b>07:35</b> 출발 가정</span><span><b>09:00</b> 개장 가정</span><span><b>11~14시</b> 점심·실내 휴식</span></span>
           </a>
         </li>
         <li>
@@ -79,7 +79,7 @@
             <span class="track" aria-hidden="true">
               <i class="seg option" style="--s:9.5;--e:12"></i><i class="seg meal" style="--s:12;--e:13.33"></i><i class="seg move" style="--s:13.58;--e:15.17"></i><i class="mark" style="--s:15.17"></i>
             </span>
-            <span class="day-keys"><span><b>12:00</b> 점심</span><span><b>13:35·14:05</b> 공항행</span><span><b>15:10</b> 터미널 도착</span></span>
+            <span class="day-keys"><span><b>12:00</b> 점심</span><span><b>13:35·14:05</b> 공항행</span><span><b>15:10</b> 터미널 도착 목표</span></span>
           </a>
         </li>
       </ol>
@@ -90,7 +90,9 @@
         <li><i class="seg rest"></i>휴식</li>
         <li><i class="seg option"></i>선택</li>
         <li><i class="seg play flex"></i>시간 유동</li>
+        <li><i class="seg move tentative"></i>개장 가정에 따른 이동</li>
         <li><i class="mark tentative"></i>공식 시각 미공개</li>
+        <li><i class="mark"></i>터미널 도착 목표</li>
       </ul>
     </section>
 
@@ -174,7 +176,7 @@
           <h4>아이 키로 고르는 놀이기구 <small>보호자 동반 기준</small></h4>
           <ol class="ruler">
             <li><b>92cm 미만</b><span>구역 산책·사진·숍</span></li>
-            <li><b>92~106cm</b><span>요시와 구역 구경</span></li>
+            <li><b>92cm 이상 107cm 미만</b><span>요시와 구역 구경</span></li>
             <li><b>107cm 이상</b><span>마리오카트·동키콩·요시. 가장 기대하는 하나를 먼저</span></li>
           </ol>
         </div>
@@ -182,7 +184,7 @@
         <ol class="day-list">
           <li><p class="slot"><span class="time">07:35~08:30</span><span class="kinds"><span class="kind move">이동</span><span class="kind tentative">가정</span></span></p><div><h4>난바 출발, 게이트 도착</h4><p>아침은 전날 숙소 근처에서 사두면 편해요. <strong>한신 오사카난바</strong> → 니시쿠조 → JR 유메사키선 유니버설시티. 개장 09:00을 가정해 07:35~07:45 숙소 출발, 08:15~08:30 게이트 도착을 목표로 해요. 2/2 공식 운영 시간은 12/7 확인 시 미공개였으니 공지 후 이 시간대를 조정하세요.</p></div></li>
           <li><p class="slot"><span class="time">입장 직후</span><span class="kinds"><span class="kind play">체험</span></span></p><div><h4>슈퍼 닌텐도 월드 입장 시간부터 확보</h4><p>위의 확약권 있음·없음 중 우리 가족 쪽을 따라요. 사전권이 있다면 포함 놀이기구와 시간도 확인해요.</p></div></li>
-          <li><p class="slot"><span class="time">예약 시간</span><span class="kinds"><span class="kind play">체험</span></span></p><div><h4>마리오카트와 요시부터, 동키콩은 체력에 맞춰</h4><p>보호자 동반 시 <strong>마리오카트·동키콩 107cm, 요시 92cm</strong> 이상이에요. 92~106cm면 요시와 구역 구경, 92cm 미만이면 구역 산책·사진·숍으로 짜요. 마리오카트와 동키콩을 둘 다 원하는 경우에도 가장 기대하는 하나를 먼저 타요. 구역 입장이 늦게 잡히면 원더랜드를 먼저 돌아요.</p></div></li>
+          <li><p class="slot"><span class="time">예약 시간</span><span class="kinds"><span class="kind play">체험</span></span></p><div><h4>마리오카트와 요시부터, 동키콩은 체력에 맞춰</h4><p>보호자 동반 시 <strong>마리오카트·동키콩 107cm, 요시 92cm</strong> 이상이에요. 92cm 이상이고 107cm 미만이면 요시와 구역 구경, 92cm 미만이면 구역 산책·사진·숍으로 짜요. 마리오카트와 동키콩을 둘 다 원하는 경우에도 가장 기대하는 하나를 먼저 타요. 구역 입장이 늦게 잡히면 원더랜드를 먼저 돌아요.</p></div></li>
           <li class="is-rest"><p class="slot"><span class="time">11:00~14:00</span><span class="kinds"><span class="kind meal">식사</span><span class="kind rest">휴식</span></span></p><div><h4>이른 점심과 실내 휴식</h4><p>닌텐도 월드 입장 시간에 맞춰 점심을 앞뒤로 조정하고, 13시 전후에 실내에서 앉아 쉬어요. 비나 바람이 강하면 당일 앱에서 야외 라이드 운영을 보고 실내 식사와 쇼·숍으로 시간을 돌려요.</p></div></li>
           <li><p class="slot"><span class="time">15:00~18:00</span><span class="kinds"><span class="kind play">체험</span><span class="kind move">이동</span></span></p><div><h4>원더랜드 또는 미니언, 저녁 전에 퇴장</h4><p>오후에는 아이가 원하는 구역 하나만 골라요. 17~18시 퇴장 후 시티워크에서 먹거나, 많이 지쳤다면 바로 난바로 돌아와요. 일반 1일권은 중간에 나갔다 돌아오는 식사 동선으로 짜지 마세요.</p></div></li>
         </ol>
@@ -193,7 +195,7 @@
             <div><dt>저녁</dt><dd><p class="pick">시티워크 5층 <a href="https://ucw.jp/restaurant/detail/4/">시노부안</a>의 우동·덮밥</p><p class="alt"><span>대안</span> 같은 층 <a href="https://ucw.jp/restaurant/detail/8/">후게츠 USA</a> 오코노미야키</p></dd></div>
           </dl>
         </div>
-        <div class="source-links"><a class="print-url" href="https://www.usj.co.jp/web/ja/jp/park-guide/schedule/park-hour">운영 시간 ↗</a><a href="https://www.usj.co.jp/web/en/us/park-guide/schedule/attraction-closure">휴지 시설 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket">구역 정리권 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction">키 제한 ↗</a><a href="https://www.usj.co.jp/web/en/us/service-guide/park-entry">파크 입장 규정 ↗</a></div>
+        <div class="source-links"><a class="print-url" href="https://www.usj.co.jp/web/ja/jp/park-guide/schedule/park-hour">운영 시간 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/en/us/park-guide/schedule/attraction-closure">휴지 시설 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket">구역 정리권 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/en/us/service-guide/safe/height-restriction">키 제한 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/en/us/service-guide/park-entry">파크 입장 규정 ↗</a></div>
       </article>
 
       <article class="itinerary" id="day-4" aria-labelledby="day-4-title">
@@ -279,9 +281,9 @@
         <div class="source-links"><a href="https://www.nankai.co.jp/traffic/express/rapit.html">난카이 ↗</a><a href="https://subway.osakametro.co.jp/guide/fare/fare/price.php">오사카 메트로 ↗</a><a href="https://www.hankyu.co.jp/ticket/index.html">한큐 ↗</a><a href="https://www.hanshin.co.jp/ticket/">한신 ↗</a><a href="https://www.usj.co.jp/web/en/us/access/train">USJ 철도 안내 ↗</a></div>
       </div>
       <div class="info-grid trip-extras">
-        <article><h3>초등학생 교통카드</h3><p>실물 어린이 ICOCA는 JR 서일본 창구에서 아이 여권을 보여주고 현금 2,000엔으로 발급해요. 500엔은 보증금이고 1,500엔이 충전돼요. 창구가 붐비면 난카이 어린이 승차권을 먼저 사고 여행 중에 발급하거나 매번 어린이 표를 사도 돼요.</p><div class="source-links"><a href="https://www.jr-odekake.net/icoca/purchase/icoca.html">어린이 ICOCA ↗</a></div></article>
-        <article id="delay"><h3>난바역 이름과 공항 대안</h3><p>공항은 <strong>난카이 난바</strong>, USJ는 한신 <strong>오사카난바</strong>가 출발점이에요. 난카이선이 지연되면 JR 난바 옆 <strong>OCAT 리무진</strong>의 좌석·도로 상황을 확인하고, 버스도 어려우면 덴노지 경유 JR을 확인하세요.</p><div class="source-links"><a href="https://www.nankai.co.jp/en_railway/traffic/station/namba.html">난카이 난바역 ↗</a><a class="print-url" href="https://www.kate.co.jp/en/timetable/detail/OC">OCAT 시간표 ↗</a><a href="https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/">JR 하루카 ↗</a></div></article>
-        <article><h3>가족 예산을 잡을 때</h3><p>공항급행과 표의 도시 구간을 모두 왕복하고 스미요시에 들르면 대략 성인 4,640엔, 초등학생 2,340엔이에요. <strong>성인 1명+아이 1명 6,980엔</strong>, <strong>성인 2명+아이 1명 11,620엔</strong>이 교통 기준이며 식사, ICOCA 보증금, 라피트 차액은 별도예요. 마이컵누들은 500엔/개, 치킨라멘은 성인 1,200엔·초등생 600엔이에요. USJ 입장권과 선택 익스프레스는 날짜·상품별로 합산해요.</p><div class="source-links"><a href="https://www.usj.co.jp/web/ja/jp/tickets/buy/price-calendar">USJ 가격 달력 ↗</a><a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass">익스프레스 패스 ↗</a></div></article>
+        <article><h3>초등학생 교통카드</h3><p>실물 어린이 ICOCA는 JR 서일본 창구에서 아이 여권을 보여주고 현금 2,000엔으로 발급해요. 500엔은 보증금이고 1,500엔이 충전돼요. 창구가 붐비면 난카이 어린이 승차권을 먼저 사고 여행 중에 발급하거나 매번 어린이 표를 사도 돼요.</p><div class="source-links"><a class="print-url" href="https://www.jr-odekake.net/icoca/purchase/icoca.html">어린이 ICOCA ↗</a></div></article>
+        <article id="delay"><h3>난바역 이름과 공항 대안</h3><p>공항은 <strong>난카이 난바</strong>, USJ는 한신 <strong>오사카난바</strong>가 출발점이에요. 난카이선이 지연되면 JR 난바 옆 <strong>OCAT 리무진</strong>의 좌석·도로 상황을 확인하고, 버스도 어려우면 덴노지 경유 JR을 확인하세요.</p><div class="source-links"><a class="print-url" href="https://www.nankai.co.jp/en_railway/traffic/station/namba.html">난카이 난바역 ↗</a><a class="print-url" href="https://www.kate.co.jp/en/timetable/detail/OC">OCAT 시간표 ↗</a><a class="print-url" href="https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/">JR 하루카 ↗</a></div></article>
+        <article><h3>가족 예산을 잡을 때</h3><p>공항급행과 표의 도시 구간을 모두 왕복하고 스미요시에 들르면 대략 성인 4,640엔, 초등학생 2,340엔이에요. <strong>성인 1명+아이 1명 6,980엔</strong>, <strong>성인 2명+아이 1명 11,620엔</strong>이 교통 기준이며 식사, ICOCA 보증금, 라피트 차액은 별도예요. 마이컵누들은 500엔/개, 치킨라멘은 성인 1,200엔·초등생 600엔이에요. USJ 입장권과 선택 익스프레스는 날짜·상품별로 합산해요.</p><div class="source-links"><a class="print-url" href="https://www.usj.co.jp/web/ja/jp/tickets/buy/price-calendar">USJ 가격 달력 ↗</a><a class="print-url" href="https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass">익스프레스 패스 ↗</a></div></article>
         <article><h3>식당 줄이 길 때</h3><p>일요일 저녁 도톤보리와 USJ 점심은 앞당겨요. 대기가 25분을 넘으면 당일 일정의 대안 식당으로 옮겨요. 식당 링크는 공식 매장·시설 안내이며 여행 직전에 영업시간과 휴무를 확인하세요.</p><div class="source-links"><a href="https://nambacity.com/papamama/food01.html">난바CITY 어린이 메뉴 ↗</a><a href="https://usjfoodallergy.usj.co.jp/en/search_restaurant">USJ 음식 알레르기 안내 ↗</a></div></article>
       </div>
     </section>
