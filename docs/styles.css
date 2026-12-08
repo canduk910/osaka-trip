@@ -322,6 +322,7 @@ a.shortcut:hover .sc-label, .sc-main:hover .sc-label { text-decoration: underlin
 
 /* 귀국일: 터미널별 두 칸 */
 .terminals { padding: clamp(18px, 3vw, 26px); background: var(--surface); border-radius: var(--radius); scroll-margin-top: 12px; }
+.terminals + .terminals { margin-top: 16px; }
 .terminals > h2 { font-size: clamp(1.25rem, 3vw, 1.5rem); letter-spacing: -.02em; }
 .terminal-goal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 6px; font-weight: 700; }
 .terminal-goal span { font-size: .9rem; color: var(--slate); }
