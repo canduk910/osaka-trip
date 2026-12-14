@@ -6,6 +6,7 @@
   const DB_NAME = 'osaka-ticket-wallet';
   const DB_VERSION = 1;
   const STORE = 'tickets';
+  const SW_READY_TIMEOUT_MS = 10000;
 
   const KIND_LABELS = {
     'usj-studio': 'USJ 스튜디오 패스',
@@ -71,6 +72,12 @@
     req.onerror = () => reject(req.error);
   });
 
+  const getRecord = (id) => new Promise((resolve, reject) => {
+    const req = db.transaction(STORE).objectStore(STORE).get(id);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+
   const putRecord = (record) => {
     const tx = db.transaction(STORE, 'readwrite');
     tx.objectStore(STORE).put(record);
@@ -83,16 +90,21 @@
     return txDone(tx);
   };
 
-  // --- 파일 형식 검사: 매직 바이트로 판별한다. 인정 형식(PDF/JPEG/PNG)이 아니면 저장하지 않는다. ---
+  // --- 파일 형식 검사 ---
+  // 매직 바이트로 앞부분을 확인하고, PDF는 끝의 %%EOF 표식까지 확인한다.
+  // 텍스트 파일에 %PDF- 글자만 붙인 가짜 PDF는 거부한다. 저장할 때는 원본 바이트를 그대로 쓴다.
   const detectType = async (file) => {
     if (!file.size) return null;
     const head = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
     const startsWith = (sig) => sig.every((byte, index) => head[index] === byte);
     if (startsWith([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])) return 'image/png';
     if (startsWith([0xFF, 0xD8, 0xFF])) return 'image/jpeg';
-    // PDF 헤더(%PDF-)는 앞 1024바이트 안에 있을 수 있다.
-    if (new TextDecoder('latin1').decode(head).includes('%PDF-')) return 'application/pdf';
-    return null;
+    // PDF 헤더(%PDF-)는 앞 1024바이트 안에, 끝 표식(%%EOF)은 뒤 1024바이트 안에 있어야 한다.
+    const headText = new TextDecoder('latin1').decode(head);
+    if (!headText.includes('%PDF-')) return null;
+    const tail = new Uint8Array(await file.slice(Math.max(0, file.size - 1024)).arrayBuffer());
+    if (!new TextDecoder('latin1').decode(tail).includes('%%EOF')) return null;
+    return 'application/pdf';
   };
 
   const pad = (value) => String(value).padStart(2, '0');
@@ -147,7 +159,13 @@
   };
 
   const render = async () => {
-    const records = (await getAll()).sort((a, b) => a.addedAt - b.addedAt);
+    let records;
+    try {
+      records = (await getAll()).sort((a, b) => a.addedAt - b.addedAt);
+    } catch (error) {
+      say('저장된 티켓 목록을 불러오지 못했어요. 페이지를 새로고침해 보세요.');
+      return;
+    }
     els.list.textContent = '';
     for (const record of records) {
       els.list.append(createCard(record));
@@ -174,7 +192,7 @@
       try {
         const type = await detectType(file);
         if (!type) {
-          messages.push(`${file.name}은(는) PDF·JPEG·PNG 원본이 아니라서 저장하지 않았어요`);
+          messages.push(`${file.name}은(는) 저장할 수 있는 원본 파일(PDF·JPEG·PNG)이 아니라서 저장하지 않았어요`);
           continue;
         }
         const record = {
@@ -211,18 +229,10 @@
     }
   };
 
-  const openViewer = async (id) => {
-    const record = (await getAll()).find((item) => item.id === id);
-    if (!record) {
-      say('티켓을 찾지 못했어요. 목록을 다시 불러왔어요.');
-      await render();
-      return;
-    }
-    revokeUrl();
-    currentRecord = record;
-    currentUrl = URL.createObjectURL(new Blob([record.data], { type: record.type }));
+  const fillViewer = () => {
+    // currentRecord와 currentUrl이 있는 상태에서 뷰어 내용을 채운다.
     els.viewerBody.textContent = '';
-    if (record.type === 'application/pdf') {
+    if (currentRecord.type === 'application/pdf') {
       // object로 넣으면 브라우저 PDF 뷰어가 모든 페이지를 그대로 보여 준다.
       const object = document.createElement('object');
       object.className = 'ticket-pdf';
@@ -236,13 +246,32 @@
       const img = document.createElement('img');
       img.className = 'ticket-img';
       img.src = currentUrl;
-      img.alt = record.name; // 파일 이름은 alt에도 text로만 넣는다.
+      img.alt = currentRecord.name; // 파일 이름은 alt에도 텍스트로만 넣는다.
       els.viewerBody.append(img);
     }
-    els.viewerName.textContent = record.name;
+    els.viewerName.textContent = currentRecord.name;
     els.viewerNewtab.href = currentUrl;
     els.viewerDownload.href = currentUrl;
-    els.viewerDownload.setAttribute('download', record.name);
+    els.viewerDownload.setAttribute('download', currentRecord.name);
+  };
+
+  const openViewer = async (id) => {
+    let record;
+    try {
+      record = await getRecord(id);
+    } catch (error) {
+      say('티켓 정보를 읽지 못했어요. 페이지를 새로고침해 보세요.');
+      return;
+    }
+    if (!record) {
+      say('티켓을 찾지 못했어요. 목록을 다시 불러왔어요.');
+      await render();
+      return;
+    }
+    revokeUrl();
+    currentRecord = record;
+    currentUrl = URL.createObjectURL(new Blob([record.data], { type: record.type }));
+    fillViewer();
     els.viewer.hidden = false;
     els.viewer.scrollIntoView({ block: 'start' });
   };
@@ -281,7 +310,7 @@
     await render();
   };
 
-  // --- 오프라인(서비스 워커) 상태 ---
+  // --- 오프라인(서비스 워커) 상태: IndexedDB와 무관하게 따로 초기화한다 ---
   const initOffline = async () => {
     if (!('serviceWorker' in navigator)) {
       els.swStatus.textContent = '이 브라우저는 오프라인 모드를 지원하지 않아요';
@@ -289,10 +318,21 @@
     }
     try {
       await navigator.serviceWorker.register('./sw.js');
-      await navigator.serviceWorker.ready;
-      els.swStatus.textContent = '준비 완료 · 비행기 모드에서도 이 페이지가 열려요';
+      // ready가 forever pending되지 않게 제한된 시간만 기다린다.
+      await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, reject) => { setTimeout(() => reject(new Error('timeout')), SW_READY_TIMEOUT_MS); }),
+      ]);
+      // 핵심 셸(HTML과 스크립트)이 캐시에 있어야만 오프라인 준비 완료로 표시한다.
+      const html = await caches.match(new URL('tickets.html', location.href).href);
+      const script = await caches.match(new URL('tickets.js', location.href).href, { ignoreSearch: true });
+      if (html && script) {
+        els.swStatus.textContent = '준비 완료 · 비행기 모드에서도 이 페이지가 열려요';
+      } else {
+        els.swStatus.textContent = '준비가 덜 됐어요 · 온라인에서 한 번 더 새로고침해 보세요';
+      }
     } catch (error) {
-      els.swStatus.textContent = '준비 실패 · 온라인에서 한 번 더 열어 보세요';
+      els.swStatus.textContent = '준비 실패 ·온라인에서 한 번 더 열어 보세요';
     }
   };
 
@@ -307,15 +347,31 @@
     els.viewerClose.addEventListener('click', closeViewer);
     els.viewerPrint.addEventListener('click', () => window.print());
     window.addEventListener('pagehide', revokeUrl);
+    // bfcache로 돌아올 때 blob URL이 사라질 수 있으니 다시 만든다.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted && currentRecord && !els.viewer.hidden) {
+        revokeUrl();
+        currentUrl = URL.createObjectURL(new Blob([currentRecord.data], { type: currentRecord.type }));
+        fillViewer();
+      }
+    });
 
     try {
       db = await openDB();
+      db.onversionchange = () => {
+        db.close();
+        say('다른 탭에서 저장소가 변경돼 연결이 닫혔어요. 페이지를 새로고침해 주세요.');
+      };
       els.dbStatus.textContent = '사용 가능 · 이 브라우저에만 저장돼요';
+      els.files.disabled = false; // DB가 열린 뒤에만 파일 선택을 허용한다.
     } catch (error) {
       els.dbStatus.textContent = '사용 불가 · 티켓을 저장할 수 없어요';
       els.files.disabled = true;
-      say('이 브라우저는 IndexedDB를 지원하지 않거나 저장이 막혀 있어요. 티켓을 저장할 수 없어요.');
-      return;
+      if (error && error.message === 'blocked') {
+        say('다른 탭에서 이 저장소가 열려 있어서 쓸 수 없어요. 다른 탭을 닫고 새로고침해 주세요.');
+      } else {
+        say('이 브라우저는 IndexedDB를 지원하지 않거나 저장이 막혀 있어요. 티켓을 저장할 수 없어요.');
+      }
     }
     await render();
     initOffline();

@@ -70,7 +70,7 @@
         <p class="field">
           <span class="field-label" id="ticket-file-label">원본 파일 선택 (여러 개 가능)</span>
           <label class="file-button">
-            <input type="file" id="ticket-files" data-ticket-files multiple accept="application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png">
+            <input type="file" id="ticket-files" data-ticket-files multiple disabled accept="application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png">
             <span>파일 선택…</span>
           </label>
           <small>기기의 파일 앱, iCloud, 드라이브에서 고를 수 있어요. PDF, JPEG, PNG 원본만 저장하며 파일 내용을 바꾸지 않아요.</small>
@@ -92,8 +92,8 @@
       </div>
       <div class="viewer-body" data-viewer-body></div>
       <p class="viewer-links" data-viewer-links>
-        <a href="#" data-viewer-newtab target="_blank" rel="noopener">새 탭에서 원본 열기</a>
         <a href="#" data-viewer-download download>원본 파일 다운로드</a>
+        <a href="#" data-viewer-newtab target="_blank" rel="noopener">새 탭에서 원본 열기</a>
         <button type="button" data-viewer-print>이 화면 인쇄</button>
       </p>
       <p class="viewer-note">전체 크기는 '새 탭에서 원본 열기'에서 보세요. 이미지와 PDF는 QR 코드가 잘리지 않게 전체가 표시돼요. PDF를 인쇄할 때는 새 탭에서 연 원본 화면의 브라우저 인쇄를 이용하세요. '이 화면 인쇄' 버튼은 지금 보이는 화면만 인쇄해요.</p>
@@ -104,9 +104,9 @@
       <ul>
         <li><strong>저장 위치</strong>: 티켓은 이 기기, 이 브라우저에만 저장돼요. 다른 기기나 다른 브라우저에서는 볼 수 없고, 브라우저 데이터나 캐시를 지우면 저장된 티켓도 함께 사라져요.</li>
         <li><strong>원본 그대로</strong>: 파일 내용(바이트)을 수정하지 않고 저장해요. 이미지와 PDF는 QR 코드가 잘리지 않게 전체 화면으로 보여 줍니다.</li>
-        <li><strong>지원 형식</strong>: PDF(모든 페이지), JPEG, PNG만 저장해요. 다른 형식이나 손상된 파일은 저장하지 않고 상태 메시지로 알려 드려요.</li>
+        <li><strong>지원 형식</strong>: 파일 앞쪽 표식(및 PDF는 끝의 %%EOF)으로 PDF·JPEG·PNG 여부만 확인해 저장해요. 다른 형식은 저장하지 않고 알려 드려요. 손상된 파일은 저장될 수 있지만 열기나 다운로드에서 오류가 날 수 있어요.</li>
         <li><strong>오프라인</strong>: 이 페이지를 온라인에서 한 번 연 뒤에는 비행기 모드에서도 열고 티켓을 볼 수 있어요. 지갑 화면과거기서 쓰는 파일만 캐시하며 다른 페이지 요청은 가로채지 않아요.</li>
-        <li><strong>iPhone·iPad Safari</strong>: Safari에서는 PDF가 이 화면 안에 바로 표시되지 않을 수 있고, 이 페이지의 인쇄 버튼으로는 PDF 전체 페이지가 인쇄되지 않을 수 있어요. '새 탭에서 원본 열기'로 연 뒤 Safari의 인쇄·공유를 이용하거나, '원본 파일 다운로드'로 내려받아 파일 앱에서 여세요.</li>
+        <li><strong>iPhone·iPad Safari</strong>: Safari에서는 PDF가 이 화면 안에 바로 표시되지 않을 수 있고, 이 페이지의 인쇄 버튼으로는 PDF 전체 페이지가 인쇄되지 않을 수 있어요. '원본 파일 다운로드'로 먼저 내려받아 파일 앱에서 열거나, '새 탭에서 원본 열기'로 연 뒤 Safari 인쇄·공유를 이용하세요.</li>
       </ul>
     </section>
   </main>
