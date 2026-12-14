@@ -7,6 +7,8 @@
   const DB_VERSION = 1;
   const STORE = 'tickets';
   const SW_READY_TIMEOUT_MS = 10000;
+  // 오프라인 준비 확인에 쓰는 지갑 셸 파일 목록 (sw.js의 SHELL_FILES와 같은 경로여야 한다).
+  const SHELL_FILES = ['tickets.html', 'tickets.js', 'guide.js', 'styles.css', 'assets/favicon.png'];
 
   const KIND_LABELS = {
     'usj-studio': 'USJ 스튜디오 패스',
@@ -159,6 +161,7 @@
   };
 
   const render = async () => {
+    if (!db) return; // DB 핸들이 없으면 목록을 그리지 않는다.
     let records;
     try {
       records = (await getAll()).sort((a, b) => a.addedAt - b.addedAt);
@@ -319,20 +322,24 @@
     try {
       await navigator.serviceWorker.register('./sw.js');
       // ready가 forever pending되지 않게 제한된 시간만 기다린다.
-      await Promise.race([
+      const reg = await Promise.race([
         navigator.serviceWorker.ready,
         new Promise((_, reject) => { setTimeout(() => reject(new Error('timeout')), SW_READY_TIMEOUT_MS); }),
       ]);
-      // 핵심 셸(HTML과 스크립트)이 캐시에 있어야만 오프라인 준비 완료로 표시한다.
-      const html = await caches.match(new URL('tickets.html', location.href).href);
-      const script = await caches.match(new URL('tickets.js', location.href).href, { ignoreSearch: true });
-      if (html && script) {
+      // 제어 상태와 지갑 캐시에 셸 파일 전체가 있어야 준비 완료로 표시한다.
+      const walletCacheName = (await caches.keys()).find((key) => key.startsWith('osaka-wallet-shell-'));
+      const cache = walletCacheName ? await caches.open(walletCacheName) : null;
+      const controlled = !!(reg.active && navigator.serviceWorker.controller);
+      const hits = cache ? await Promise.all(
+        SHELL_FILES.map((file) => cache.match(new URL(file, location.href).href)),
+      ) : [];
+      if (controlled && hits.length === SHELL_FILES.length && hits.every(Boolean)) {
         els.swStatus.textContent = '준비 완료 · 비행기 모드에서도 이 페이지가 열려요';
       } else {
         els.swStatus.textContent = '준비가 덜 됐어요 · 온라인에서 한 번 더 새로고침해 보세요';
       }
     } catch (error) {
-      els.swStatus.textContent = '준비 실패 ·온라인에서 한 번 더 열어 보세요';
+      els.swStatus.textContent = '준비 실패 · 온라인에서 한 번 더 열어 보세요';
     }
   };
 
@@ -356,24 +363,35 @@
       }
     });
 
+    let dbOk = false;
     try {
       db = await openDB();
+      dbOk = true;
       db.onversionchange = () => {
+        // 닫힌 핸들을 쓰지 않게 상태를 정리한다.
         db.close();
+        db = null;
+        els.dbStatus.textContent = '연결이 닫혔어요 · 페이지를 새로고침해 주세요';
+        els.files.disabled = true;
+        els.empty.hidden = false;
+        els.empty.textContent = '저장소 연결이 닫혀서 목록을 볼 수 없어요. 페이지를 새로고침해 주세요.';
         say('다른 탭에서 저장소가 변경돼 연결이 닫혔어요. 페이지를 새로고침해 주세요.');
       };
       els.dbStatus.textContent = '사용 가능 · 이 브라우저에만 저장돼요';
       els.files.disabled = false; // DB가 열린 뒤에만 파일 선택을 허용한다.
     } catch (error) {
+      db = null;
       els.dbStatus.textContent = '사용 불가 · 티켓을 저장할 수 없어요';
       els.files.disabled = true;
+      els.empty.hidden = false;
+      els.empty.textContent = '이 브라우저 저장소를 쓸 수 없어서 티켓 목록을 볼 수 없어요.';
       if (error && error.message === 'blocked') {
         say('다른 탭에서 이 저장소가 열려 있어서 쓸 수 없어요. 다른 탭을 닫고 새로고침해 주세요.');
       } else {
         say('이 브라우저는 IndexedDB를 지원하지 않거나 저장이 막혀 있어요. 티켓을 저장할 수 없어요.');
       }
     }
-    await render();
+    if (dbOk) await render(); // 열린 핸들이 있을 때만 목록을 그린다.
     initOffline();
   };
 

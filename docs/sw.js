@@ -15,7 +15,8 @@ const WALLET_PATH = `${scopePath}/tickets.html`;
 
 // 쿼리와 무관하게 같은 경로면 셸 파일로 본다.
 const SHELL_FILES = ['tickets.html', 'tickets.js', 'guide.js', 'styles.css', 'assets/favicon.png'];
-const SHELL_PATHS = new Set(SHELL_FILES.map((file) => `${scopePath}/${file}`));
+// 경로(pathname) -> 정규(쿼리 없는) URL. 캐시는 정규 URL 하나만 유지한다.
+const SHELL_PATHS = new Map(SHELL_FILES.map((file) => [`${scopePath}/${file}`, new URL(file, scopeUrl).href]));
 const SHELL_URLS = SHELL_FILES.map((file) => new URL(file, scopeUrl).href);
 
 self.addEventListener('install', (event) => {
@@ -51,23 +52,25 @@ self.addEventListener('fetch', (event) => {
   const isShellAsset = SHELL_PATHS.has(url.pathname);
   if (!isWalletNavigation && !isShellAsset) return; // 지갑 셸이 아닌 요청은 브라우저 기본 동작으로 둔다.
 
-  // 셸은 네트워크 우선으로 가져온다. 성공하면 캐시를 waitUntil 안에서 갱신한다.
-  // 실패하면(비행기 모드) 지갑 내비게이션에는 지갑 HTML만, 셸 파일에는 해당 파일의 캐시만 돌려준다.
-  // 셸 파일은 쿼리를 무시하고 캐시를 찾고, 캐시가 없으면 Response.error()로 실패시키며 절대 HTML을 대신 보내지 않는다.
+  // 셸은 네트워크 우선으로 가져온다. 성공하면 정규 URL로 캐시를 waitUntil 안에서 갱신한다.
+  // 새 ?v=로 가져온 응답이 같은 경로의 예전 캐시를 덮어쓰게 된다.
+  // 실패하면(비행기 모드) 지갑 캐시 안에서만 찾는다. 내비게이션에는 지갑 HTML만, 셸 파일에는 해당
+  // 정규 경로의 캐시만 돌려주고, 없으면 Response.error()로 실패시키며 절대 HTML을 대신 보내지 않는다.
   event.respondWith(
     fetch(request)
       .then((response) => {
         if (response && response.ok && isShellAsset) {
           const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
+          const canonical = SHELL_PATHS.get(url.pathname);
+          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(canonical, copy)));
         }
         return response;
       })
       .catch(() => {
-        if (isWalletNavigation) {
-          return caches.match(WALLET_URL).then((hit) => hit || Response.error());
-        }
-        return caches.match(request, { ignoreSearch: true }).then((hit) => hit || Response.error());
+        const canonical = isWalletNavigation ? WALLET_URL : SHELL_PATHS.get(url.pathname);
+        return caches.open(CACHE)
+          .then((cache) => cache.match(canonical))
+          .then((hit) => hit || Response.error());
       }),
   );
 });
