@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="USJ 스튜디오 패스와 익스프레스 패스 등 티켓 원본 파일(PDF, JPEG, PNG)을 이 기기 브라우저에 저장해 비행기 모드에서도 보는 오프라인 티켓 지갑.">
+  <meta name="theme-color" content="#f2f4f7">
+  <title>오프라인 티켓 지갑 · 오사카 겨울 가족여행</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css?v=20261214">
+  <script src="./guide.js?v=20261208" defer></script>
+  <script src="./tickets.js?v=20261214" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="app-bar" id="top">
+    <div class="shell app-bar-inner">
+      <a class="wordmark" href="./">오사카 가족여행 <span>2027 겨울</span></a>
+      <nav class="tabbar" aria-label="주 메뉴">
+        <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>홈</span></a>
+        <a href="./itinerary.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>일정</span></a>
+        <a href="./transport.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.5" cy="13.8" r=".6"/><circle cx="14.5" cy="13.8" r=".6"/></svg><span>교통</span></a>
+        <a href="./checklist.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>준비</span></a>
+        <a href="./characters.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M9 14.2c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><circle cx="9.3" cy="10.3" r=".7"/><circle cx="14.7" cy="10.3" r=".7"/></svg><span>캐릭터</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell page narrow">
+    <header class="page-head">
+      <h1>오프라인 티켓 지갑</h1>
+      <p>USJ 스튜디오 패스·익스프레스 패스처럼 QR이 있는 티켓 원본 파일(PDF, JPEG, PNG)을 이 기기의 브라우저에만 저장해요. 저장해 두면 비행기 모드에서도 이 페이지와 티켓 전체 화면을 볼 수 있어요.</p>
+      <p class="jump-links"><a href="./checklist.html">체크리스트로 돌아가기</a> <a href="./itinerary.html#day-3">2월 2일 USJ 일정 보기</a></p>
+    </header>
+
+    <section class="wallet-status" aria-label="저장 및 오프라인 상태">
+      <div class="status-grid">
+        <section class="status known" aria-labelledby="wallet-db-status-title">
+          <h4 id="wallet-db-status-title"><span class="badge">이 기기 저장소</span> <span data-db-status>확인 중…</span></h4>
+          <ul>
+            <li>티켓 파일과 이름표는 이 브라우저의 IndexedDB에만 저장돼요.</li>
+          </ul>
+        </section>
+        <section class="status pending" aria-labelledby="wallet-sw-status-title">
+          <h4 id="wallet-sw-status-title"><span class="badge">오프라인</span> <span data-sw-status>확인 중…</span></h4>
+          <ul>
+            <li>온라인에서 한 번 연 뒤에는 비행기 모드에서도 이 페이지가 열려요.</li>
+          </ul>
+        </section>
+      </div>
+      <p class="wallet-msg" data-wallet-msg aria-live="polite"></p>
+    </section>
+
+    <section class="wallet-add" aria-labelledby="wallet-add-title">
+      <h2 id="wallet-add-title">티켓 추가</h2>
+      <div class="wallet-form">
+        <p class="field">
+          <label for="ticket-kind">티켓 종류</label>
+          <select id="ticket-kind" data-ticket-kind>
+            <option value="usj-studio">USJ 스튜디오 패스</option>
+            <option value="usj-express">USJ 익스프레스 패스</option>
+            <option value="pokemon-cafe">포켓몬 카페 예약</option>
+            <option value="lucua">루쿠아 정리권</option>
+            <option value="other">기타 티켓 (직접 입력)</option>
+          </select>
+        </p>
+        <p class="field" data-kind-custom hidden>
+          <label for="ticket-kind-custom">기타 티켓 이름</label>
+          <input type="text" id="ticket-kind-custom" data-ticket-kind-custom maxlength="40" placeholder="예: 이케다 체험 예약 확인서" autocomplete="off">
+        </p>
+        <p class="field">
+          <span class="field-label" id="ticket-file-label">원본 파일 선택 (여러 개 가능)</span>
+          <label class="file-button">
+            <input type="file" id="ticket-files" data-ticket-files multiple accept="application/pdf,.pdf,image/jpeg,.jpg,.jpeg,image/png,.png">
+            <span>파일 선택…</span>
+          </label>
+          <small>기기의 파일 앱, iCloud, 드라이브에서 고를 수 있어요. PDF, JPEG, PNG 원본만 저장하며 파일 내용을 바꾸지 않아요.</small>
+        </p>
+      </div>
+    </section>
+
+    <section class="wallet-list" aria-labelledby="wallet-list-title">
+      <h2 id="wallet-list-title">저장된 티켓 <span class="wallet-count" data-ticket-count></span></h2>
+      <p data-ticket-empty>아직 저장된 티켓이 없어요. 위에서 티켓 원본 파일을 선택해 주세요.</p>
+      <ul class="ticket-list" data-ticket-list></ul>
+    </section>
+
+    <section class="ticket-viewer" data-viewer hidden aria-labelledby="viewer-title">
+      <div class="viewer-head">
+        <h2 id="viewer-title">원본 보기</h2>
+        <p class="viewer-name" data-viewer-name></p>
+        <button type="button" class="viewer-close" data-viewer-close>닫기</button>
+      </div>
+      <div class="viewer-body" data-viewer-body></div>
+      <p class="viewer-links" data-viewer-links>
+        <a href="#" data-viewer-newtab target="_blank" rel="noopener">새 탭에서 원본 열기</a>
+        <a href="#" data-viewer-download download>원본 파일 다운로드</a>
+        <button type="button" data-viewer-print>인쇄</button>
+      </p>
+      <p class="viewer-note">전체 크기로 보려면 '새 탭에서 원본 열기'를 이용하세요. PDF는 모든 페이지가 그대로 보이며 QR 코드가 잘리지 않아요.</p>
+    </section>
+
+    <section class="wallet-info" aria-labelledby="wallet-info-title">
+      <h2 id="wallet-info-title">알아두기</h2>
+      <ul>
+        <li><strong>저장 위치</strong>: 티켓은 이 기기, 이 브라우저에만 저장돼요. 다른 기기나 다른 브라우저에서는 볼 수 없고, 브라우저 데이터나 캐시를 지우면 저장된 티켓도 함께 사라져요.</li>
+        <li><strong>원본 그대로</strong>: 파일 내용(바이트)을 수정하지 않고 저장해요. 이미지와 PDF는 QR 코드가 잘리지 않게 전체 화면으로 보여 줍니다.</li>
+        <li><strong>지원 형식</strong>: PDF(모든 페이지), JPEG, PNG만 저장해요. 다른 형식이나 손상된 파일은 저장하지 않고 상태 메시지로 알려 드려요.</li>
+        <li><strong>오프라인</strong>: 이 페이지를 온라인에서 한 번 연 뒤에는 비행기 모드에서도 열고 티켓을 볼 수 있어요. 지갑 화면과거기서 쓰는 파일만 캐시하며 다른 페이지 요청은 가로채지 않아요.</li>
+        <li><strong>iPhone·iPad Safari</strong>: Safari에서는 PDF가 이 화면 안에 바로 표시되지 않을 수 있어요.그때는 '새 탭에서 원본 열기'나 '원본 파일 다운로드'로 보세요.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

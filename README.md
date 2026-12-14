@@ -10,6 +10,8 @@ python3 -m http.server 8000 --directory docs
 
 브라우저에서 http://localhost:8000 을 엽니다. 빌드나 패키지 설치가 필요 없습니다. 체크리스트 상태는 사용 중인 브라우저에 저장됩니다.
 
+`docs/tickets.html`은 오프라인 티켓 지갑 페이지입니다. 티켓 원본 파일(PDF, JPEG, PNG)을 파일 선택기로 등록해 이 기기 브라우저의 IndexedDB에 저장하고, 서비스 워커가 지갑 화면만 캐시해 첫 방문 뒤 비행기 모드에서도 열 수 있게 합니다. 실제 티켓 파일은 저장소에 넣지 마세요.
+
 ## GitHub Pages
 
 저장소 **Settings → Pages**에서 **Deploy from a branch**, **main**, **/docs**를 선택합니다. `docs/.nojekyll`로 정적 파일을 그대로 배포합니다. 사이트 파일은 프로젝트 URL 아래에서도 작동하도록 상대 경로를 사용합니다.
