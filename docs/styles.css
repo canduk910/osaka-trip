@@ -81,7 +81,7 @@ small { font-size: .86rem; }
 
 /* 상단 바와 메뉴 */
 .app-bar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--rule); }
-.app-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--bar-h); }
+.app-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
 .wordmark { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 800; font-size: 1.05rem; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
 .wordmark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); align-self: center; }
 .wordmark span { font-weight: 500; color: var(--slate); font-size: .9rem; }
