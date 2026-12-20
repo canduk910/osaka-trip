@@ -393,6 +393,7 @@ small { font-size: .86rem; }
 
 .budget { padding: clamp(16px, 3vw, 24px); border-radius: var(--r); background: var(--surface); overflow-x: auto; }
 .budget + .budget { margin-top: 12px; }
+.terminal-cols > .budget { margin-top: 0; }
 table { width: 100%; border-collapse: collapse; font-size: .94rem; }
 caption { text-align: left; font-weight: 800; font-size: 1rem; padding-bottom: 10px; }
 th, td { padding: 9px 10px 9px 0; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
