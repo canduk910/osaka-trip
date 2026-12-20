@@ -51,6 +51,11 @@
     const done = checkItems.filter((item) => item.checked).length;
     checkCount.textContent = `${checkItems.length}개 중 ${done}개 확인했어요`;
     checkCount.hidden = false;
+    const meter = document.querySelector('[data-check-meter]');
+    if (meter) {
+      meter.hidden = false;
+      meter.querySelector('i')?.style.setProperty('--p', `${Math.round((done / checkItems.length) * 100)}%`);
+    }
   };
   for (const item of checkItems) {
     const storageKey = `check:${item.id}`;
@@ -76,6 +81,8 @@
     const note = document.createElement('small');
     note.textContent = done === ids.length ? '모두 확인' : '확인함';
     summary.append(note);
+    const bar = summaryCard.querySelector('[data-check-bar]');
+    if (bar) bar.style.setProperty('--p', `${Math.round((done / ids.length) * 100)}%`);
   };
   if (summary) {
     updateSummary();
@@ -101,6 +108,29 @@
     window.addEventListener('resize', update);
   };
   observeHeight(document.querySelector('.date-nav'), '--nav-h', false);
+  observeHeight(document.querySelector('.app-bar'), '--bar-h', false);
+
+  // 홈 첫 화면: 출발까지 남은 날, 여행 중에는 몇째 날인지 보여 준다.
+  const countdown = document.querySelector('[data-countdown]');
+  if (countdown) {
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const start = Date.UTC(2027, 0, 31);
+    const end = Date.UTC(2027, 1, 3);
+    const day = 86400000;
+    const badge = countdown.querySelector('b');
+    const text = countdown.querySelector('span');
+    if (today < start) {
+      badge.textContent = `D-${Math.round((start - today) / day)}`;
+      text.textContent = '1월 31일 출발까지';
+    } else if (today <= end) {
+      badge.textContent = `${Math.round((today - start) / day) + 1}일째`;
+      text.textContent = '여행 중이에요';
+    } else {
+      badge.textContent = '끝';
+      text.textContent = '잘 다녀왔어요';
+    }
+  }
   observeHeight(document.querySelector('.tabbar'), '--tabbar-h', true);
 
   // 홈 달력: 날짜를 고르면 그날 핵심 일정만 아래에 보여 준다.

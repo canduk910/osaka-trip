@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="1월 31일과 2월 3일 간사이공항과 난바 사이의 열차·리무진 시간표, 제1터미널 이동 방법과 편도 운임.">
-  <meta name="theme-color" content="#f2f4f7">
   <title>교통과 비용 · 오사카 겨울 가족여행</title>
+  <meta name="description" content="1월 31일과 2월 3일 간사이공항과 난바 사이의 라피트·리무진 시간표, 제1터미널 이동 방법과 편도 운임.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=20261208-3">
-  <script src="./guide.js?v=20261208" defer></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./styles.css?v=20261220">
+  <script src="./guide.js?v=20261220" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -25,19 +28,26 @@
     </div>
   </header>
   <main id="main" class="shell page">
-    <header class="page-head">
-      <h1>교통과 비용</h1>
+    <header class="page-head page-cover" data-day="4">
+      <div><h1>교통과 비용</h1>
       <p>난바 숙소 기준이에요. 난카이 열차와 2월 3일 리무진 시간은 2026년 12월 19일, 1월 31일 리무진 시간은 12월 8일에 운영사 공식 시간표로 확인한 정규 운행 기준이에요. 출발 전 공식 시간표에서 다시 확인하세요. 모든 시각은 현지 시각이에요.</p>
       <nav class="jump-links" aria-label="교통 페이지 목차">
         <a href="#airport-to-hotel">공항 → 숙소</a>
         <a href="#terminals">숙소 → 공항</a>
         <a href="#fares">편도 운임</a>
         <a href="#delay">공항 대안</a>
-      </nav>
+      </nav></div>
+      <figure class="ph" data-day="4"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Nankai_50000_series_at_Kansai_Airport_Station_(50100858051).jpg/960px-Nankai_50000_series_at_Kansai_Airport_Station_(50100858051).jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Nankai_50000_series_at_Kansai_Airport_Station_(50100858051).jpg/500px-Nankai_50000_series_at_Kansai_Airport_Station_(50100858051).jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Nankai_50000_series_at_Kansai_Airport_Station_(50100858051).jpg/960px-Nankai_50000_series_at_Kansai_Airport_Station_(50100858051).jpg 960w" sizes="(max-width: 760px) 100vw, 560px" alt="간사이공항역에 선 남색 라피트 열차" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><a class="credit" href="./credits.html#rapit">사진 Cheng-en Cheng · CC BY-SA 2.0</a><div class="art ico-train" aria-hidden="true"><b>라피트</b></div></figure>
     </header>
     <section class="section first practical" id="practical" aria-label="교통과 여행 비용">
         <section class="terminals" id="airport-to-hotel" aria-labelledby="arrival-title">
           <h2 id="arrival-title">1월 31일 · 간사이공항 → 난바 숙소</h2>
+          <ol class="flow" style="--n: 4" aria-label="1월 31일 숙소 가는 흐름" data-day="1">
+            <li><b>10:45</b><span>KE723 제1터미널 도착</span></li>
+            <li><b>11:45</b><span>입국·짐 찾기 마치기</span></li>
+            <li class="key"><b>12:05</b><span>공항역 라피트 출발</span></li>
+            <li><b>12:45</b><span>난카이 난바 도착 · 숙소 직결</span></li>
+          </ol>
           <p class="leg-note">대한항공 <strong>KE723</strong>은 10:45에 간사이공항 <strong>제1터미널</strong>에 도착해요. 입국심사와 짐 찾기에 1시간 안팎을 잡고 <strong>12:05 라피트</strong>(12:45 난바 도착)를 기본으로, 일찍 나오면 11:35 라피트(12:14 도착)를 타요.</p>
           <div class="terminal-cols">
             <section class="terminal">
@@ -92,6 +102,13 @@
         <section class="terminals" id="terminals" aria-labelledby="terminal-title">
           <h2 id="terminal-title">2월 3일 · 난바 숙소 → 간사이공항</h2>
           <p class="terminal-goal"><span>목표</span><b>15:05 라피트</b> 제1터미널 · KE726 18:10 출발</p>
+          <ol class="flow" style="--n: 5" aria-label="2월 3일 공항 가는 흐름" data-day="4">
+            <li><b>14:30</b><span>호텔에서 짐 찾기</span></li>
+            <li class="key"><b>15:05</b><span>난카이 난바 라피트</span></li>
+            <li><b>15:41</b><span>간사이공항역</span></li>
+            <li><b>15:50</b><span>제1터미널 대한항공 카운터</span></li>
+            <li><b>18:10</b><span>KE726 출발 · 인천 20:25</span></li>
+          </ol>
           <p class="leg-note">대한항공 <strong>KE726</strong>은 간사이공항 <strong>제1터미널</strong>에서 18:10에 출발해요. 출발 2시간 전인 16:10보다 먼저 카운터에 닿도록 15:05 라피트를 타요.</p>
           <div class="terminal-cols">
             <section class="terminal">
@@ -168,6 +185,6 @@
       </div>
     </section>
   </main>
-  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></footer>
+  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><nav aria-label="기타"><a href="./tickets.html">티켓 지갑</a><a href="./credits.html">사진 출처</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></nav></footer>
 </body>
 </html>
