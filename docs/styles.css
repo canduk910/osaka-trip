@@ -92,6 +92,8 @@ small { font-size: .86rem; }
 .tabbar a[aria-current="page"] { color: var(--bg); background: var(--ink); }
 
 @media (max-width: 760px) {
+  /* 흐림 효과가 있으면 고정 메뉴가 머리글 안에 갇히므로 휴대폰에서는 끈다 */
+  .app-bar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
   .tabbar { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; justify-content: space-around; padding: 6px max(6px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-right)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-top: 1px solid var(--rule); }
   .tabbar a { flex: 1 1 0; flex-direction: column; gap: 2px; min-height: 50px; padding: 4px 2px; font-size: .72rem; border-radius: 14px; }
   .tabbar svg { width: 23px; height: 23px; }
