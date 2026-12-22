@@ -19,3 +19,24 @@ python3 -m http.server 8000 --directory docs
 ## GitHub Pages
 
 저장소 **Settings → Pages**에서 **Deploy from a branch**, **main**, **/docs**를 선택합니다. `docs/.nojekyll`로 정적 파일을 그대로 배포합니다. 사이트 파일은 프로젝트 URL 아래에서도 작동하도록 상대 경로를 사용합니다.
+
+## 페이지 구성
+
+| 파일 | 내용 |
+|---|---|
+| `docs/index.html` | 홈: 날짜 타일과 그날 일정 요약 |
+| `docs/itinerary.html` | 4일 상세 일정 |
+| `docs/transport.html` | 공항·시내 교통, 시간표, 지연 시 대안 |
+| `docs/checklist.html` | 출발 전 체크리스트 |
+| `docs/characters.html` | 캐릭터 가게와 루쿠아 정리권 안내 |
+| `docs/tickets.html` | 오프라인 티켓 지갑 |
+| `docs/credits.html` | 사진 출처와 라이선스 |
+
+## 고칠 때 지킬 것
+
+- **개인정보를 넣지 않습니다.** 저장소와 사이트가 모두 공개입니다. 티켓 원본, QR, 예약번호, 승객 이름, 숙소 이름, 연락처는 커밋하지 않습니다. `docs/`에 둔 파일은 문서(`.md`)까지 그대로 웹에 공개됩니다. PDF는 `.gitignore`로 막아 두었습니다.
+- **일정은 여러 페이지에 겹쳐 있습니다.** 시각이나 장소를 바꾸면 홈·일정·교통·준비·캐릭터 페이지를 함께 확인합니다.
+- **캐시 버전을 올립니다.** CSS나 JS를 바꾸면 HTML의 `?v=` 값을 올리고, 지갑이 쓰는 파일(`tickets.html`, `tickets.js`, `guide.js`, `styles.css`, `assets/favicon.png`)이면 `docs/sw.js`의 `VERSION`도 올립니다.
+- **확인한 사실과 미확인 정보를 구분합니다.** 시간표와 영업시간은 공식 페이지에서 확인하고 확인 날짜를 적습니다. 외부 링크는 같은 내용의 공식 한국어 페이지가 있으면 그쪽을 씁니다.
+
+진행 상황과 남은 일은 [인계 메모](docs/HANDOFF.md)에 있습니다.
