@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>가족과 체크 공유 · 오사카 겨울 가족여행</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./styles.css?v=20261222-2">
+  <script src="./schedule.js?v=20261222-2" defer></script>
+  <script src="./checks.js?v=20261222-2" defer></script>
+  <script src="./guide.js?v=20261222-2" defer></script>
+  <script src="./sync.js?v=20261222-2" defer></script>
+  <script src="./family.js?v=20261222-2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="app-bar" id="top">
+    <div class="shell app-bar-inner">
+      <a class="wordmark" href="./">오사카 가족여행 <span>2027 겨울</span></a>
+      <nav class="tabbar" aria-label="주 메뉴">
+        <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span>홈</span></a>
+        <a href="./itinerary.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>일정</span></a>
+        <a href="./transport.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1.5-3.5M15 20l-1.5-3.5"/><circle cx="9.5" cy="13.8" r=".6"/><circle cx="14.5" cy="13.8" r=".6"/></svg><span>교통</span></a>
+        <a href="./checklist.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>준비</span></a>
+        <a href="./characters.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M9 14.2c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><circle cx="9.3" cy="10.3" r=".7"/><circle cx="14.7" cy="10.3" r=".7"/></svg><span>캐릭터</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell page narrow family">
+    <header class="page-head">
+      <h1>가족과 체크 공유</h1>
+      <p>일정 완료와 출발 전 준비 체크를 가족 휴대폰끼리 맞춰요. 항목 이름과 완료 여부만 공유하고, 티켓은 공유하지 않아요.</p>
+    </header>
+    <p class="family-status" data-family-status role="status">자바스크립트를 켜야 쓸 수 있어요.</p>
+
+    <section data-family="in-app" hidden>
+      <h2>Safari나 Chrome으로 열어 주세요</h2>
+      <p>지금은 메신저 안에서 열렸어요. 여기서 연결하면 평소 쓰는 브라우저에는 체크가 보이지 않아요.</p>
+      <p class="panel-links"><a class="panel-link" data-family-open hidden>기본 브라우저로 열기</a><button type="button" class="panel-link quiet" data-family-copy>링크 복사</button></p>
+    </section>
+
+    <section data-family="on" hidden>
+      <p class="panel-links"><a class="panel-link" href="./">홈으로</a><button type="button" class="panel-link quiet" data-family-copy>가족용 링크 복사</button><button type="button" class="panel-link quiet" data-family-off>연결 해제</button></p>
+      <p class="family-note">링크를 가진 사람은 체크를 바꿀 수 있어요. 가족 대화방에만 보내고, 연결이 풀리면 다시 열 수 있게 남겨 두세요.</p>
+    </section>
+
+    <section data-family="off" hidden>
+      <form data-family-join>
+        <p class="field"><label for="family-link">받은 가족용 링크</label><input type="text" id="family-link" autocomplete="off" autocapitalize="off" spellcheck="false" required></p>
+        <p class="panel-links"><button type="submit" class="panel-link">연결하기</button></p>
+      </form>
+      <details>
+        <summary>가족용 링크를 처음 만들기</summary>
+        <form data-family-create>
+          <p class="field"><label for="family-url">웹 앱 주소</label><input type="text" id="family-url" autocomplete="off" autocapitalize="off" spellcheck="false" required></p>
+          <p class="field"><label for="family-key">암호</label><input type="text" id="family-key" autocomplete="off" autocapitalize="off" spellcheck="false" required></p>
+          <p class="panel-links"><button type="submit" class="panel-link">연결하기</button></p>
+        </form>
+      </details>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><nav aria-label="기타"><a href="./tickets.html">티켓 지갑</a><a href="./credits.html">사진 출처</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></nav></footer>
+</body>
+</html>
