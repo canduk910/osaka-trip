@@ -96,7 +96,10 @@ test('상세 일정 HTML과 데이터가 같다', () => {
       const end = time.match(/~(\d\d:\d\d)$/)?.[1];
       if (end) assert.equal(item.end, end, id);
       const map = li.match(/class="map-link" href="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
+      assert.ok(map, `지도 링크 없음: ${id}`);
       assert.equal(item.mapUrl, map, id);
+      const routes = [...li.matchAll(/<li><a href="([^"]+)"><span>([^<]+)<\/span> ([^<]+) 경로<\/a>/g)].map((m) => [m[2], m[3], m[1].replaceAll('&amp;', '&')]);
+      assert.deepEqual(routes, [...(item.routes ?? [])].map((r) => [r.how, r.label, r.url]), id);
       found.push(id);
     }
   }
