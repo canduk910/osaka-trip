@@ -1,10 +1,11 @@
-// 오프라인 티켓 지갑 서비스 워커.
+// 오프라인 티켓 지갑과 안내 페이지 서비스 워커.
+// 지갑과 안내는 캐시를 따로 쓴다. 안내 저장이 실패하거나 느려도 지갑 준비에는 영향이 없어야 한다.
 // 범위: 이 파일이 놓인 프로젝트 경로(예: https://사용자.github.io/osaka-trip/) 아래로 자동 한정된다.
-// 지갑 화면(tickets.html)과 그 셸 파일만 다룬다. 다른 요청은 respondWith를 호출하지 않아 가로채지 않는다.
+// 지갑 셸(SHELL_FILES)과 안내 파일(GUIDE_FILES)만 다룬다. 다른 요청은 respondWith를 호출하지 않아 가로채지 않는다.
 // 캐시 이름은 'osaka-wallet-shell-' 접두사 + 버전이다. activate에서는 이 접두사가 붙은 예전 캐시만 지워서
 // 같은 오리진의 다른 캐시(무관한 캐시 저장소)는 절대 삭제하지 않는다.
 // 셸 파일은 경로(pathname) 기준으로 판별해서, HTML의 ?v= 쿼리가 바뀌어도 새 JS/CSS도 오프라인에서 동작한다.
-const VERSION = '20261220-1';
+const VERSION = '20261222-1';
 const CACHE_PREFIX = 'osaka-wallet-shell-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 
@@ -18,6 +19,70 @@ const SHELL_FILES = ['tickets.html', 'tickets.js', 'guide.js', 'styles.css', 'as
 // 경로(pathname) -> 정규(쿼리 없는) URL. 캐시는 정규 URL 하나만 유지한다.
 const SHELL_PATHS = new Map(SHELL_FILES.map((file) => [`${scopePath}/${file}`, new URL(file, scopeUrl).href]));
 const SHELL_URLS = SHELL_FILES.map((file) => new URL(file, scopeUrl).href);
+
+// 안내 페이지. 설치를 기다리게 하지 않고, 페이지가 'save-guide' 메시지를 보내면 저장한다.
+const GUIDE_PREFIX = 'osaka-guide-';
+const GUIDE_CACHE = `${GUIDE_PREFIX}${VERSION}`;
+const GUIDE_TIMEOUT_MS = 3000;
+const GUIDE_FILES = [
+  'index.html', 'itinerary.html', 'transport.html', 'checklist.html', 'characters.html',
+  'styles.css', 'guide.js', 'schedule.js', 'checks.js', 'today.js', 'characters.js', 'assets/favicon.png',
+];
+const GUIDE_PATHS = new Map(GUIDE_FILES.map((file) => [`${scopePath}/${file}`, new URL(file, scopeUrl).href]));
+GUIDE_PATHS.set(`${scopePath}/`, new URL('index.html', scopeUrl).href);
+
+const saveGuide = async () => {
+  const cache = await caches.open(GUIDE_CACHE);
+  await Promise.all(GUIDE_FILES.map(async (file) => {
+    const url = new URL(file, scopeUrl).href;
+    if (await cache.match(url)) return;
+    const response = await fetch(new Request(url, { cache: 'reload' }));
+    if (!response.ok) throw new Error(`${file} ${response.status}`);
+    await cache.put(url, response);
+  }));
+  // 새 버전을 모두 받은 뒤에만 예전 안내 캐시를 지운다.
+  const keys = await caches.keys();
+  await Promise.all(keys
+    .filter((key) => key.startsWith(GUIDE_PREFIX) && key !== GUIDE_CACHE)
+    .map((key) => caches.delete(key)));
+};
+
+// 이번 버전에서 먼저 찾고, 아직 못 받았으면 예전 버전에서 찾는다.
+const findGuide = async (url) => {
+  const hit = await (await caches.open(GUIDE_CACHE)).match(url);
+  if (hit) return hit;
+  for (const key of await caches.keys()) {
+    if (!key.startsWith(GUIDE_PREFIX)) continue;
+    const old = await (await caches.open(key)).match(url);
+    if (old) return old;
+  }
+  return undefined;
+};
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'save-guide') event.waitUntil(saveGuide().catch(() => {}));
+});
+
+// 네트워크를 먼저 쓰되, 3초 안에 답이 없거나 실패하면 저장본을 보여 준다.
+const respondGuide = (event, guideUrl, shellUrl) => {
+  const network = fetch(event.request);
+  const store = network.then(async (response) => {
+    if (!response.ok) return;
+    const copies = [[GUIDE_CACHE, guideUrl]];
+    if (shellUrl) copies.push([CACHE, shellUrl]); // 함께 쓰는 파일은 지갑 캐시도 기존처럼 갱신한다.
+    await Promise.all(copies.map(([name, url]) => {
+      const copy = response.clone();
+      return caches.open(name).then((cache) => cache.put(url, copy));
+    }));
+  });
+  event.waitUntil(store.catch(() => {}));
+  const timeout = new Promise((resolve) => { setTimeout(resolve, GUIDE_TIMEOUT_MS); });
+  event.respondWith(
+    Promise.race([network, timeout])
+      .then(async (response) => response || (await findGuide(guideUrl)) || network)
+      .catch(async () => (await findGuide(guideUrl)) || Response.error()),
+  );
+};
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -47,6 +112,15 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== scopeUrl.origin) return; // 다른 오리진 요청은 건드리지 않는다.
+
+  // 지갑이 요청한 공용 파일(또는 요청한 페이지를 알 수 없는 것)은 아래 지갑 방식으로 처리한다.
+  const guideUrl = GUIDE_PATHS.get(url.pathname);
+  const shellUrl = SHELL_PATHS.get(url.pathname);
+  const fromWallet = !request.referrer || new URL(request.referrer).pathname === WALLET_PATH;
+  if (guideUrl && (!shellUrl || !fromWallet)) {
+    respondGuide(event, guideUrl, shellUrl);
+    return;
+  }
 
   const isWalletNavigation = request.mode === 'navigate' && url.pathname === WALLET_PATH;
   const isShellAsset = SHELL_PATHS.has(url.pathname);

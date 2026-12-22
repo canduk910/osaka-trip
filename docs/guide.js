@@ -28,67 +28,42 @@
     window.addEventListener('hashchange', redirectLegacy);
   }
 
-  const readPreference = (key) => {
-    try {
-      return localStorage.getItem(`osaka-winter-2027:${key}`);
-    } catch {
-      return null;
-    }
-  };
-  const savePreference = (key, value) => {
-    try {
-      localStorage.setItem(`osaka-winter-2027:${key}`, value);
-    } catch {
-      // 저장이 막혀도 이번 방문 동안은 그대로 동작한다.
-    }
-  };
-
   // 체크리스트: 저장된 상태를 복원하고 몇 개 확인했는지 글자로 보여 준다.
+  const trip = window.OsakaTrip;
+  const checks = window.OsakaChecks;
   const checkItems = [...document.querySelectorAll('.checklist input[type="checkbox"]')];
   const checkCount = document.querySelector('[data-check-count]');
-  const updateCount = () => {
-    if (!checkCount) return;
-    const done = checkItems.filter((item) => item.checked).length;
-    checkCount.textContent = `${checkItems.length}개 중 ${done}개 확인했어요`;
-    checkCount.hidden = false;
-    const meter = document.querySelector('[data-check-meter]');
-    if (meter) {
+  if (checks && checkItems.length) {
+    const showChecks = () => {
+      for (const item of checkItems) item.checked = checks.isDone(item.id);
+      const done = checkItems.filter((item) => item.checked).length;
+      checkCount.textContent = `${checkItems.length}개 중 ${done}개 확인했어요`;
+      checkCount.hidden = false;
+      const meter = document.querySelector('[data-check-meter]');
       meter.hidden = false;
-      meter.querySelector('i')?.style.setProperty('--p', `${Math.round((done / checkItems.length) * 100)}%`);
+      meter.querySelector('i').style.setProperty('--p', `${Math.round((done / checkItems.length) * 100)}%`);
+    };
+    for (const item of checkItems) {
+      item.addEventListener('change', () => checks.setDone(item.id, item.checked));
     }
-  };
-  for (const item of checkItems) {
-    const storageKey = `check:${item.id}`;
-    const saved = readPreference(storageKey);
-    if (saved !== null) {
-      item.checked = saved === 'true';
-    }
-    item.addEventListener('change', () => {
-      savePreference(storageKey, String(item.checked));
-      updateCount();
-    });
+    window.addEventListener('osaka:checks', showChecks);
+    showChecks();
   }
-  updateCount();
 
   // 홈 바로 가기: 체크리스트 진행 수
   const summaryCard = document.querySelector('[data-check-ids]');
   const summary = summaryCard?.querySelector('[data-check-summary]');
-  const updateSummary = () => {
-    const ids = summaryCard.dataset.checkIds.split(' ');
-    const done = ids.filter((id) => readPreference(`check:${id}`) === 'true').length;
-    summary.innerHTML = '';
-    summary.append(`${done}/${ids.length} `);
-    const note = document.createElement('small');
-    note.textContent = done === ids.length ? '모두 확인' : '확인함';
-    summary.append(note);
-    const bar = summaryCard.querySelector('[data-check-bar]');
-    if (bar) bar.style.setProperty('--p', `${Math.round((done / ids.length) * 100)}%`);
-  };
-  if (summary) {
+  if (checks && summary) {
+    const updateSummary = () => {
+      const ids = summaryCard.dataset.checkIds.split(' ');
+      const done = ids.filter(checks.isDone).length;
+      const note = document.createElement('small');
+      note.textContent = done === ids.length ? '모두 확인' : '확인함';
+      summary.replaceChildren(`${done}/${ids.length} `, note);
+      summaryCard.querySelector('[data-check-bar]')?.style.setProperty('--p', `${Math.round((done / ids.length) * 100)}%`);
+    };
+    window.addEventListener('osaka:checks', updateSummary);
     updateSummary();
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) updateSummary();
-    });
   }
 
   // 높이를 재서 고정 메뉴가 내용과 포커스를 가리지 않게 한다.
@@ -110,26 +85,27 @@
   observeHeight(document.querySelector('.date-nav'), '--nav-h', false);
   observeHeight(document.querySelector('.app-bar'), '--bar-h', false);
 
-  // 홈 첫 화면: 출발까지 남은 날, 여행 중에는 몇째 날인지 보여 준다.
+  // 홈 첫 화면: 출발까지 남은 날, 여행 중에는 몇째 날인지 보여 준다. 날짜는 일본·한국 시각 기준이다.
   const countdown = document.querySelector('[data-countdown]');
-  if (countdown) {
-    const now = new Date();
-    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-    const start = Date.UTC(2027, 0, 31);
-    const end = Date.UTC(2027, 1, 3);
-    const day = 86400000;
+  const tripDay = () => Math.floor((trip.now() - trip.firstDay) / trip.dayMs) + 1;
+  if (trip && countdown) {
     const badge = countdown.querySelector('b');
     const text = countdown.querySelector('span');
-    if (today < start) {
-      badge.textContent = `D-${Math.round((start - today) / day)}`;
-      text.textContent = '1월 31일 출발까지';
-    } else if (today <= end) {
-      badge.textContent = `${Math.round((today - start) / day) + 1}일째`;
-      text.textContent = '여행 중이에요';
-    } else {
-      badge.textContent = '끝';
-      text.textContent = '잘 다녀왔어요';
-    }
+    const updateCountdown = () => {
+      const day = tripDay();
+      if (day < 1) {
+        badge.textContent = `D-${1 - day}`;
+        text.textContent = '1월 31일 출발까지';
+      } else if (day <= trip.dates.length) {
+        badge.textContent = `${day}일째`;
+        text.textContent = '여행 중이에요';
+      } else {
+        badge.textContent = '끝';
+        text.textContent = '잘 다녀왔어요';
+      }
+    };
+    updateCountdown();
+    window.addEventListener('osaka:day', updateCountdown);
   }
   observeHeight(document.querySelector('.tabbar'), '--tabbar-h', true);
 
@@ -158,11 +134,12 @@
       }
     };
 
-    const today = new Date();
-    const pad = (value) => String(value).padStart(2, '0');
-    const iso = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-    const todayLink = dayLinks.find((link) => link.querySelector('time')?.getAttribute('datetime') === iso);
-    select(todayLink ? todayLink.dataset.day : dayLinks[0].dataset.day, false);
+    const selectToday = () => {
+      const day = trip ? String(tripDay()) : '';
+      select(dayLinks.some((link) => link.dataset.day === day) ? day : dayLinks[0].dataset.day, false);
+    };
+    selectToday();
+    window.addEventListener('osaka:day', selectToday);
 
     for (const link of dayLinks) {
       link.addEventListener('click', (event) => {
@@ -207,4 +184,12 @@
     }
     closedDetails.clear();
   });
+
+  // 안내 페이지를 오프라인용으로 저장한다. 실패해도 화면에는 영향이 없다.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => registration.active?.postMessage('save-guide'))
+      .catch(() => {});
+  }
 })();
