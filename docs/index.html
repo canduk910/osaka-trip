@@ -9,9 +9,12 @@
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="./styles.css?v=20261220">
-  <script src="./guide.js?v=20261220" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./styles.css?v=20261222">
+  <script src="./schedule.js?v=20261222" defer></script>
+  <script src="./checks.js?v=20261222" defer></script>
+  <script src="./guide.js?v=20261222" defer></script>
+  <script src="./today.js?v=20261222" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -38,6 +41,9 @@
       </div>
     </section>
 
+    <!-- 여행 중에는 지금·다음 일정, 출발 전에는 곧 챙길 준비를 today.js가 채운다. -->
+    <section class="shell today" data-today aria-label="지금 할 일" hidden></section>
+
     <section class="shell home-section planner" id="overview" aria-labelledby="calendar-title">
       <div class="section-title"><h2 id="calendar-title">날짜를 골라 보세요</h2><a href="./itinerary.html">4일 상세 일정</a></div>
       <div class="calendar-card">
@@ -61,7 +67,9 @@
             <p class="panel-date"><time datetime="2027-01-31">1월 31일 일요일</time> · 1일째</p>
             <h3 id="panel-1-title">난바 도착, 루쿠아와 포켓몬센터, 도톤보리</h3>
             <ol class="panel-list">
-              <li><span class="time">10:45</span><span class="what">KE723 간사이공항 제1터미널 도착</span><span class="kinds"><span class="kind move">이동</span></span></li>
+              <li><span class="time">06:50</span><span class="what">인천공항 제2터미널 도착</span><span class="kinds"><span class="kind move">이동</span><span class="kind tentative">목표</span></span></li>
+              <li><span class="time">08:00</span><span class="what">루쿠아 사우스 정리권 받기(선착순)</span><span class="kinds"><span class="kind tentative">확인 필요</span></span></li>
+              <li><span class="time">08:50~10:45</span><span class="what">KE723 인천 출발, 간사이 제1터미널 도착</span><span class="kinds"><span class="kind move">이동</span></span></li>
               <li><span class="time">12:05~14:00</span><span class="what">라피트로 난바, 짐 맡기고 늦은 점심</span><span class="kinds"><span class="kind move">이동</span><span class="kind meal">식사</span></span></li>
               <li><span class="time">14:30~15:50</span><span class="what">우메다 루쿠아 사우스 13층, 포켓몬센터와 닌텐도</span><span class="kinds"><span class="kind play">체험</span></span></li>
               <li><span class="time">16:20~17:10</span><span class="what">신사이바시 포켓몬센터 오사카 DX</span><span class="kinds"><span class="kind play">체험</span></span></li>
@@ -77,6 +85,7 @@
             <p class="panel-date"><time datetime="2027-02-01">2월 1일 월요일</time> · 2일째</p>
             <h3 id="panel-2-title">오사카성과 신세카이·덴노지</h3>
             <ol class="panel-list">
+              <li><span class="time">09:00~09:30</span><span class="what">난바 출발, 지하철로 오사카성</span><span class="kinds"><span class="kind move">이동</span></span></li>
               <li><span class="time">09:30~12:00</span><span class="what">오사카성 천수각</span><span class="kinds"><span class="kind play">체험</span></span></li>
               <li><span class="time">12:00~13:30</span><span class="what">점심, 다니마치선으로 덴노지 이동</span><span class="kinds"><span class="kind meal">식사</span><span class="kind move">이동</span></span></li>
               <li><span class="time">13:30~17:00</span><span class="what">하루카스 300, 쓰텐카쿠와 신세카이 거리</span><span class="kinds"><span class="kind play">체험</span></span></li>
@@ -93,10 +102,13 @@
             <p class="panel-status"><span class="badge solid">구매 완료</span> 스튜디오 패스·익스프레스 패스 4 <span class="badge dashed">미공개</span> 2/2 운영 시간(12/19 확인)</p>
             <ol class="panel-list">
               <li><span class="time">08:45~09:45</span><span class="what">난바 출발, 게이트 도착</span><span class="kinds"><span class="kind move">이동</span><span class="kind tentative">목표</span></span></li>
+              <li><span class="time">입장~11:00</span><span class="what">원더랜드에서 시작</span><span class="kinds"><span class="kind play">체험</span></span></li>
               <li class="is-rest"><span class="time">11:00~12:30</span><span class="what">이른 점심과 실내 휴식</span><span class="kinds"><span class="kind meal">식사</span><span class="kind rest">휴식</span></span></li>
               <li><span class="time">12:30~15:00</span><span class="what">미니언 또는 코난, 해리포터 포비든 저니</span><span class="kinds"><span class="kind play">체험</span></span></li>
+              <li><span class="time">15:40</span><span class="what">닌텐도 월드 입구 도착</span><span class="kinds"><span class="kind move">이동</span><span class="kind tentative">목표</span></span></li>
               <li><span class="time">16:00~16:30</span><span class="what">닌텐도 월드 입장 후 마리오카트</span><span class="kinds"><span class="kind play">예약</span></span></li>
               <li><span class="time">16:30~17:00</span><span class="what">요시 어드벤처</span><span class="kinds"><span class="kind play">예약</span></span></li>
+              <li><span class="time">17:00 이후</span><span class="what">닌텐도 월드 사진, 시티워크 저녁</span><span class="kinds"><span class="kind meal">식사</span></span></li>
             </ol>
             <p class="panel-links"><a class="panel-link" href="./itinerary.html#day-3">2월 2일 자세히</a><a class="panel-link quiet" href="./itinerary.html#usj-pass-options">패스 체험과 키 기준</a></p>
           </div>
