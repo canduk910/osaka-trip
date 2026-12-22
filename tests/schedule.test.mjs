@@ -108,7 +108,7 @@ test('준비 목록과 홈의 항목이 데이터와 같다', () => {
   assert.deepEqual(read('index.html').match(/data-check-ids="([^"]+)"/)[1].split(' ').sort(), [...ids].sort());
 });
 test('모든 페이지가 같은 캐시 버전을 쓴다', () => {
-  const pages = ['index', 'itinerary', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'sync-test'];
+  const pages = ['index', 'itinerary', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family'];
   const versions = new Set(pages.flatMap((p) => [...read(`${p}.html`).matchAll(/\?v=([\w-]+)/g)].map((m) => m[1])));
   assert.equal(versions.size, 1);
 });

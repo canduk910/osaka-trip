@@ -460,6 +460,19 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .checklist li:has(input:checked) strong { color: var(--slate); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .checklist li > a { margin-left: 40px; font-size: .88rem; font-weight: 700; color: var(--d3); }
 
+/* 가족 공유: 박스 없이 글자와 기존 버튼만 쓴다 */
+.page-head > .sync-line { margin-top: 12px; font-size: .88rem; }
+.sync-line a { font-weight: 700; color: var(--ink); }
+.family { --day: var(--ink); }
+.family .panel-link:not(.quiet) { color: var(--bg); }
+.family-status { margin-top: 24px; font-size: 1.1rem; font-weight: 800; }
+.family section { margin-top: 18px; }
+.family section h2 { margin-bottom: 8px; font-size: 1.2rem; font-weight: 800; }
+.family .panel-links { margin-top: 16px; }
+.family-note { margin-top: 16px; color: var(--slate); font-size: .9rem; }
+.family details { margin-top: 32px; }
+.family details .field { margin-top: 14px; }
+
 /* ───── 캐릭터 ───── */
 .character-guide { padding-block: clamp(20px, 4vw, 44px) 56px; }
 .character-hero .eyebrow { font-weight: 700; color: var(--d1); margin-bottom: 8px; }

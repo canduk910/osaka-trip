@@ -1,5 +1,5 @@
 // 일정·준비 체크를 이 브라우저에 저장한다. schedule.js 다음에 불러온다.
-// 바뀐 시각(at)은 나중에 가족 휴대폰끼리 상태를 합칠 때 쓴다.
+// 바뀐 시각(at)은 가족 휴대폰끼리 상태를 합칠 때 쓴다(sync.js).
 (() => {
   const PREFIX = 'osaka-winter-2027:';
   const memory = new Map(); // 저장이 막혔거나 미리보기일 때 이번 방문 동안만 기억한다.
@@ -27,13 +27,26 @@
   };
   const announce = () => window.dispatchEvent(new CustomEvent('osaka:checks'));
 
+  const isDone = (id) => read(`check:${id}`) === 'true';
+  const changedAt = (id) => Number(read(`at:${id}`)) || 0;
+  const put = (id, done, at) => {
+    write(`check:${id}`, String(done));
+    write(`at:${id}`, String(at));
+  };
+
   window.OsakaChecks = {
-    isDone: (id) => read(`check:${id}`) === 'true',
-    changedAt: (id) => Number(read(`at:${id}`)) || 0,
+    isDone,
+    changedAt,
     setDone(id, done) {
-      write(`check:${id}`, String(done));
-      write(`at:${id}`, String(Date.now()));
+      // 시계가 느린 휴대폰에서도, 지금 보이는 상태를 보고 누른 것이 더 나중이 되게 한다.
+      put(id, done, Math.max(Date.now(), changedAt(id) + 1));
       announce();
+    },
+    // 가족 시트에서 받은 상태를 바뀐 시각까지 그대로 받아들인다.
+    adopt(updates) {
+      const changed = updates.filter(({ id, done, at }) => isDone(id) !== done || changedAt(id) !== at);
+      for (const { id, done, at } of changed) put(id, done, at);
+      if (changed.length) announce();
     },
   };
 
