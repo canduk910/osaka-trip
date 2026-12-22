@@ -29,7 +29,7 @@
     { id: 'd2-shinsekai', day: 2, time: '15:00~17:00', start: '15:00', end: '17:00', title: '쓰텐카쿠와 신세카이', mapUrl: map('Tsutenkaku+Tower+Osaka') },
     { id: 'd2-spaworld', day: 2, time: '선택', title: '스파월드', optional: true, mapUrl: map('Spa+World+Osaka+Shinsekai') },
     { id: 'd2-nabeya', day: 2, time: '18:00', start: '18:00', title: '나베야 저녁' },
-    { id: 'd2-return', day: 2, time: '저녁 후', start: '19:00', title: '난카이선으로 난바 복귀' },
+    { id: 'd2-return', day: 2, time: '저녁 후', start: '19:00', title: '하기노차야역에서 난바 복귀', mapUrl: map('Haginochaya+Station+Osaka') },
 
     { id: 'd3-depart', day: 3, time: '08:45~09:45', start: '08:45', end: '09:45', title: 'USJ 게이트로 이동', mapUrl: map('Universal+Studios+Japan') },
     { id: 'd3-wonderland', day: 3, time: '입장~11:00', start: '09:45', end: '11:00', title: '원더랜드' },
@@ -52,7 +52,7 @@
   const prep = [
     { id: 'cafe', due: '2026-12-31', title: '포켓몬 카페 좌석 확인' },
     { id: 'usj', due: '2026-12-31', title: 'USJ 티켓 시각 확인' },
-    { id: 'day2-hours', due: '2026-12-31', title: '2월 1일 영업시간 확인' },
+    { id: 'day2-hours', due: '2026-12-31', title: '나베야 예약과 영업 확인' },
     { id: 'lucua', due: '2027-01-29', title: '루쿠아 정리권 필요 여부 확인' },
     { id: 'usj-entry', due: '2027-01-29', title: 'USJ 티켓 화면 저장, 운영 시간 확인' },
     { id: 'airport', due: '2027-01-30', title: '항공편과 라피트 시각 다시 보기' },
