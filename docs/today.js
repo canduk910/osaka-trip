@@ -51,7 +51,12 @@
     el('p', 'panel-links',
       isNow ? button('done', 'panel-link', '완료', `${item.title} 완료`, () => finish(item)) : null,
       link('panel-link quiet', detail(item), '자세히'),
-      item.mapUrl ? link('panel-link quiet', item.mapUrl, '지도') : null));
+      item.mapUrl ? link('panel-link quiet', item.mapUrl, '지도') : null),
+    item.routes ? el('ul', 'route-links', ...item.routes.map((route) => {
+      const node = link('', route.url, el('span', '', route.how));
+      node.append(` ${route.label} 경로`);
+      return el('li', '', node);
+    })) : null);
 
   const smallStop = (label, time, title, href, timing) => el('li', '',
     el('span', 'time', el('span', 'label', label), time ? ` ${time}` : '', timing),
