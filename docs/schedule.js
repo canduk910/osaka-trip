@@ -263,6 +263,7 @@
   const BREAKFAST = (day) => ({ day, label: '아침 먹을 곳', href: `./itinerary.html#meals-${day}` });
   const cues = [
     { day: 1, from: '07:55', to: '08:50', label: '정리권 받기', href: 'https://airwait.jp/WCSP/storeDetail/?storeNo=AKR5096436128' },
+    { day: 1, from: '10:45', to: '12:10', label: '입국할 때 QR코드 쓰는 법', href: './itinerary.html#vjw-guide' },
     { day: 1, from: '12:10', to: '12:45', label: '점심에 쓸 아이 말', href: './say.html#kid' },
     { day: 1, from: '14:30', to: '16:50', label: '포켓몬 스티커 받는 말', href: './say.html#say-sticker' },
     { day: 1, from: '17:10', to: '19:00', dry: 'd1-dotonbori', ...ORDER('imai', '이마이') },
@@ -286,7 +287,7 @@
     { day: 4, from: '11:35', to: '12:45', dry: 'd4-lunch', ...ORDER('jiyuken', '자유헌') },
     { day: 4, from: '12:45', to: '13:30', dry: 'd4-lunch', ...ORDER('rikuro', '리쿠로') },
     { day: 4, from: '14:20', to: '15:05', label: '맡긴 짐 찾는 말', href: './say.html#say-bags' },
-    { day: 4, from: '15:50', to: '16:40', label: '면세 단말기 묻는 말', href: './say.html#say-refund' },
+    { day: 4, from: '15:50', to: '16:40', label: '면세 돌려받는 순서', href: './itinerary.html#tax-refund' },
   ];
 
   // '나베야 예약이 안 됐어요'를 저장하는 열쇠. 체크와 같은 방식이라 가족 시트로도 맞춰진다. 바꾸지 않는다.
