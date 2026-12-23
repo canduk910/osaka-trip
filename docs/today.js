@@ -1,5 +1,5 @@
 // 홈의 "지금 / 다음"과 준비 목록, 상세 일정의 완료 체크와 현재 위치 표시,
-// 비 오는 날과 나베야 예약이 안 된 날, 자기 전에 챙길 것, 오늘의 발견.
+// 비 오는 날과 나베야 예약이 안 된 날, 자기 전에 챙길 것, 오늘의 발견, 다녀온 뒤의 '우리 나흘'.
 (() => {
   const trip = window.OsakaTrip;
   const checks = window.OsakaChecks;
@@ -88,7 +88,8 @@
   const left = (ms) => duration(Math.max(1, Math.ceil((ms - trip.now()) / MINUTE)));
 
   /* ───── 날씨 ───── */
-  // 일본 기상청 예보를 한 시간에 한 번만 읽는다. 못 읽거나 4초를 넘으면 지우고, 화면에서는 그 부분만 사라진다.
+  // 일본 기상청 예보를 한 시간에 한 번만 읽는다. 못 읽으면 5분 뒤에 다시 읽고, 그동안은 받아 둔 것을 보여 준다.
+  // 받아 둔 지 12시간이 넘으면 지운다. 화면에서는 그 부분만 사라진다.
   const FORECAST = 'https://www.jma.go.jp/bosai/forecast/data/forecast/270000.json';
   let asked = 0;
   const savedForecast = () => {
@@ -100,11 +101,20 @@
   };
   const loadForecast = () => {
     const at = Date.now();
-    if (trip.preview || at - Math.max(asked, savedForecast()?.at ?? 0) < 60 * MINUTE) return;
+    const age = at - (savedForecast()?.at ?? 0);
+    if (trip.preview || age < 60 * MINUTE || at - asked < 5 * MINUTE) return;
     asked = at;
     fetch(FORECAST, { signal: AbortSignal.timeout(4000) })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
-      .then((data) => checks.setPref('weather', JSON.stringify({ at, data })), () => checks.setPref('weather', ''));
+      .then((data) => checks.setPref('weather', JSON.stringify({ at, data })), () => {
+        if (age > 12 * 60 * MINUTE) checks.setPref('weather', '');
+      });
+  };
+
+  // 그날의 최고 기온과 비 올 확률. day를 안 주면 오늘. 모르는 것은 빠진다.
+  const weather = (day) => {
+    const { max, rain } = trip.readForecast(savedForecast()?.data, trip.now(), day);
+    return [max === null ? null : `최고 ${max}도`, rain === null ? null : `비 ${rain}%`].filter(Boolean);
   };
 
   /* ───── 홈 ───── */
@@ -118,15 +128,12 @@
     home.querySelector('[data-action="undo"]')?.focus({ preventScroll: true });
   };
 
-  // 해 지기까지 남은 시간, 날씨, '비 오는 날'. 모르는 것은 그 부분만 빠진다.
+  // 해 지기까지 남은 시간, 날씨, '비 오는 날'. 저녁 7시부터는 내일 날씨다. 모르는 것은 그 부분만 빠진다.
   const dayLine = ({ day, open }) => {
     const sunset = trip.clock(day, trip.sunsets[day - 1]);
-    const { max, rain } = trip.readForecast(trip.preview ? null : savedForecast()?.data, trip.now());
-    const facts = [
-      trip.now() < sunset ? `해 지기까지 ${left(sunset)}` : null,
-      max === null ? null : `최고 ${max}도`,
-      rain === null ? null : `비 ${rain}%`,
-    ].filter(Boolean).join(' · ');
+    const tomorrow = trip.isNight(trip.now()) && day < trip.dates.length ? weather(day + 1) : [];
+    const facts = tomorrow.length ? `내일 ${tomorrow.join(' · ')}`
+      : [trip.now() < sunset ? `해 지기까지 ${left(sunset)}` : null, ...weather()].filter(Boolean).join(' · ');
     const canRain = rainAt(day) > 0 || open.some((item) => trip.rained(item, trip.now()));
     return facts || canRain ? el('div', 'today-line', el('p', '', facts), canRain ? rainButton(day) : null) : null;
   };
@@ -167,6 +174,15 @@
       })) : null);
   };
 
+  // 지금 있는 곳에서 볼 것 한 문장. 여행지 화면이 있는 곳이면 그리로 이어진다. '늦었어요'를 펼친 동안에는 비켜 준다.
+  const lookAt = ({ look, day }) => (look && !(look[2] && trip.now() >= trip.clock(day, look[2])) ? look : null);
+  const lookLine = (item) => {
+    const look = lateOpen ? null : lookAt(item);
+    if (!look) return null;
+    const [text, sight] = look;
+    return el('p', 'today-look', sight ? link('', `./places.html#${sight}`, text) : text);
+  };
+
   const mainStop = (label, item, timing, isNow, ...below) => el('li', isNow ? 'now' : '',
     el('span', 'time', el('span', 'label', `${label} `), item.time, timing),
     el('h2', '', item.title),
@@ -175,6 +191,7 @@
       isNow ? button('done', 'panel-link', '완료', `${item.title} 완료`, () => finish(item)) : null,
       link('panel-link quiet', detail(item), '자세히'),
       item.mapUrl ? link('panel-link quiet', item.mapUrl, '지도') : null),
+    isNow || trip.now() >= item.leaveMs ? lookLine(item) : null, // 나설 시각이 지나면 가는 길에 볼 것도 보여 준다.
     item.routes ? routeLinks(item.routes) : null,
     ...below);
 
@@ -182,11 +199,28 @@
     el('span', 'time', el('span', 'label', label), time ? ` ${time}` : '', timing),
     link('what', href, title));
 
-  // 저녁 7시부터 자정까지. 마친 준비는 빠진다.
-  const nightView = () => {
+  // 아이가 고른 그날의 제일 좋았던 것. 이 휴대폰에만 남고, 다녀온 뒤 '우리 나흘'에 모인다.
+  const bestBox = (day, label) => {
+    const box = el('textarea', 'best', checks.pref(`best:${day}`));
+    box.rows = 1;
+    box.maxLength = 120;
+    box.placeholder = '아이 말 그대로 적어요';
+    box.dataset.action = `best:${day}`;
+    box.setAttribute('aria-label', label);
+    box.addEventListener('input', () => checks.setPref(`best:${day}`, box.value.trim()));
+    return box;
+  };
+
+  // 저녁 7시부터 자정까지. 마친 준비는 빠진다. 마지막 날은 그때 비행기 안이라 공항에 닿은 뒤부터 묻는다.
+  const isLastWait = () => trip.now() >= trip.clock(trip.dates.length, '16:40');
+  const nightView = (day) => {
+    if (!trip.isNight(trip.now()) && !isLastWait()) return null;
     const nights = trip.tonight(trip.now(), checks.isDone, isUnbooked());
-    return nights.length ? el('div', 'late', el('h3', '', '자기 전에'),
-      el('ul', 'look', ...nights.map(({ id, text }) => el('li', '', id ? link('', `./checklist.html#${id}`, text) : text)))) : null;
+    return el('div', 'late',
+      nights.length ? el('h3', '', '자기 전에') : null,
+      nights.length ? el('ul', 'look', ...nights.map(({ id, text }) => el('li', '', id ? link('', `./checklist.html#${id}`, text) : text))) : null,
+      el('h3', '', '오늘 제일 좋았던 것'), bestBox(day, '오늘 제일 좋았던 것'),
+      el('p', 'today-note', '이 휴대폰에만 남아요. 다녀오면 홈에 나흘이 모여요.'));
   };
 
   const section = (day, title, aside, ...rest) => {
@@ -215,7 +249,7 @@
     const wet = now.open.filter((item) => item.endMs > trip.now() && isWet(item));
     const later = wet.length && !wet.includes(now.current) && !wet.includes(now.next) ? shown(wet[0]) : null;
     const cue = trip.cueAt(trip.now(), rainAt(now.day), isUnbooked());
-    const night = nightView();
+    const night = nightView(now.day);
     const more = el('p', 'today-more',
       cue ? link('', cue.href, cue.label) : null,
       cue?.href.startsWith('./say.html') ? null : link('', './say.html', '일본어로 보여 주기'),
@@ -228,13 +262,30 @@
         checks.setDone(item.id, false);
         home.querySelector('[data-action="done"]')?.focus({ preventScroll: true });
       }));
-    } else if (now.missed.length && !night) {
+    } else if (now.missed.length && !isLastWait() && !trip.tonight(trip.now(), checks.isDone, isUnbooked()).length) {
       note = el('p', 'today-note', link('', detail(now.missed[0]), `아직 체크 안 한 지난 일정 ${now.missed.length}개`));
     }
     return section(now.day, `${trip.dates[now.day - 1]} · ${now.day}일째`,
       el('p', '', `${now.total}개 중 ${now.done}개 완료`), dayLine(now), list,
       later ? el('p', 'today-note', link('', detail(later), `비 때문에 바뀐 일정: ${later.time} ${later.title}`)) : null,
       more, night, note);
+  };
+
+  // 떠나기 전 아흐레 밤에 한 곳씩 읽는다.
+  const storyView = () => {
+    const sight = trip.storyAt(trip.now());
+    return sight && section(sight.day, '오늘 밤 이야기', null, el('p', 'today-story', link('', `./places.html#${sight.id}`, sight.title)));
+  };
+  // 사흘 전부터 나흘 날씨. 기상청 주간 예보에 네 날이 모두 들어온다.
+  const SKY = 3 * trip.dayMs;
+  const skyView = () => {
+    if (trip.now() < trip.firstDay - SKY) return null;
+    const days = trip.dates.map((date, i) => ({ date, day: i + 1, words: weather(i + 1) })).filter(({ words }) => words.length);
+    return days.length ? el('ul', 'sky', ...days.map(({ date, day, words }) => {
+      const li = el('li', '', el('b', '', date), ...words.map((word) => el('span', '', word)));
+      li.dataset.day = day;
+      return li;
+    })) : null;
   };
 
   const prepView = () => {
@@ -249,32 +300,82 @@
     return section(2, '곧 챙길 준비', link('', './checklist.html', '전체 보기'), list);
   };
 
-  // 여행 중 첫 사진은 그날 사진. 첫날은 도톤보리 그대로 둔다.
-  const showDayPhoto = (day) => {
-    const hero = document.querySelector('.hero .ph');
-    const from = document.querySelector(`.day-panel[data-panel="${day}"] .ph`);
-    if (day === 1 || !hero || !from || hero.dataset.shown === String(day)) return;
+  const copyPhoto = (from, sizes = '100vw') => {
     const copy = from.cloneNode(true);
-    copy.dataset.shown = day;
     const photo = copy.querySelector('img');
-    if (photo) { photo.loading = 'eager'; photo.sizes = '100vw'; }
+    if (photo) { photo.loading = 'eager'; photo.sizes = sizes; }
+    return copy;
+  };
+  const dayPhoto = (day) => document.querySelector(`.day-panel[data-panel="${day}"] .ph`);
+
+  // 다녀온 뒤의 '우리 나흘'. 아이 말을 크게, 그날 찾은 것은 사진으로. 사진은 일정 화면의 것을 그대로 가져온다.
+  let findPhotos = null;
+  const loadFinds = () => {
+    if (findPhotos) return;
+    findPhotos = new Map();
+    fetch('./itinerary.html').then((response) => response.text()).then((text) => {
+      const page = new DOMParser().parseFromString(text, 'text/html');
+      findPhotos = new Map(trip.finds.map(({ id }) => [id, document.importNode(page.querySelector(`#${id} .ph`), true)]));
+      // 첫 사진은 우리가 떠나던 저녁의 간사이공항으로 바꾼다.
+      document.querySelector('.hero .ph').replaceWith(copyPhoto(document.importNode(page.querySelector('#d4-flight .ph:last-child'), true)));
+      renderHome();
+    }).catch(() => { findPhotos = null; }); // 다음에 그릴 때 다시 읽는다.
+  };
+  const memoryView = () => {
+    const days = trip.dates.map((date, i) => {
+      const day = i + 1;
+      const found = trip.finds.filter((find) => find.day === day && isFound(find.id));
+      const photos = found.filter(({ id }) => findPhotos.has(id));
+      const node = el('section', 'memory',
+        copyPhoto(dayPhoto(day)),
+        el('p', 'panel-date', `${date} · ${day}일째`),
+        bestBox(day, `${day}일째에 제일 좋았던 것`),
+        photos.length ? el('ul', 'memory-finds', ...photos.map(({ id, title }) => {
+          // 작은 사진이라 출처는 '오늘의 발견'처럼 사진 아래에 둔다.
+          const photo = copyPhoto(findPhotos.get(id), '34vw');
+          const credit = photo.querySelector('.credit');
+          return el('li', '', photo, el('b', '', title), credit);
+        })) : null);
+      node.dataset.day = day;
+      return node;
+    });
+    return el('div', '', el('div', 'section-title', el('h2', '', '우리 나흘'), textButton('print', '종이로 뽑기', null, () => window.print())), ...days);
+  };
+
+  // 여행 중 첫 사진은 지금 있는 여행지 사진, 아니면 그날 사진. 첫날은 도톤보리 그대로 둔다.
+  const showPhoto = ({ day, current }) => {
+    const hero = document.querySelector('.hero .ph');
+    const sight = current && lookAt(shown(current))?.[1];
+    const from = (sight && document.querySelector(`.place[href="./places.html#${sight}"] .ph`)) || dayPhoto(day);
+    const key = sight || (day === 1 ? '' : String(day));
+    if (!hero || !from || (hero.dataset.shown ?? '') === key) return;
+    if (!key) {
+      hero.replaceWith(firstPhoto);
+      return;
+    }
+    const copy = copyPhoto(from);
+    copy.dataset.shown = key;
     hero.replaceWith(copy);
   };
+  const firstPhoto = document.querySelector('.hero .ph');
 
   const renderHome = () => {
     const now = state();
     root.classList.toggle('trip-now', now.phase === 'during');
-    if (now.phase === 'during') {
-      loadForecast();
-      showDayPhoto(now.day);
-    }
-    const card = now.phase === 'during' ? tripView(now) : now.phase === 'before' ? prepView() : null;
-    if (card && home.firstElementChild?.isEqualNode(card)) return;
+    root.classList.toggle('trip-after', now.phase === 'after');
+    if (now.phase !== 'after' && trip.now() >= trip.firstDay - SKY) loadForecast();
+    if (now.phase === 'during') showPhoto(now);
+    if (now.phase === 'after') loadFinds();
+    // 아이 말을 적는 동안에는 다시 그리지 않는다. 자판이 닫히고 쓰던 글자가 끊긴다.
+    if (document.activeElement?.matches('.best') && home.contains(document.activeElement)) return;
+    const cards = (now.phase === 'during' ? [tripView(now)] : now.phase === 'before' ? [storyView(), skyView(), prepView()] : [memoryView()]).filter(Boolean);
+    const same = cards.length === home.childElementCount && cards.every((card, i) => home.children[i].isEqualNode(card));
+    if (same) return;
     // 1분마다 다시 그려도 누르려던 버튼과 링크의 포커스를 잃지 않게 한다.
     const active = home.contains(document.activeElement) ? document.activeElement : null;
     const place = active && (active.dataset.action ? `[data-action="${active.dataset.action}"]` : `a[href="${active.getAttribute('href')}"]`);
-    home.replaceChildren(...(card ? [card] : []));
-    home.hidden = !card;
+    home.replaceChildren(...cards);
+    home.hidden = !cards.length;
     if (place) home.querySelector(place)?.focus({ preventScroll: true });
   };
 
@@ -480,7 +581,11 @@
 
   let shownDay = state().day;
   const tick = () => {
-    if (document.hidden) return;
+    if (document.hidden) {
+      // 적던 칸에서 나와야 다시 켰을 때 화면이 지금 시각으로 바뀐다.
+      if (document.activeElement?.matches('.best')) document.activeElement.blur();
+      return;
+    }
     const { day } = state();
     if (day !== shownDay) {
       shownDay = day;

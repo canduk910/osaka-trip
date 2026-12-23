@@ -195,7 +195,7 @@ small { font-size: .86rem; }
 /* 지금 / 다음. 박스 없이 홈 시간표(.panel-list)의 점과 글자만 쓴다 */
 .today { padding-top: clamp(24px, 4vw, 40px); }
 .today-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-.today-head > :last-child { margin-top: 0; color: var(--slate); font-size: .88rem; }
+.today-head > :last-child:not(.panel-date) { margin-top: 0; color: var(--slate); font-size: .88rem; }
 .today-list .label { color: var(--day); font-weight: 800; }
 .today-list .until { color: var(--slate); font-weight: 500; }
 .today-list:not(:has(> li + li))::before { display: none; }
@@ -211,7 +211,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .today-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 700; }
 
 /* 글자 버튼. 누르면 켜지는 것은 밑줄 대신 활동 종류처럼 점과 색을 붙인다 */
-.text-btn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; cursor: pointer; }
+.text-btn { min-width: max-content; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; cursor: pointer; }
 .text-btn[aria-pressed="true"] { color: var(--k-move); font-weight: 800; text-decoration: none; }
 .text-btn[aria-pressed="true"]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: .1em; }
 
@@ -236,6 +236,33 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .late-drops .is-gone b { color: var(--slate); text-decoration: line-through; }
 .late-drops .is-gone span { color: var(--day); font-weight: 700; }
 .preview-note { padding: 6px var(--gut); font-size: .8rem; color: var(--slate); text-align: center; }
+
+/* 지금 여기서 볼 것, 떠나기 전 밤 이야기와 나흘 날씨 */
+.today > * + * { margin-top: 28px; }
+.today-look { margin-top: 12px; font-size: 1.05rem; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.today-look a { display: inline-block; padding-block: 6px; text-decoration-color: var(--day); }
+.today-story a { display: inline-block; padding-block: 6px; font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; text-decoration-color: var(--day); }
+.sky { list-style: none; margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sky b { display: block; color: var(--day); font-weight: 800; letter-spacing: -.02em; }
+.sky span { display: block; font-size: .92rem; line-height: 1.5; }
+
+/* 아이가 고른 그날의 제일 좋았던 것. 상자 없이 큰 글자로 적고, 다녀온 뒤에는 그날 사진 아래에 그대로 남는다 */
+.best { display: block; width: 100%; margin: 4px 0 0; padding: 6px 0; border: 0; background: none; color: var(--ink); caret-color: var(--accent); font: inherit; font-size: clamp(1.4rem, 5.8vw, 1.9rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.3; resize: none; field-sizing: content; }
+.late h3:has(+ .best) { margin-top: 24px; }
+.best::placeholder { color: var(--slate); font-weight: 500; opacity: 1; }
+.best:focus-visible { outline: 0; }
+/* 글자에 맞춰 늘어나지 않는 브라우저에서는 네 줄을 미리 비워 둔다 */
+@supports not (field-sizing: content) { .best { min-height: 5.4em; } }
+
+/* 다녀온 뒤: 우리 나흘 */
+.trip-after :is([aria-labelledby="facts-title"], [aria-labelledby="shortcut-title"], #overview, .places-section, .hero-intro) { display: none; }
+.trip-after .model { padding-top: clamp(36px, 6vw, 72px); }
+.memory + .memory { margin-top: 44px; }
+.memory > .ph { --ar: 16 / 10; margin-bottom: 16px; }
+.memory-finds { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.memory-finds .ph { --ar: 4 / 5; border-radius: var(--r-sm); }
+.memory-finds b { display: block; margin-top: 8px; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+@media (max-width: 760px) { .memory > .ph { margin-inline: calc(-1 * var(--gut)); border-radius: 0; } }
 
 /* 여행 중에는 첫 화면 사진을 낮춰 지금, 나설 시각, 다음이 함께 보이게 한다 */
 .trip-now .hero { min-height: min(22svh, 300px); }
@@ -294,6 +321,8 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .model-days::-webkit-scrollbar { display: none; }
 .model-days button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--slate); font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .model-days button[aria-pressed="true"] { color: var(--day); font-weight: 800; }
+.model-days button:focus-visible { outline-offset: -3px; }
+.castle-model .model-days button[aria-pressed="false"] { color: var(--ink); }
 .model-stage { position: relative; max-width: calc(var(--max) + 2 * var(--gut)); height: clamp(400px, 104vw, 620px); margin-inline: auto; overflow: hidden; }
 .model-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; -webkit-mask: linear-gradient(transparent, #000 9%, #000 86%, transparent); mask: linear-gradient(transparent, #000 9%, #000 86%, transparent); }
 .model-stage canvas:active { cursor: grabbing; }
@@ -328,6 +357,66 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .place .when { color: var(--day); font-weight: 700; }
 .places-wrap { max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; }
 @media (max-width: 760px) { .places { grid-auto-columns: 62%; } }
+
+/* ───── 여행지 ───── */
+/* 주소 끝의 이름에 맞는 한 곳만 보인다. 이름이 없으면 아홉 곳의 차례다. 스크립트가 없어도 된다 */
+html:has(.places-page) { scroll-behavior: auto; }
+.places-page { padding-top: 0; }
+.sight { display: none; }
+.sight:target { display: grid; }
+.sight:focus, main:focus { outline: 0; }
+.places-page:has(.sight:target) .sights, .is-opening .sights { display: none; }
+.sights .page-head { padding-top: clamp(24px, 5vw, 44px); }
+.sights ol { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 28px; }
+.sights li > a, .sight-next { display: grid; text-decoration: none; }
+.sights .ph { --ar: 4 / 3; margin-bottom: 12px; }
+.sights span:not(.credit), .sight-next > span { color: var(--day); font-size: .95rem; font-weight: 700; }
+.sights li b, .sight-next b { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; }
+.sights small { margin-top: 4px; color: var(--slate); font-size: .98rem; }
+.sight { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.sight-hero { --ar: 4 / 5; }
+.sight h1 { margin-top: 2px; font-size: clamp(2.5rem, 11vw, 4.2rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.02; }
+.sight-lead { margin-top: 14px; font-size: 1.08rem; text-wrap: pretty; }
+.sight-see { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 32px; }
+.sight-see h2 { color: var(--day); font-size: clamp(1.5rem, 6vw, 1.9rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+.sight-see p { margin-top: 6px; font-size: 1.05rem; text-wrap: pretty; }
+.sight-see .ph { margin-top: 16px; }
+.sight-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; margin-top: 16px; }
+.sight-pair .ph { margin-top: 0; }
+#dotonbori .sight-pair { grid-template-columns: minmax(0, 1fr); }
+.sight-pair .ph .credit, .sight-next .ph .credit { white-space: normal; border-radius: 11px; }
+.sight-one { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-top: 48px; }
+.sight-one span { flex: 1 0 100%; color: var(--slate); font-size: .95rem; font-weight: 600; }
+.sight-one b, .sight-one em { font-size: clamp(1.5rem, 6vw, 1.9rem); font-weight: 800; font-style: normal; letter-spacing: -.04em; line-height: 1.25; }
+.sight-note { color: var(--slate); }
+/* 아이에게 읽어 주는 글. 이 화면에서 가장 크게, 소리 내어 읽기 좋은 줄 간격으로 */
+.sight-story { margin-block: 56px; }
+.sight-story p { font-size: clamp(1.55rem, 6.6vw, 2.1rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.42; text-wrap: pretty; }
+.sight-story p + p { margin-top: .7em; }
+.sight-short b { font-weight: 800; }
+.sight .panel-links { margin-top: 24px; }
+.sight .source-links { margin-top: 20px; }
+.sight-next { margin-top: 32px; }
+.sight-next .ph { --ar: 16 / 10; margin-bottom: 14px; }
+.castle-model { margin-top: 24px; }
+.castle-stage { position: relative; height: clamp(430px, 122vw, 600px); overflow: hidden; }
+.castle-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.castle-stage canvas:active { cursor: grabbing; }
+.castle-said { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; font-weight: 600; }
+@media (max-width: 760px) {
+  .sights ol { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .sights .ph, .sight-hero, .sight-see .ph, .sight-pair, .castle-stage, .sight-next .ph { margin-inline: calc(-1 * var(--gut)); border-radius: 0; }
+  .sight-pair .ph { margin-inline: 0; }
+}
+@media (min-width: 900px) {
+  .sights ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sight { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(32px, 5vw, 72px); padding-top: 32px; }
+  .sight-hero { position: sticky; top: calc(var(--bar-h) + 32px); align-self: start; max-height: calc(100vh - var(--bar-h) - 64px); width: 100%; }
+  .sight-next { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(32px, 5vw, 72px); align-items: center; margin-top: 72px; }
+  .sight-next .ph { grid-row: 1 / span 2; margin-bottom: 0; }
+  .sight-next > span { align-self: end; }
+  .sight-next b { align-self: start; font-size: 2.8rem; }
+}
 
 /* 바로 가기 */
 .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -481,7 +570,7 @@ p.swap b { margin-right: 4px; color: var(--k-move); font-weight: 800; }
 .finds li:not(.is-found) .find-back { color: transparent; }
 .finds.can-turn .find-card { transition: transform .9s cubic-bezier(.45, .05, .3, 1); }
 .finds.can-turn .ph { transition: filter 0s .38s; }
-.finds li > .credit { display: block; margin-top: 6px; color: var(--slate); font-size: .72rem; line-height: 1.4; text-decoration: none; }
+:is(.finds, .memory-finds) li > .credit { display: block; margin-top: 6px; color: var(--slate); font-size: .72rem; line-height: 1.4; text-decoration: none; }
 @media (max-width: 760px) {
   .finds ul { margin-block: -8px -22px; padding-block: 22px; overflow-y: hidden; }
   .finds ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64%; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
@@ -701,6 +790,7 @@ details[open] summary { margin-bottom: 8px; }
   :root { color-scheme: light; }
   body { padding-bottom: 0 !important; background: #fff; }
   .app-bar { position: static; backdrop-filter: none; }
+  .best::placeholder { color: transparent; }
   .press-hint, [aria-labelledby="shortcut-title"], .tabbar, .footer, .skip-link, .today, .done-check, .text-btn, .day-rain, .find-press, .preview-note, .date-nav, .jump-links, .shop-search, .cal-hint, .panels-all, .panel-links, .next-link, .places-section, .model, .gallery, .stop-ph, .map-links, .route-links, .meal-map, .map-link, .day-cover, .hero .ph, .page-cover .ph, .day-panel .ph { display: none !important; }
   .hero { min-height: 0; color: #000; background: none; }
   .hero::after { display: none; }
@@ -729,6 +819,20 @@ details[open] summary { margin-bottom: 8px; }
   .ticket-pdf { width: 100%; height: auto; min-height: 90vh; border: 0; }
   .ticket-img { max-width: 100%; max-height: 95vh; height: auto; border: 0; }
   .ticket-card { break-inside: avoid; }
+  .places-page:not(:has(.sight:target)) .sights { display: none; }
+  .places-page:not(:has(.sight:target)) .sight, .sight:target { display: block; }
+  .sight + .sight { margin-top: 28px; }
+  .sight .ph, .sight-next, .castle-model { display: none !important; }
+  .sight h1 { font-size: 1.7rem; }
+  .sight-see { margin-top: 12px; gap: 8px; }
+  .sight-see h2, .sight-one b, .sight-one em { font-size: 1.05rem; }
+  .sight-one { margin-top: 14px; }
+  .sight-story { margin-block: 14px; }
+  .sight-story p { font-size: 1.05rem; }
+  .sight-see li, .sight-story { break-inside: avoid; }
+  .trip-after .today { display: block !important; }
+  .trip-after main > :not(.today), .trip-after .app-bar { display: none !important; }
+  .memory { break-inside: avoid; }
 }
 
 /* ───── 일본어로 보여 주기 ───── */
@@ -742,7 +846,7 @@ details[open] summary { margin-bottom: 8px; }
 .say-link a { display: inline-block; padding-block: 8px; font-size: clamp(1.4rem, 5.6vw, 1.7rem); font-weight: 800; letter-spacing: -.035em; color: var(--accent); text-decoration: none; }
 .say-link a[href^="http"]::after { content: " ↗" / ""; }
 .say-link small { display: block; margin-top: -4px; color: var(--slate); }
-.say-jump { display: flex; gap: 24px; margin-top: 12px; }
+.say-jump { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 12px; }
 .say-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
 .say > section { padding-top: clamp(48px, 9vw, 80px); }
 .say h2 { font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
@@ -759,6 +863,15 @@ details[open] summary { margin-bottom: 8px; }
 .say-list small { display: block; margin-top: 4px; color: var(--slate); }
 .say-list small [lang="ja"] { display: inline; font-size: inherit; }
 .say-list button:hover b { color: var(--accent); }
+
+/* 아이가 말해요: 아이가 보고 읽도록 소리를 가장 크게 */
+.kid-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.kid-list > li { padding-block: 14px; }
+.kid-list button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.kid-list b { display: block; font-size: clamp(1.9rem, 8.4vw, 2.7rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; text-wrap: balance; }
+.kid-list button.is-on b { color: var(--accent); }
+.kid-list span { display: inline-block; margin: 6px 12px 0 0; }
+.kid-list [lang="ja"] { color: var(--slate); font-size: .98rem; }
 
 /* 주문: 날짜는 그날 색, 가게 이름은 크게. 누르면 그 자리에서 메뉴가 펼쳐진다 */
 .say-days section { margin-top: 32px; }
