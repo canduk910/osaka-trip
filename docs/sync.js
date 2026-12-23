@@ -169,7 +169,9 @@
       const link = document.createElement('a');
       link.href = './family.html';
       link.textContent = connection() ? '공유 설정' : '가족과 공유하기';
-      line.replaceChildren(`${window.OsakaSync.describe()} `, link);
+      // 연결하지 않았으면 아이폰에서 지워질 수 있다는 것과, 그럴 때 할 일을 함께 알린다.
+      const care = connection() ? '' : '. 아이폰 Safari는 7일 넘게 누르지 않으면 지울 수 있으니 가끔 열어서 눌러요. 지워졌으면 다시 체크하고, 라피트 표는 구매 메일로 확인해요.';
+      line.replaceChildren(`${window.OsakaSync.describe()}${care} `, link);
       line.hidden = false;
     };
     show();

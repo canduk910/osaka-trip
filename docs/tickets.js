@@ -26,21 +26,12 @@
     kindCustomWrap: document.querySelector('[data-kind-custom]'),
     kindCustom: document.querySelector('[data-ticket-kind-custom]'),
     files: document.querySelector('[data-ticket-files]'),
+    section: document.querySelector('[data-wallet-list]'),
     list: document.querySelector('[data-ticket-list]'),
-    empty: document.querySelector('[data-ticket-empty]'),
-    count: document.querySelector('[data-ticket-count]'),
-    viewer: document.querySelector('[data-viewer]'),
-    viewerName: document.querySelector('[data-viewer-name]'),
-    viewerBody: document.querySelector('[data-viewer-body]'),
-    viewerNewtab: document.querySelector('[data-viewer-newtab]'),
-    viewerDownload: document.querySelector('[data-viewer-download]'),
-    viewerPrint: document.querySelector('[data-viewer-print]'),
-    viewerClose: document.querySelector('[data-viewer-close]'),
+    fileList: document.querySelector('[data-ticket-files-list]'),
   };
 
   let db = null;
-  let currentRecord = null;
-  let currentUrl = null;
 
   const say = (text) => {
     els.msg.textContent = text;
@@ -71,12 +62,6 @@
   const getAll = () => new Promise((resolve, reject) => {
     const req = db.transaction(STORE).objectStore(STORE).getAll();
     req.onsuccess = () => resolve(req.result || []);
-    req.onerror = () => reject(req.error);
-  });
-
-  const getRecord = (id) => new Promise((resolve, reject) => {
-    const req = db.transaction(STORE).objectStore(STORE).get(id);
-    req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
 
@@ -116,65 +101,135 @@
     return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   };
 
-  // --- 목록 렌더링 ---
-  const createCard = (record) => {
-    const li = document.createElement('li');
-    li.className = 'ticket-card';
-    li.dataset.id = record.id;
-
-    const badge = document.createElement('span');
-    badge.className = 'badge ticket-kind';
-    badge.textContent = record.label;
-
-    const name = document.createElement('strong');
-    name.className = 'ticket-name';
-    name.textContent = record.name;
-
-    const meta = document.createElement('small');
-    meta.className = 'ticket-meta';
-    meta.textContent = `${record.type} · ${formatSize(record.size)} · ${formatDate(record.addedAt)}에 저장`;
-
-    const actions = document.createElement('p');
-    actions.className = 'ticket-actions';
-
-    const viewBtn = document.createElement('button');
-    viewBtn.type = 'button';
-    viewBtn.className = 'ticket-action';
-    viewBtn.textContent = '전체 보기';
-    viewBtn.addEventListener('click', () => openViewer(record.id));
-
-    const downloadBtn = document.createElement('button');
-    downloadBtn.type = 'button';
-    downloadBtn.className = 'ticket-action';
-    downloadBtn.textContent = '원본 다운로드';
-    downloadBtn.addEventListener('click', () => downloadOriginal(record));
-
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.className = 'ticket-action danger';
-    removeBtn.textContent = '삭제';
-    removeBtn.addEventListener('click', () => removeTicket(record));
-
-    actions.append(viewBtn, downloadBtn, removeBtn);
-    li.append(badge, name, meta, actions);
-    return li;
+  const make = (tag, className, ...children) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.append(...children);
+    return node;
   };
+  const button = (text, onClick, className = 'text-btn') => {
+    const node = make('button', className, text);
+    node.type = 'button';
+    node.addEventListener('click', onClick);
+    return node;
+  };
+
+  // --- 보여 주는 화면: 같은 종류의 티켓을 흰 화면에 한 장씩, 옆으로 넘긴다 ---
+  // 삭제 같은 버튼은 여기에 두지 않는다. 직원 앞에서 잘못 누르면 안 된다.
+  const sheet = make('dialog', 'ticket-sheet');
+  sheet.setAttribute('aria-labelledby', 'ticket-sheet-title');
+  const title = make('h2');
+  title.id = 'ticket-sheet-title';
+  const place = make('b');
+  const fileName = make('span');
+  const pages = make('div', 'ticket-pages');
+  pages.tabIndex = 0;
+  const prev = button('이전', () => turn(-1), '');
+  const close = button('닫기', () => hide(), '');
+  const next = button('다음', () => turn(1), '');
+  sheet.append(make('div', 'ticket-head', title, make('p', '', place, ' ', fileName)), pages, make('p', 'ticket-foot', prev, close, next));
+  document.body.append(sheet);
+
+  let group = [];
+  let urls = [];
+  let opener = null;
+  let lock = null;
+  const at = () => Math.min(group.length - 1, Math.max(0, Math.round(pages.scrollLeft / (pages.clientWidth || 1))));
+  const mark = () => {
+    const index = at();
+    if (!group[index]) return;
+    place.textContent = group.length > 1 ? `${group.length}장 중 ${index + 1}번째` : '';
+    fileName.textContent = group[index].name;
+    prev.disabled = index === 0;
+    next.disabled = index === group.length - 1;
+  };
+  const turn = (step) => pages.scrollTo({ left: (at() + step) * pages.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const page = (record, url) => {
+    if (record.type !== 'application/pdf') {
+      const img = make('img');
+      img.src = url;
+      img.alt = record.name; // 파일 이름은 alt에도 텍스트로만 넣는다.
+      return make('div', 'ticket-page', img);
+    }
+    // object로 넣으면 브라우저 PDF 뷰어가 모든 페이지를 그대로 보여 준다.
+    const link = make('a', '', '새 탭에서 열기');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const object = make('object', '', make('p', '', '이 브라우저는 PDF를 화면 안에 보여 주지 못해요. ', link));
+    object.type = 'application/pdf';
+    object.data = url;
+    return make('div', 'ticket-page', object);
+  };
+  // 보여 주는 동안 화면이 꺼지지 않게 한다. 지원하지 않으면 넘어간다.
+  const stayAwake = async () => {
+    try {
+      const wanted = await navigator.wakeLock?.request('screen');
+      if (sheet.open) lock = wanted; else wanted?.release();
+    } catch { /* 배터리 절약 상태 등에서는 거절될 수 있다 */ }
+  };
+  const isShowing = () => history.state?.ticket === true;
+  const show = (records, from) => {
+    group = records;
+    urls = records.map((record) => URL.createObjectURL(new Blob([record.data], { type: record.type })));
+    opener = from;
+    title.textContent = records[0].label;
+    pages.replaceChildren(...records.map((record, index) => page(record, urls[index])));
+    sheet.showModal();
+    history.pushState({ ticket: true }, ''); // 뒤로 가기로도 닫힌다.
+    pages.scrollLeft = 0;
+    mark();
+    stayAwake();
+  };
+  const hide = () => { if (isShowing()) history.back(); else sheet.close(); };
+  pages.addEventListener('scroll', mark, { passive: true });
+  sheet.addEventListener('cancel', (event) => { if (event.cancelable) { event.preventDefault(); hide(); } });
+  sheet.addEventListener('close', () => {
+    lock?.release().catch(() => {});
+    lock = null;
+    for (const url of urls) URL.revokeObjectURL(url);
+    urls = [];
+    pages.replaceChildren();
+    if (isShowing()) history.back();
+    opener?.focus();
+  });
+  window.addEventListener('popstate', () => { if (sheet.open) sheet.close(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && sheet.open) stayAwake(); });
+  window.addEventListener('resize', mark);
+  if (isShowing()) history.back(); // 크게 띄운 채 새로고침했으면 쌓아 둔 기록을 되돌린다.
+
+  // --- 목록 렌더링 ---
+  const createGroup = (records) => {
+    const open = button('', () => show(records, open), 'ticket-open');
+    open.append(make('b', '', records[0].label), make('span', '', records.length > 1 ? `${records.length}장, 옆으로 넘겨 보여 줘요` : '1장'));
+    return make('li', '', open);
+  };
+  const createFile = (record) => make('li', '',
+    make('b', '', record.name),
+    make('small', '', `${record.label} · ${formatSize(record.size)} · ${formatDate(record.addedAt)}에 저장`),
+    make('p', 'ticket-actions',
+      button('새 탭에서 열기', () => openOriginal(record)),
+      button('원본 다운로드', () => downloadOriginal(record)),
+      button('삭제', () => removeTicket(record))));
 
   const render = async () => {
     if (!db) return; // DB 핸들이 없으면 목록을 그리지 않는다.
     let records;
     try {
-      records = (await getAll()).sort((a, b) => a.addedAt - b.addedAt);
+      records = await getAll();
     } catch (error) {
       say('저장된 티켓 목록을 불러오지 못했어요. 페이지를 새로고침해 보세요.');
       return;
     }
-    els.list.textContent = '';
-    for (const record of records) {
-      els.list.append(createCard(record));
-    }
-    els.empty.hidden = records.length > 0;
-    els.count.textContent = records.length ? `(${records.length}개)` : '';
+    // 종류는 고르는 칸의 순서대로, 같은 종류는 파일 이름 순서대로. 한꺼번에 넣어도 1, 2, 3이 섞이지 않는다.
+    const kinds = Object.keys(KIND_LABELS);
+    records.sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || a.label.localeCompare(b.label, 'ko')
+      || a.name.localeCompare(b.name, 'ko', { numeric: true }) || a.addedAt - b.addedAt);
+    const groups = Map.groupBy ? [...Map.groupBy(records, (record) => record.label).values()]
+      : [...new Set(records.map((record) => record.label))].map((label) => records.filter((record) => record.label === label));
+    els.list.replaceChildren(...groups.map(createGroup));
+    els.fileList.replaceChildren(...records.map(createFile));
+    els.section.hidden = !records.length;
   };
 
   // --- 추가 ---
@@ -191,11 +246,18 @@
     const label = currentLabel();
     let saved = 0;
     const messages = [];
+    const sameBytes = (a, b) => { const x = new Uint8Array(a); const y = new Uint8Array(b); return x.length === y.length && x.every((byte, i) => byte === y[i]); };
     for (const file of fileList) {
       try {
         const type = await detectType(file);
         if (!type) {
           messages.push(`${file.name}은(는) 저장할 수 있는 원본 파일(PDF·JPEG·PNG)이 아니라서 저장하지 않았어요`);
+          continue;
+        }
+        const data = await file.arrayBuffer(); // 원본 바이트를 그대로 저장한다.
+        const twin = (await getAll()).find((other) => other.label === label && other.size === file.size && sameBytes(other.data, data));
+        if (twin) {
+          messages.push(`${file.name}은(는) 이미 있어서 또 넣지 않았어요`);
           continue;
         }
         const record = {
@@ -206,7 +268,7 @@
           type,
           size: file.size,
           addedAt: Date.now(),
-          data: await file.arrayBuffer(), // 원본 바이트를 그대로 저장한다.
+          data,
         };
         await putRecord(record);
         saved += 1;
@@ -224,68 +286,15 @@
     await render();
   };
 
-  // --- 원본 보기 / 다운로드 / 삭제 ---
-  const revokeUrl = () => {
-    if (currentUrl) {
-      URL.revokeObjectURL(currentUrl);
-      currentUrl = null;
-    }
-  };
-
-  const fillViewer = () => {
-    // currentRecord와 currentUrl이 있는 상태에서 뷰어 내용을 채운다.
-    els.viewerBody.textContent = '';
-    if (currentRecord.type === 'application/pdf') {
-      // object로 넣으면 브라우저 PDF 뷰어가 모든 페이지를 그대로 보여 준다.
-      const object = document.createElement('object');
-      object.className = 'ticket-pdf';
-      object.type = 'application/pdf';
-      object.data = currentUrl;
-      const fallback = document.createElement('p');
-      fallback.textContent = '이 브라우저는 PDF를 화면 안에 바로 표시하지 못해요. 아래 링크로 원본을 열거나 내려받으세요.';
-      object.append(fallback);
-      els.viewerBody.append(object);
-    } else {
-      const img = document.createElement('img');
-      img.className = 'ticket-img';
-      img.src = currentUrl;
-      img.alt = currentRecord.name; // 파일 이름은 alt에도 텍스트로만 넣는다.
-      els.viewerBody.append(img);
-    }
-    els.viewerName.textContent = currentRecord.name;
-    els.viewerNewtab.href = currentUrl;
-    els.viewerDownload.href = currentUrl;
-    els.viewerDownload.setAttribute('download', currentRecord.name);
-  };
-
-  const openViewer = async (id) => {
-    let record;
-    try {
-      record = await getRecord(id);
-    } catch (error) {
-      say('티켓 정보를 읽지 못했어요. 페이지를 새로고침해 보세요.');
-      return;
-    }
-    if (!record) {
-      say('티켓을 찾지 못했어요. 목록을 다시 불러왔어요.');
-      await render();
-      return;
-    }
-    revokeUrl();
-    currentRecord = record;
-    currentUrl = URL.createObjectURL(new Blob([record.data], { type: record.type }));
-    fillViewer();
-    els.viewer.hidden = false;
-    els.viewer.scrollIntoView({ block: 'start' });
-  };
-
-  const closeViewer = () => {
-    els.viewer.hidden = true;
-    els.viewerBody.textContent = '';
-    els.viewerNewtab.removeAttribute('href');
-    els.viewerDownload.removeAttribute('href');
-    revokeUrl();
-    currentRecord = null;
+  // --- 새 탭에서 열기 / 다운로드 / 삭제 ---
+  const openOriginal = (record) => {
+    const url = URL.createObjectURL(new Blob([record.data], { type: record.type }));
+    const a = make('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   };
 
   const downloadOriginal = (record) => {
@@ -309,14 +318,13 @@
     } catch (error) {
       say(`삭제에 실패했어요: ${record.name}`);
     }
-    if (currentRecord && currentRecord.id === record.id) closeViewer();
     await render();
   };
 
   // --- 오프라인(서비스 워커) 상태: IndexedDB와 무관하게 따로 초기화한다 ---
   const initOffline = async () => {
     if (!('serviceWorker' in navigator)) {
-      els.swStatus.textContent = '이 브라우저는 오프라인 모드를 지원하지 않아요';
+      els.swStatus.textContent = '이 브라우저에서는 쓸 수 없어요';
       return;
     }
     try {
@@ -334,12 +342,12 @@
         SHELL_FILES.map((file) => cache.match(new URL(file, location.href).href)),
       ) : [];
       if (controlled && hits.length === SHELL_FILES.length && hits.every(Boolean)) {
-        els.swStatus.textContent = '준비 완료 · 비행기 모드에서도 이 페이지가 열려요';
+        els.swStatus.textContent = '준비됐어요';
       } else {
-        els.swStatus.textContent = '준비가 덜 됐어요 · 온라인에서 한 번 더 새로고침해 보세요';
+        els.swStatus.textContent = '준비가 덜 됐어요. 온라인에서 한 번 더 새로고침해 보세요';
       }
     } catch (error) {
-      els.swStatus.textContent = '준비 실패 · 온라인에서 한 번 더 열어 보세요';
+      els.swStatus.textContent = '준비하지 못했어요. 온라인에서 한 번 더 열어 보세요';
     }
   };
 
@@ -351,18 +359,6 @@
       await addFiles(els.files.files);
       els.files.value = '';
     });
-    els.viewerClose.addEventListener('click', closeViewer);
-    els.viewerPrint.addEventListener('click', () => window.print());
-    window.addEventListener('pagehide', revokeUrl);
-    // bfcache로 돌아올 때 blob URL이 사라질 수 있으니 다시 만든다.
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted && currentRecord && !els.viewer.hidden) {
-        revokeUrl();
-        currentUrl = URL.createObjectURL(new Blob([currentRecord.data], { type: currentRecord.type }));
-        fillViewer();
-      }
-    });
-
     let dbOk = false;
     try {
       db = await openDB();
@@ -371,20 +367,16 @@
         // 닫힌 핸들을 쓰지 않게 상태를 정리한다.
         db.close();
         db = null;
-        els.dbStatus.textContent = '연결이 닫혔어요 · 페이지를 새로고침해 주세요';
+        els.dbStatus.textContent = '연결이 닫혔어요. 페이지를 새로고침해 주세요';
         els.files.disabled = true;
-        els.empty.hidden = false;
-        els.empty.textContent = '저장소 연결이 닫혀서 목록을 볼 수 없어요. 페이지를 새로고침해 주세요.';
         say('다른 탭에서 저장소가 변경돼 연결이 닫혔어요. 페이지를 새로고침해 주세요.');
       };
-      els.dbStatus.textContent = '사용 가능 · 이 브라우저에만 저장돼요';
+      els.dbStatus.textContent = '쓸 수 있어요';
       els.files.disabled = false; // DB가 열린 뒤에만 파일 선택을 허용한다.
     } catch (error) {
       db = null;
-      els.dbStatus.textContent = '사용 불가 · 티켓을 저장할 수 없어요';
+      els.dbStatus.textContent = '쓸 수 없어요. 티켓을 저장하거나 볼 수 없어요';
       els.files.disabled = true;
-      els.empty.hidden = false;
-      els.empty.textContent = '이 브라우저 저장소를 쓸 수 없어서 티켓 목록을 볼 수 없어요.';
       if (error && error.message === 'blocked') {
         say('다른 탭에서 이 저장소가 열려 있어서 쓸 수 없어요. 다른 탭을 닫고 새로고침해 주세요.');
       } else {

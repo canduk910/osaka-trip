@@ -42,7 +42,7 @@
   const isFound = (id) => checks.pref(`find:${id}`) !== '';
   const isUnbooked = () => checks.isDone(trip.unbookedId);
   const shown = (item) => trip.shown(item, rainAt(item.day), isDropped, isUnbooked(), isPast);
-  const state = () => trip.stateAt(trip.now(), checks.isDone, isDropped);
+  const state = () => trip.stateAt(trip.now(), checks.isDone, isDropped, shown);
   const detail = (item) => `./itinerary.html#${item.id}`;
 
   const drop = (item) => {
@@ -138,17 +138,27 @@
     return facts || canRain ? el('div', 'today-line', el('p', '', facts), canRain ? rainButton(day) : null) : null;
   };
 
-  // 못 미루는 약속에 맞춰 나설 시각. 15분 남으면 글자가 그날 색이 된다.
+  // 못 미루는 시각 하나. 15분 남으면 글자가 그날 색이 된다.
   const leaveLine = ({ leave: item }) => {
     if (!item) return null;
-    const [time, action] = shown(item).leave;
-    const soon = item.leaveMs - trip.now() <= 15 * MINUTE;
-    return el('p', soon ? 'leave is-soon' : 'leave', el('b', '', `${time}에는 ${action}`), ' ', el('span', '', `${left(item.leaveMs)} 남았어요`));
+    const { time, action, note, ms } = trip.leaveAt(shown(item), trip.now());
+    const soon = ms - trip.now() <= 15 * MINUTE;
+    return el('p', soon ? 'leave is-soon' : 'leave',
+      el('b', '', action.startsWith('까지') ? `${time}${action}` : `${time}에는 ${action}`), ' ', el('span', '', `${left(ms)} 남았어요`),
+      note ? el('small', '', note) : null);
   };
 
+  // 비행기가 뜨기 전에는 공항 이야기만 한다. 오사카에서 줄일 것은 뜬 다음에 나온다.
+  const flight = trip.items.find(({ id }) => id === 'd1-flight');
   const lateView = ({ day, open }) => {
-    const ahead = (item) => item.endMs > trip.now();
-    const cuts = open.filter(ahead).map(shown).filter((item) => item.short);
+    const now = trip.now();
+    const boarding = day === flight.day && now < flight.startMs;
+    const grounded = (item) => boarding && item.startMs > flight.startMs;
+    const ahead = (item) => item.endMs > now && !grounded(item);
+    // 놓친 열차는 일정이 끝난 뒤에도 한 시간 동안 다음 열차를 알려 준다. lateTo가 있으면 그 시각까지다.
+    const after = ({ day: on, trains, endMs, lateTo }) => (lateTo ? now < trip.clock(on, lateTo) : trains && now < endMs + 60 * MINUTE);
+    const cuts = open.filter((item) => ahead(item) || (after(item) && !grounded(item))).map(shown)
+      .map((item) => ({ ...item, short: trip.lateText(item, now) })).filter((item) => item.short);
     // 이미 뺀 일정은 비 오는 날을 켠 뒤에도 원래 이름으로 남겨 되돌릴 수 있게 한다.
     const drops = trip.items
       .filter((item) => item.day === day && ahead(item) && (isDropped(item.id) ? item.drop : open.includes(item) && shown(item).drop))
@@ -162,7 +172,7 @@
     if (!lateOpen) return el('div', 'late', press);
     return el('div', 'late', press,
       cuts.length ? el('h3', '', '먼저 줄여요') : null,
-      cuts.length ? el('ul', 'look', ...cuts.map((item) => el('li', '', el('b', '', item.title), ` ${item.short}`))) : null,
+      cuts.length ? el('ul', 'look', ...cuts.map((item) => el('li', '', el('b', '', item.title), ` ${item.short}`, ...(item.link ? ['. ', link('nb', item.link[1], item.link[0])] : [])))) : null,
       drops.length ? el('h3', '', cuts.length ? '그래도 모자라면 빼요' : '이것부터 빼요') : null,
       drops.length ? el('ul', 'late-drops', ...drops.map((item) => {
         const gone = isDropped(item.id);
@@ -183,12 +193,19 @@
     return el('p', 'today-look', sight ? link('', `./places.html#${sight}`, text) : text);
   };
 
-  const mainStop = (label, item, timing, isNow, ...below) => el('li', isNow ? 'now' : '',
+  // 대신 할 일의 글. noteLink [글자, 주소]가 있으면 글 속의 그 글자가 링크가 된다.
+  const noteText = ({ note, noteLink }) => {
+    if (!noteLink) return [note];
+    const [before, after] = note.split(noteLink[0]);
+    return [before, link('', noteLink[1], noteLink[0]), after];
+  };
+
+  const mainStop = (label, item, timing, isNow, canFinish, ...below) => el('li', isNow ? 'now' : '',
     el('span', 'time', el('span', 'label', `${label} `), item.time, timing),
     el('h2', '', item.title),
-    item.note ? el('p', 'today-rain', item.note) : null,
+    item.note ? el('p', 'today-rain', ...noteText(item)) : null,
     el('p', 'panel-links',
-      isNow ? button('done', 'panel-link', '완료', `${item.title} 완료`, () => finish(item)) : null,
+      canFinish ? button('done', 'panel-link', '완료', `${item.title} 완료`, () => finish(item)) : null,
       link('panel-link quiet', detail(item), '자세히'),
       item.mapUrl ? link('panel-link quiet', item.mapUrl, '지도') : null),
     isNow || trip.now() >= item.leaveMs ? lookLine(item) : null, // 나설 시각이 지나면 가는 길에 볼 것도 보여 준다.
@@ -229,30 +246,43 @@
     return node;
   };
 
+  // 떠나는 날 아침. 두고 가면 못 떠나는 것 한 줄과, 뜨기 전에는 아직 할 수 있는 준비.
+  const doorView = () => {
+    if (trip.now() >= flight.startMs) return null;
+    const packed = checks.pref('door') !== '' || trip.now() >= trip.items[0].startMs;
+    const undone = trip.prep.filter((item) => item.must && !checks.isDone(item.id));
+    if (packed && !undone.length) return null;
+    return el('div', 'late',
+      packed ? null : el('h3', '', '나서기 전에'),
+      packed ? null : el('p', 'today-door', `${trip.door} `, textButton('door', '챙겼어요', null, () => checks.setPref('door', '1'))),
+      undone.length ? el('p', 'today-note', '아직 체크 안 한 준비: ', ...undone.flatMap((item, i) => [i ? ', ' : '', link('', `./checklist.html#${item.id}`, item.title)])) : null);
+  };
+
   const tripView = (now) => {
     const { nextIsTomorrow } = now;
     const current = now.current && shown(now.current);
     const next = now.next && shown(now.next);
     const nextLabel = nextIsTomorrow ? '내일' : '다음';
-    const nextTiming = next && !nextIsTomorrow ? el('span', 'until', ` · ${left(next.startMs)} 뒤`) : null;
+    // 앞 일정을 뺐으면 제시각까지 기다리지 않는다.
+    const nextTiming = next && !nextIsTomorrow ? el('span', 'until', now.early ? ' · 바로 가도 돼요' : ` · ${left(next.startMs)} 뒤`) : null;
     const list = el('ol', 'panel-list today-list');
     const below = [leaveLine(now), lateView(now)];
     if (current) {
-      list.append(mainStop('지금', current, null, true, ...below));
+      list.append(mainStop('지금', current, null, true, true, ...below));
       if (next) list.append(smallStop(nextLabel, next.time, next.title, detail(next), nextTiming));
     } else if (next) {
-      list.append(mainStop(nextLabel, next, nextTiming, false, ...below));
+      list.append(mainStop(nextLabel, next, nextTiming, false, now.early, ...below));
     } else {
       list.append(el('li', '', el('h2', '', '여행 일정을 모두 마쳤어요')));
     }
     // 바뀐 일정이 지금도 다음도 아니면 무엇이 바뀌었는지 한 줄로 알려 준다.
     const wet = now.open.filter((item) => item.endMs > trip.now() && isWet(item));
     const later = wet.length && !wet.includes(now.current) && !wet.includes(now.next) ? shown(wet[0]) : null;
-    const cue = trip.cueAt(trip.now(), rainAt(now.day), isUnbooked());
+    const cue = trip.cueAt(trip.now(), rainAt(now.day), isUnbooked(), isDropped);
     const night = nightView(now.day);
     const more = el('p', 'today-more',
+      link('', './say.html#urgent', '급할 때 일본어'), // 언제 열어도 맨 앞, 같은 자리에 둔다.
       cue ? link('', cue.href, cue.label) : null,
-      cue?.href.startsWith('./say.html') ? null : link('', './say.html', '일본어로 보여 주기'),
       link('', `./itinerary.html#finds-${now.day}-title`, foundText(now.day, ['오늘의 발견 세 가지', (n) => `오늘의 발견 세 개 중 ${n}`, '오늘의 발견 세 개 모두'])));
     let note = null;
     if (lastDone && checks.isDone(lastDone.id)) {
@@ -266,7 +296,7 @@
       note = el('p', 'today-note', link('', detail(now.missed[0]), `아직 체크 안 한 지난 일정 ${now.missed.length}개`));
     }
     return section(now.day, `${trip.dates[now.day - 1]} · ${now.day}일째`,
-      el('p', '', `${now.total}개 중 ${now.done}개 완료`), dayLine(now), list,
+      el('p', '', `${now.total}개 중 ${now.done}개 완료`), dayLine(now), list, doorView(),
       later ? el('p', 'today-note', link('', detail(later), `비 때문에 바뀐 일정: ${later.time} ${later.title}`)) : null,
       more, night, note);
   };
@@ -289,15 +319,12 @@
   };
 
   const prepView = () => {
-    const pending = trip.homePrep(trip.now(), checks.isDone);
-    if (!pending.length) return null;
+    const { items, rest } = trip.homePrep(trip.now(), checks.isDone);
+    if (!items.length) return null;
     const list = el('ul', 'panel-list today-list');
-    for (const item of pending) {
-      const days = Math.floor((Date.parse(`${item.due}T00:00:00+09:00`) - trip.now()) / trip.dayMs) + 1;
-      const due = days < 0 ? '목표일 지남' : days === 0 ? '오늘까지' : `${days}일 남음`;
-      list.append(smallStop(due, '', item.title, `./checklist.html#${item.id}`, null));
-    }
-    return section(2, '곧 챙길 준비', link('', './checklist.html', '전체 보기'), list);
+    for (const item of items) list.append(smallStop(trip.prepWhen(item, trip.now()), '', item.title, `./checklist.html#${item.id}`, null));
+    return section(2, '곧 챙길 준비', link('', './checklist.html', '전체 보기'), list,
+      rest ? el('p', 'today-note', link('', './checklist.html', `이 밖에 ${rest}개가 더 남았어요`)) : null);
   };
 
   const copyPhoto = (from, sizes = '100vw') => {
@@ -321,6 +348,23 @@
       renderHome();
     }).catch(() => { findPhotos = null; }); // 다음에 그릴 때 다시 읽는다.
   };
+  // 다녀온 뒤에 하나 남는 일. 마쳤거나 해당이 없으면 눌러서 없앤다. 누른 화면에서는 되돌릴 수 있고, 다음에 열면 사라진다.
+  let refundPressed = false;
+  const refundView = () => {
+    if (trip.now() >= Date.parse(`${trip.refundUntil}T24:00:00+09:00`)) return null;
+    const press = (action, text, label, value) => textButton(action, text, label, () => {
+      refundPressed = value !== '';
+      checks.setPref('refund', value);
+      home.querySelector('[data-action^="refund"]')?.focus({ preventScroll: true });
+    });
+    if (checks.pref('refund') !== '') {
+      return refundPressed ? el('p', 'today-refund', '면세 환급 등록을 마쳤어요. ', press('refund-undo', '되돌리기', '환급 등록 되돌리기', '')) : null;
+    }
+    const [, month, date] = trip.refundUntil.split('-').map(Number);
+    return el('div', 'today-refund',
+      el('p', '', `돈키호테에서 면세로 샀으면 ${month}월 ${date}일까지 영수증의 QR코드로 돌려받을 방법을 등록해요. 다른 가게에서 산 것은 가게에서 적어 준 대로 해요. 다 마칠 때까지 영수증을 버리지 않아요. `, link('', './itinerary.html#tax-shop', '하는 법')),
+      press('refund', '마쳤어요', '환급 등록을 마쳤거나 할 것이 없어요', '1'));
+  };
   const memoryView = () => {
     const days = trip.dates.map((date, i) => {
       const day = i + 1;
@@ -339,7 +383,7 @@
       node.dataset.day = day;
       return node;
     });
-    return el('div', '', el('div', 'section-title', el('h2', '', '우리 나흘'), textButton('print', '종이로 뽑기', null, () => window.print())), ...days);
+    return el('div', '', refundView(), el('div', 'section-title', el('h2', '', '우리 나흘'), textButton('print', '종이로 뽑기', null, () => window.print())), ...days);
   };
 
   // 여행 중 첫 사진은 지금 있는 여행지 사진, 아니면 그날 사진. 첫날은 도톤보리 그대로 둔다.
@@ -359,7 +403,15 @@
   };
   const firstPhoto = document.querySelector('.hero .ph');
 
+  // 나베야 예약이 안 됐으면 홈의 2월 1일 시간표도 바꾼다. 종이와 PDF에도 이 글이 나온다.
+  const panelTexts = [...document.querySelectorAll('.day-panel [data-unbooked]')].map((node) => [node, node.textContent]);
+  const renderPanel = () => {
+    for (const [node, text] of panelTexts) node.textContent = isUnbooked() ? node.dataset.unbooked : text;
+    for (const node of document.querySelectorAll('.day-panel [data-booked]')) node.hidden = isUnbooked();
+  };
+
   const renderHome = () => {
+    renderPanel();
     const now = state();
     root.classList.toggle('trip-now', now.phase === 'during');
     root.classList.toggle('trip-after', now.phase === 'after');
@@ -422,7 +474,7 @@
       const map = view.folds ? null : link('meal-map', view.mapUrl, '지도');
       map?.setAttribute('aria-label', `${view.title} 지도`);
       heading.replaceChildren(view.title);
-      added = [el('p', 'swap', el('b', '', why), ` ${view.note} `, map), ...(view.routes ? [routeLinks(view.routes, 'swap')] : [])];
+      added = [el('p', 'swap', el('b', '', why), ' ', ...noteText(view), ' ', map), ...(view.routes ? [routeLinks(view.routes, 'swap')] : [])];
       heading.after(...added);
     };
   }
@@ -541,23 +593,31 @@
   const goToNow = () => {
     const type = performance.getEntriesByType('navigation')[0]?.type ?? 'navigate';
     if (type !== 'navigate') return;
-    let id = location.hash.slice(1); // 위치가 있으면 완료 체크로 늘어난 높이만큼 다시 맞춘다.
+    const wanted = location.hash.slice(1);
+    let id = trip.stepAt(wanted, trip.now()); // 위치가 있으면 완료 체크로 늘어난 높이만큼 다시 맞춘다.
+    // 브라우저도 다 불러온 뒤에 주소의 자리로 한 번 더 간다. 주소를 바꿔 두지 않으면 안내의 처음으로 되돌아간다.
+    if (id !== wanted) location.replace(`#${id}`);
     if (!id) {
       const now = state();
       if (now.phase !== 'during') return;
       const target = now.current ?? (now.nextIsTomorrow ? null : now.next);
       id = target?.id ?? `day-${now.day}`;
     }
-    const node = document.getElementById(id);
+    land(document.getElementById(id));
+  };
+  // 그 자리로 가서 자리를 잡는다. 글꼴과 사진이 늦게 오면 높이가 바뀌므로 다 오고 3초 뒤까지 다시 맞춘다.
+  // 그사이 화면을 만지면 바로 그만둔다.
+  const land = (node) => {
     if (!node) return;
     const jump = () => node.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const watch = new ResizeObserver(jump);
+    const stop = () => watch.disconnect();
     jump();
-    // 글꼴이 늦게 오면 높이가 바뀌므로, 그사이 직접 움직이지 않았을 때만 한 번 더 맞춘다.
-    let moved = false;
-    for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
-      window.addEventListener(name, () => { moved = true; }, { once: true, passive: true });
-    }
-    window.addEventListener('load', () => document.fonts.ready.then(() => { if (!moved) jump(); }), { once: true });
+    watch.observe(document.body);
+    for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(name, stop, { once: true, passive: true });
+    const settle = () => document.fonts.ready.then(() => setTimeout(stop, 3000));
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true });
   };
 
   const dayLinks = [...document.querySelectorAll('.date-nav a')];
@@ -599,6 +659,15 @@
   document.addEventListener('visibilitychange', tick);
 
   if (dayLinks.length) {
+    // 이 화면 안에서 안내를 눌러도 지금 할 단계로 간다.
+    document.addEventListener('click', (event) => {
+      const id = event.target.closest?.('a[href^="#"]')?.hash.slice(1);
+      const step = id && trip.stepAt(id, trip.now());
+      if (!step || step === id) return;
+      event.preventDefault();
+      history.pushState(null, '', `#${step}`);
+      land(document.getElementById(step));
+    });
     goToNow();
     markDay();
     let queued = false;

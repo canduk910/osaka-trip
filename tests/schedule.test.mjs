@@ -113,6 +113,19 @@ test('나설 시각은 두 시간 안에서 가장 가까운 것만 나오고, �
   assert.equal(leave('2027-02-03T15:30'), 'd4-flight');
   assert.equal(leave('2027-02-03T14:40'), 'd4-rapit');
 });
+test('점심에서 일어날 시각은 열차 시각으로 이어지고, 비 때문에 다른 곳에 가면 나오지 않는다', () => {
+  const lunch = find('d2-lunch');
+  const next = (text, rainAt = 0) => {
+    const view = (item) => trip.shown(item, rainAt);
+    const { leave } = trip.stateAt(at(text), () => false, () => false, view);
+    return leave && [leave.id, trip.leaveAt(view(leave), at(text)).time];
+  };
+  assert.deepEqual(next('2027-02-01T12:10'), ['d2-lunch', '12:55']);
+  assert.deepEqual(next('2027-02-01T12:58'), ['d2-lunch', '13:04']);
+  assert.equal(next('2027-02-01T13:05'), null);
+  assert.equal(next('2027-02-01T12:10', EVE), null);
+  assert.equal(trip.shown(lunch, EVE).short, undefined);
+});
 test('비 오는 날에는 제목·설명·지도·경로가 바뀌고, 경로가 없으면 원래 경로를 보이지 않는다', () => {
   const castle = find('d2-castle');
   const potter = { ...find('d3-potter'), routes: castle.rain.routes };
@@ -195,24 +208,47 @@ test('자기 전에 챙길 것은 저녁 7시부터 그날만 나오고, 마친 
   assert.ok(!texts('2027-01-31T23:59', ['harukas-ticket']).includes('harukas-ticket'));
   assert.equal(texts('2027-01-31T20:00', [], true).length, 3);
   assert.deepEqual(texts('2027-02-01T00:00'), []);
+  assert.equal(texts('2027-02-02T20:00')[0], 'rapit-back');
+  assert.ok(!texts('2027-02-02T20:00', ['rapit-back']).includes('rapit-back'));
   for (const { id } of trip.nights) if (id) assert.ok(trip.prep.some((item) => item.id === id), id);
 });
 test('바로 열 화면은 시각에 맞고, 가지 않는 가게는 나오지 않으며, 열 곳이 실제로 있다', () => {
   const cue = (time, ...rest) => trip.cueAt(at(time), ...rest)?.href ?? null;
   assert.equal(cue('2027-02-01T12:00'), './say.html#order-natura');
   assert.equal(cue('2027-02-01T12:00', EVE), './say.html#order-doria');
-  assert.equal(cue('2027-02-01T12:55', at('2027-02-01T12:50')), './say.html#order-natura');
+  assert.equal(cue('2027-02-01T12:45', at('2027-02-01T12:40')), './say.html#order-natura');
+  assert.equal(cue('2027-02-01T12:55', at('2027-02-01T12:50')), './transport.html#ride-tennoji');
   assert.equal(cue('2027-02-03T12:50', EVE), null);
   assert.equal(cue('2027-02-01T18:10'), './say.html#order-nabeya');
+  assert.equal(cue('2027-02-01T19:10'), './transport.html#ride-hagi');
+  assert.equal(cue('2027-02-01T18:50', 0, true), './say.html#order-janjan');
+  assert.equal(cue('2027-02-01T19:10', 0, true), './transport.html#ride-shinima');
+  assert.equal(cue('2027-02-02T18:30'), './say.html#order-aizuya');
+  assert.equal(cue('2027-02-02T18:50'), './transport.html#ride-usj-back');
+  assert.equal(cue('2027-02-03T14:40'), './transport.html#base-fare-back');
   assert.equal(cue('2027-02-01T18:10', 0, true), './say.html#order-janjan');
   assert.equal(cue('2027-02-01T17:20', 0, true), './say.html#order-janjan');
   assert.equal(cue('2027-02-01T16:50', 0, true), null);
   assert.equal(cue('2027-02-01T21:00'), './say.html#night');
-  assert.equal(cue('2027-02-01T09:30'), null);
+  assert.equal(cue('2027-02-01T09:30'), './transport.html#ride-tanimachi');
+  assert.equal(cue('2027-02-01T10:30'), null);
+  assert.equal(cue('2027-01-31T14:12'), './transport.html#ride-umeda');
+  assert.equal(cue('2027-01-31T14:12', 0, false, (id) => id === 'd1-lucua'), './transport.html#ride-shinsaibashi');
+  const links = trip.items.filter((item) => item.link).map(({ link }) => link[1]);
+  for (const href of links.filter((url) => !url.startsWith('tel:'))) assert.match(read('say.html'), new RegExp(`<li id="${href.split('#')[1]}"`), href);
   for (const { href, from, to } of trip.cues) {
     assert.ok(from < to, href);
     const [, page, id] = href.match(/^\.\/([\w.]+)#(.+)$/) ?? [];
     if (id) assert.match(read(page), new RegExp(`<(li|details|section|div)[^>]* id="${id}"`), href);
+  }
+});
+test('대신 할 일의 글에 건 링크는 글 속에 한 번 있고, 가리키는 곳이 있다', () => {
+  const linked = trip.items.flatMap((item) => [item.rain, item.unbooked]).filter((plan) => plan?.noteLink);
+  assert.ok(linked.length > 3);
+  for (const { note, noteLink: [word, href] } of linked) {
+    assert.equal(note.split(word).length, 2, word);
+    const [, page, id] = href.match(/^\.\/([\w.]+)#(.+)$/) ?? [];
+    if (id) assert.match(read(page), new RegExp(`<(li|details)[^>]* id="${id}"`), href);
   }
 });
 test('날씨는 오늘 낮 최고 기온과 지금부터의 가장 큰 강수확률을 찾는다', () => {
@@ -242,16 +278,98 @@ test('미리보기 시각은 올바른 형식만 받는다', () => {
   for (const bad of ['?now=', '?now=abc', '?now=2027-02-31T10', '?now=2027-13-01T10:00']) assert.equal(load(bad).preview, false);
 });
 test('준비 항목은 기한이 가까운 미완료 순서로 나온다', () => {
-  assert.deepEqual([...trip.pendingPrep((id) => id === 'passport')].slice(0, 2).map((p) => p.id), ['day2-hours', 'usj']);
+  assert.deepEqual([...trip.pendingPrep((id) => id === 'passport')].slice(0, 2).map((p) => p.id), ['tax-card', 'day2-hours']);
 });
-test('홈에는 오늘까지인 준비가 모두 맨 위에 나오고, 나머지는 두 개만 나온다', () => {
-  const ids = (time, done = []) => [...trip.homePrep(at(time), (id) => done.includes(id))].map((p) => p.id);
-  assert.deepEqual(ids('2026-12-24T09:00'), ['passport', 'day2-hours']);
-  assert.deepEqual(ids('2026-12-31T00:00'), ['passport', 'day2-hours', 'usj', 'rapit-ticket', 'rapit-back', 'lucua']);
-  assert.deepEqual(ids('2027-01-03T09:30', ['passport', 'day2-hours', 'usj', 'rapit-ticket']), ['rapit-back', 'lucua', 'usj-entry']);
-  assert.deepEqual(ids('2027-01-30T21:00').slice(0, 3), ['airport', 'meds', 'cash']);
-  assert.equal(ids('2027-01-30T21:00').length, 5);
-  assert.ok(!ids('2026-12-31T09:00', ['passport', 'day2-hours']).includes('cafe'));
+test('홈의 준비는 오늘 할 것을 모두 보이고, 지난 것이 곧 할 것을 가리지 않으며, 못 보인 개수를 알려 준다', () => {
+  const early = ['passport', 'tax-card', 'day2-hours', 'usj'];
+  const tickets = ['rapit-ticket', 'rapit-back'];
+  const prep = (time, done = []) => trip.homePrep(at(time), (id) => done.includes(id));
+  const ids = (...args) => [...prep(...args).items].map((p) => p.id);
+  const total = [...trip.prep].filter((p) => !p.optional).length;
+  assert.deepEqual(ids('2026-12-24T09:00'), early);
+  assert.equal(prep('2026-12-24T09:00').rest, total - 4);
+  // 표가 열리는 날에는 표가 먼저 나온다.
+  assert.equal(ids('2026-12-31T00:00')[0], 'rapit-ticket');
+  // 지난 것이 많아도 곧 할 것이 두 줄은 나온다.
+  assert.deepEqual(ids('2027-01-20T09:00'), ['passport', 'tax-card', 'vjw', 'cash']);
+  // 오래 걸리는 일은 마지막 날 전에 보인다.
+  assert.deepEqual(ids('2027-01-11T09:00', [...early, ...tickets]).slice(0, 2), ['vjw', 'cash']);
+  const eve = ids('2027-01-30T21:00');
+  assert.deepEqual(eve.slice(0, 3), ['airport', 'kid-card', 'meds']);
+  // 꼭 할 일은 지나도 모두 남고, 그 밖의 지난 일은 자리를 넘겨 나오지 않는다.
+  for (const id of ['passport', 'vjw', 'cash', 'apply']) assert.ok(eve.includes(id), id);
+  assert.equal(eve.length, 7);
+  const must = ['passport', 'vjw', 'cash', 'apply'];
+  assert.deepEqual(ids('2027-01-30T21:00', [...must, ...early]), ['airport', 'kid-card', 'meds', 'rapit-ticket', 'rapit-back']);
+  assert.ok(!ids('2026-12-31T09:00', early).includes('cafe'));
+  for (const id of ['cash', 'vjw']) assert.ok(ids('2027-01-29T12:00').includes(id), id); // 은행이 여는 마지막 날
+  assert.equal(prep('2027-01-30T21:00', [...trip.prep].map((p) => p.id)).items.length, 0);
+});
+test('준비의 남은 날은 화면마다 같고, 표는 언제부터 사는지 알려 준다', () => {
+  const when = (id, time) => trip.prepWhen([...trip.prep].find((p) => p.id === id), at(time));
+  assert.equal(when('rapit-ticket', '2026-12-23T09:00'), '12/31 10시부터');
+  assert.equal(when('rapit-back', '2027-01-02T23:00'), '내일 10시부터');
+  assert.equal(when('rapit-ticket', '2026-12-31T09:00'), '오늘 10시부터');
+  assert.equal(when('rapit-ticket', '2027-01-02T09:00'), '8일 남음');
+  assert.equal(when('cash', '2027-01-28T09:00'), '1일 남음');
+  assert.equal(when('cash', '2027-01-29T09:00'), '오늘까지');
+  assert.equal(when('cash', '2027-01-30T00:01'), '목표일 지남');
+  // 준비 화면의 묶음 날짜와 데이터의 목표일이 같다. 여행 중 묶음은 항목마다 날짜가 다르다.
+  const groups = [...read('checklist.html').matchAll(/<h2 class="check-group">[^<]+<small>(\d+)월 (\d+)일까지<\/small><\/h2>([\s\S]*?)\n {6}<\/ul>/g)];
+  assert.equal(groups.length, 4);
+  for (const [, month, day, body] of groups) {
+    for (const [, id] of body.matchAll(/type="checkbox" id="([^"]+)"/g)) {
+      assert.equal([...trip.prep].find((p) => p.id === id).due.slice(5), `${month.padStart(2, '0')}-${day.padStart(2, '0')}`, id);
+    }
+  }
+});
+test('마감은 지나면 다음 것으로 넘어가고, 떠나는 날 새벽에는 수속 마감부터 센다', () => {
+  const next = (id, time) => trip.leaveAt(find(id), at(time))?.time ?? null;
+  assert.equal(next('d4-flight', '2027-02-03T16:06'), '17:10');
+  assert.equal(next('d4-flight', '2027-02-03T17:10'), '17:25');
+  assert.equal(next('d4-flight', '2027-02-03T17:25'), null);
+  assert.equal(state('2027-02-03T16:06').leave.id, 'd4-flight');
+  assert.equal(state('2027-01-31T04:51').leave.id, 'd1-flight');
+  assert.equal(next('d1-flight', '2027-01-31T05:30'), '07:50');
+  assert.equal(next('d1-flight', '2027-01-31T07:50'), '08:15');
+});
+test('늦었을 때는 아직 탈 수 있는 열차만 말하고, 열차는 교통 화면의 시간표와 같다', () => {
+  const late = (id, time) => trip.lateText(find(id), at(time));
+  assert.match(late('d1-rapit', '2027-01-31T11:58'), /12:35로 바꿔요/);
+  assert.match(late('d1-rapit', '2027-01-31T12:30'), /^다음은 12:35 라피트\(13:14 도착\), 12:39 공항급행/);
+  assert.match(late('d1-rapit', '2027-01-31T12:32'), /^다음은 12:39 공항급행\(13:25 도착\), 12:56 공항급행/); // 특급권을 새로 살 시간이 없다
+  const after = late('d4-rapit', '2027-02-03T15:42');
+  assert.match(after, /^다음은 15:53 공항급행\(16:38 도착\), 16:00 라피트\(16:41 도착\)/);
+  assert.match(after, /늦어도 16:05 공항급행\(16:48 도착\)까지는/);
+  assert.match(late('d4-rapit', '2027-02-03T16:02'), /이것이 마지막이에요/);
+  assert.equal(late('d4-rapit', '2027-02-03T16:04'), null);
+  assert.equal(late('d4-flight', '2027-02-03T10:00'), null);
+  assert.match(late('d4-flight', '2027-02-03T16:06'), /17:10까지/);
+  // 마리오카트는 시간이 지나면 할 말이 바뀐다.
+  assert.equal(late('d3-mariokart', '2027-02-02T15:00'), null);
+  assert.match(late('d3-mariokart', '2027-02-02T15:30'), /곧장 마리오카트 입구/);
+  assert.match(late('d3-mariokart', '2027-02-02T16:31'), /직원에게 물어보고.*17:00까지/);
+  const table = read('transport.html');
+  for (const id of ['d1-rapit', 'd4-rapit']) {
+    for (const [leaves, name, arrives] of find(id).trains.list) assert.ok(table.includes(`<tr><th scope="row">${name}</th><td>${leaves}</td><td>${arrives}</td></tr>`), `${id} ${leaves}`);
+  }
+});
+test('안내는 그 시각에 할 단계부터 열리고, 그 밖에는 처음부터 열린다', () => {
+  assert.equal(trip.stepAt('vjw-guide', at('2027-01-20T21:00')), 'vjw-guide');
+  assert.equal(trip.stepAt('vjw-guide', at('2027-01-31T11:00')), 'vjw-arrive');
+  assert.equal(trip.stepAt('tax-refund', at('2027-02-01T15:30')), 'tax-refund');
+  assert.equal(trip.stepAt('tax-refund', at('2027-02-03T16:06')), 'tax-airport');
+  assert.equal(trip.stepAt('d2-castle', at('2027-02-01T10:00')), 'd2-castle');
+  for (const id of Object.values(trip.steps).flatMap((list) => [...list].map((step) => step[3]))) assert.ok(html.includes(`<h5 id="${id}">`), id);
+});
+test('이동 중에 루쿠아를 빼도 우메다로 가는 이동이 함께 빠지고, 다음 일정으로 바로 갈 수 있다', () => {
+  const now = at('2027-01-31T14:12');
+  assert.deepEqual([...trip.dropPlan(find('d1-lucua'), now).ids], ['d1-umeda', 'd1-lucua']);
+  const s = state('2027-01-31T14:12', [], ['d1-umeda', 'd1-lucua']);
+  assert.equal(s.current, null);
+  assert.equal(s.next.id, 'd1-shinsaibashi');
+  assert.equal(s.early, true);
+  assert.equal(state('2027-02-03T15:55').early, false);
 });
 
 const html = read('itinerary.html');
@@ -308,6 +426,10 @@ test('홈의 요약 시간표가 그날 일정의 시각을 순서대로 쓴다'
     assert.deepEqual(order, order.toSorted((a, b) => a - b), `${day}일째 순서`);
   }
 });
+test('나베야 예약이 안 된 날 홈 시간표의 글이 바뀐 일정과 같다', () => {
+  const texts = [...read('index.html').matchAll(/data-unbooked="([^"]+)"/g)].map((m) => m[1]).join(' ');
+  for (const item of trip.items) if (item.unbooked) assert.ok(texts.includes(item.unbooked.title), item.unbooked.title);
+});
 test('준비 목록과 홈의 항목이 데이터와 같다', () => {
   const ids = [...trip.prep].map((p) => p.id);
   assert.deepEqual([...read('checklist.html').matchAll(/type="checkbox" id="([^"]+)"/g)].map((m) => m[1]), ids);
@@ -335,7 +457,7 @@ test('바로 열 화면은 한 시각에 하나뿐이다', () => {
       for (const unbooked of [false, true]) {
         const wet = (id) => trip.rained(find(id), rainAt);
         const open = trip.cues.filter((cue) => now >= trip.clock(cue.day, cue.from) && now < trip.clock(cue.day, cue.to)
-          && !(cue.dry && wet(cue.dry)) && !(cue.wet && !wet(cue.wet)) && !(unbooked ? cue.booked : cue.unbooked));
+          && !(cue.dry && wet(cue.dry)) && !(cue.wet && !wet(cue.wet)) && !cue.gone && !(unbooked ? cue.booked : cue.unbooked));
         assert.ok(open.length < 2, open.map((cue) => cue.href).join(' '));
       }
     }
