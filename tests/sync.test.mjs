@@ -78,6 +78,13 @@ test('한 휴대폰의 체크와 해제가 다른 휴대폰에 보인다', async
   b.checks.setDone('cafe', false); await b.sync.sync(); await a.sync.sync();
   assert.equal(a.checks.isDone('cafe'), false);
 });
+test('나베야 예약이 안 됐다는 표시도 다른 휴대폰에 보인다', async () => {
+  const { phones: [a, b] } = await family();
+  a.checks.setDone('nabeya-unbooked', true);
+  await a.sync.sync();
+  await b.sync.sync();
+  assert.equal(b.checks.isDone('nabeya-unbooked'), true);
+});
 test('오프라인 체크는 남아 있다가 연결되면 보내고, 나중에 누른 쪽이 이긴다', async () => {
   const { server, phones: [a, b] } = await family();
   a.net.up = false;

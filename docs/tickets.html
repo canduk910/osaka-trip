@@ -9,9 +9,9 @@
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   
-  <link rel="stylesheet" href="./styles.css?v=20261223-1">
-  <script src="./guide.js?v=20261223-1" defer></script>
-  <script src="./tickets.js?v=20261223-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261224-1">
+  <script src="./guide.js?v=20261224-1" defer></script>
+  <script src="./tickets.js?v=20261224-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -39,7 +39,7 @@
         <section class="status known" aria-labelledby="wallet-db-status-title">
           <h4 id="wallet-db-status-title"><span class="badge">이 기기 저장소</span> <span data-db-status>확인 중…</span></h4>
           <ul>
-            <li>티켓 파일과 이름표는 이 브라우저의 IndexedDB에만 저장돼요.</li>
+            <li>티켓은 이 휴대폰의 이 브라우저에만 저장돼요.</li>
           </ul>
         </section>
         <section class="status pending" aria-labelledby="wallet-sw-status-title">
@@ -104,14 +104,14 @@
     <section class="wallet-info" aria-labelledby="wallet-info-title">
       <h2 id="wallet-info-title">알아두기</h2>
       <ul>
-        <li><strong>저장 위치</strong>: 티켓은 이 기기, 이 브라우저에만 저장돼요. 다른 기기나 다른 브라우저에서는 볼 수 없고, 브라우저 데이터나 캐시를 지우면 저장된 티켓도 함께 사라져요.</li>
+        <li><strong>저장 위치</strong>: 티켓은 이 기기, 이 브라우저에만 저장돼요. 브라우저 데이터나 캐시를 지우면 함께 사라져요. 아이폰 Safari는 이 사이트를 7일 넘게 쓰지 않으면 저장한 티켓과 준비 체크를 지울 수 있어요. 원본 파일은 지우지 말고, 출발 전날에 QR이 보이는지 봐요.</li>
         <li><strong>원본 그대로</strong>: 파일 내용(바이트)을 수정하지 않고 저장해요. 이미지와 PDF는 QR 코드가 잘리지 않게 전체 화면으로 보여 줍니다.</li>
-        <li><strong>지원 형식</strong>: 파일 앞쪽 표식(및 PDF는 끝의 %%EOF)으로 PDF·JPEG·PNG 여부만 확인해 저장해요. 다른 형식은 저장하지 않고 알려 드려요. 손상된 파일은 저장될 수 있지만 열기나 다운로드에서 오류가 날 수 있어요.</li>
-        <li><strong>오프라인</strong>: 이 페이지를 온라인에서 한 번 연 뒤에는 비행기 모드에서도 열고 티켓을 볼 수 있어요. 지갑 화면과 거기서 쓰는 파일만 캐시하며 다른 페이지 요청은 가로채지 않아요.</li>
+        <li><strong>지원 형식</strong>: PDF, JPEG, PNG만 저장해요. 저장한 다음 한 번 열어 봐요.</li>
+        <li><strong>오프라인</strong>: 온라인에서 한 번 연 뒤에는 비행기 모드에서도 티켓과 홈, 일정, 교통, 준비, 말하기 화면이 열려요. 사진은 안 보일 수 있어요.</li>
         <li><strong>iPhone·iPad Safari</strong>: Safari에서는 PDF가 이 화면 안에 바로 표시되지 않을 수 있고, 이 페이지의 인쇄 버튼으로는 PDF 전체 페이지가 인쇄되지 않을 수 있어요. '원본 파일 다운로드'로 먼저 내려받아 파일 앱에서 열거나, '새 탭에서 원본 열기'로 연 뒤 Safari 인쇄·공유를 이용하세요.</li>
       </ul>
     </section>
   </main>
-  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><nav aria-label="기타"><a href="./tickets.html">티켓 지갑</a><a href="./credits.html">사진 출처</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></nav></footer>
+  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><nav aria-label="기타"><a href="./say.html">일본어로 보여 주기</a><a href="./tickets.html">티켓 지갑</a><a href="./credits.html">사진 출처</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></nav></footer>
 </body>
 </html>

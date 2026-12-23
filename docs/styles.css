@@ -21,12 +21,13 @@
   --d1: light-dark(#d4364f, #ff5a74);
   --d2: light-dark(#2b7a68, #4fc2a6);
   --d3: light-dark(#2457d6, #6e95ff);
-  --d4: light-dark(#d9701a, #ff9a45);
+  --d4: light-dark(#b4560b, #ff9a45);
   --day: var(--accent);
+  --on-day: light-dark(#ffffff, #0f1115); /* 날짜 색 위의 글자. 어두운 화면에서는 날짜 색이 밝아져 짙은 글자를 쓴다 */
 
   --k-move: light-dark(#2457d6, #7aa0ff);
   --k-play: light-dark(#d4364f, #ff7d91);
-  --k-meal: light-dark(#c7790a, #ffb547);
+  --k-meal: light-dark(#9a5b00, #ffb547);
   --k-rest: light-dark(#2b7a68, #5fd1b4);
   --k-option: light-dark(#6b7280, #a7aeb9);
 
@@ -103,14 +104,16 @@ small { font-size: .86rem; }
 }
 
 /* 사진과 대체 그림 */
-.ph { position: relative; margin: 0; overflow: hidden; border-radius: var(--r); background: var(--day); aspect-ratio: var(--ar, 4 / 3); isolation: isolate; }
-.ph img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.ph { position: relative; margin: 0; overflow: hidden; border-radius: var(--r); background: color-mix(in srgb, var(--day) 12%, var(--bg)); aspect-ratio: var(--ar, 4 / 3); isolation: isolate; }
+/* --tall을 100%보다 크게 하면 아래쪽(지나가는 사람)을 잘라 낸다 */
+.ph img { width: 100%; height: var(--tall, 100%); object-fit: cover; object-position: var(--pos, 50% 50%); }
 .ph .credit { position: absolute; right: 8px; bottom: 8px; z-index: 2; max-width: calc(100% - 16px); padding: 2px 8px; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: .68rem; line-height: 1.6; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ph .credit:hover { background: rgb(0 0 0 / .7); }
 /* 사진이 없거나 불러오지 못하면 그 날 색으로 그린 포스터를 보여 준다 */
 .ph .art { position: absolute; inset: 0; display: none; }
 .ph.is-fallback img, .ph.is-fallback .credit { display: none; }
 .ph.is-fallback .art, .ph.art-only .art { display: block; }
+.ph.is-fallback, .ph.art-only { background: var(--day); }
 .art { background:
   radial-gradient(120% 80% at 85% 0%, color-mix(in srgb, #fff 26%, var(--day)) 0%, transparent 60%),
   linear-gradient(160deg, color-mix(in srgb, #fff 8%, var(--day)), color-mix(in srgb, #000 34%, var(--day))); color: #fff; }
@@ -151,6 +154,8 @@ small { font-size: .86rem; }
 .source-links a { color: var(--slate); }
 .next-link { margin-top: 10px; }
 .next-link a { font-weight: 700; color: var(--day); }
+/* 글자 링크도 누르는 자리는 44px. 줄 사이는 그대로 둔다 */
+.next-link a, .section-title a, .today-head a, .today-list a.what, .footer a, .sc-extra { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
 
 .badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--ink); color: var(--bg); line-height: 1.6; white-space: nowrap; }
 .badge.solid { background: var(--d2); color: #fff; }
@@ -177,7 +182,7 @@ small { font-size: .86rem; }
 .hero-dates { margin-top: 16px; font-size: clamp(1.05rem, 3.6vw, 1.35rem); font-weight: 600; }
 .hero-intro { margin-top: 10px; max-width: 46ch; color: rgb(255 255 255 / .84); font-size: 1rem; }
 .countdown { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgb(255 255 255 / .16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 700; font-size: .95rem; }
-.countdown b { display: inline-grid; place-items: center; min-width: 2.2em; height: 1.9em; padding: 0 .5em; border-radius: 999px; background: var(--accent); color: #fff; font-size: 1rem; }
+.countdown b { display: inline-grid; place-items: center; min-width: 2.2em; height: 1.9em; padding: 0 .5em; border-radius: 999px; background: var(--accent); color: var(--on-day); font-size: 1rem; }
 .hero .ph .credit { bottom: auto; top: 10px; }
 
 .home-section { padding-block: clamp(36px, 6vw, 72px); }
@@ -201,13 +206,44 @@ small { font-size: .86rem; }
 .today-list a.what { text-decoration: none; }
 button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .today-note { margin-top: 0; font-size: .88rem; color: var(--slate); }
-.today-note a, .today-undo { display: inline-block; padding: 8px 0; }
-.today-undo { border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.today-note a { display: inline-block; padding: 8px 0; }
+.today-more { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.today-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 700; }
+
+/* 글자 버튼. 누르면 켜지는 것은 밑줄 대신 활동 종류처럼 점과 색을 붙인다 */
+.text-btn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; cursor: pointer; }
+.text-btn[aria-pressed="true"] { color: var(--k-move); font-weight: 800; text-decoration: none; }
+.text-btn[aria-pressed="true"]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: .1em; }
+
+/* 해 지기까지·날씨·비 오는 날 한 줄, 나설 시각, 늦었어요 */
+.today-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-block: -8px; font-size: .88rem; }
+.today-line p { color: var(--slate); }
+.today-line + .today-list { margin-top: 10px; }
+.leave { margin-top: 10px; }
+.leave b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.025em; }
+.leave span { color: var(--slate); white-space: nowrap; }
+.leave.is-soon, .leave.is-soon span { color: var(--day); font-weight: 700; }
+.late { max-width: 36rem; }
+.late h3 { margin-top: 10px; font-size: 1rem; font-weight: 800; }
+.today-rain { margin-top: 6px; color: color-mix(in srgb, var(--ink) 82%, var(--slate)); }
+.late .look { margin-top: 8px; gap: 6px; }
+.late-drops { list-style: none; margin: 4px 0 0; padding: 0; }
+.late-drops li { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.late-drops b, .late-drops span { display: block; line-height: 1.35; }
+.late-drops p { padding-block: 6px; }
+.late-drops b { font-weight: 800; letter-spacing: -.015em; }
+.late-drops span { color: var(--slate); font-size: .9rem; }
+.late-drops .is-gone b { color: var(--slate); text-decoration: line-through; }
+.late-drops .is-gone span { color: var(--day); font-weight: 700; }
 .preview-note { padding: 6px var(--gut); font-size: .8rem; color: var(--slate); text-align: center; }
 
-/* 여행 중에는 첫 화면 사진의 높이만 줄여 지금 할 일이 함께 보이게 한다 */
-.trip-now .hero { min-height: min(34svh, 340px); }
-.trip-now .hero-intro { display: none; }
+/* 여행 중에는 첫 화면 사진을 낮춰 지금, 나설 시각, 다음이 함께 보이게 한다 */
+.trip-now .hero { min-height: min(22svh, 300px); }
+.trip-now .hero-intro, .trip-now .hero-dates, .trip-now .hero h1 br { display: none; }
+.trip-now .hero h1 { font-size: clamp(1.9rem, 8vw, 3.6rem); }
+.trip-now .hero-copy { padding-bottom: 18px; }
+.trip-now .countdown { margin-bottom: 10px; }
+.trip-now .today { padding-top: 18px; }
 
 /* 날짜 고르기 */
 .calendar-card .card-head { display: none; }
@@ -220,8 +256,8 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .cal-w { font-size: .8rem; color: var(--slate); margin-top: 2px; }
 .cal-tag { margin-top: 8px; font-weight: 700; font-size: .9rem; }
 .cal-day:hover { background: color-mix(in srgb, var(--day) 12%, var(--surface)); }
-.cal-day[aria-current="true"] { background: var(--day); color: #fff; }
-.cal-day[aria-current="true"] .cal-d, .cal-day[aria-current="true"] .cal-m, .cal-day[aria-current="true"] .cal-w { color: #fff; }
+.cal-day[aria-current="true"] { background: var(--day); color: var(--on-day); }
+.cal-day[aria-current="true"] .cal-d, .cal-day[aria-current="true"] .cal-m, .cal-day[aria-current="true"] .cal-w { color: var(--on-day); }
 .cal-hint { margin-top: 10px; color: var(--slate); font-size: .88rem; }
 .cal-months, .cal-weekdays { display: none; }
 
@@ -241,7 +277,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .panel-list .kinds { grid-column: 2; grid-row: 1 / span 2; align-self: start; justify-content: end; }
 .panel-list li.is-rest .what { color: var(--slate); font-weight: 500; }
 .panel-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.panel-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: var(--day); color: #fff; font-weight: 700; text-decoration: none; }
+.panel-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: var(--day); color: var(--on-day); font-weight: 700; text-decoration: none; }
 .panel-link.quiet { background: var(--surface); color: var(--ink); }
 @media (max-width: 760px) {
   .day-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -251,6 +287,20 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
   .cal-w { display: none; }
   .cal-tag { font-size: .8rem; margin-top: 4px; }
 }
+
+/* 3D 동선 모형. 가장자리가 바탕색으로 사라져 상자처럼 보이지 않는다 */
+.model { padding-top: 0; }
+.model-days { display: flex; gap: 4px 20px; overflow-x: auto; scrollbar-width: none; }
+.model-days::-webkit-scrollbar { display: none; }
+.model-days button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--slate); font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.model-days button[aria-pressed="true"] { color: var(--day); font-weight: 800; }
+.model-stage { position: relative; max-width: calc(var(--max) + 2 * var(--gut)); height: clamp(400px, 104vw, 620px); margin-inline: auto; overflow: hidden; }
+.model-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; -webkit-mask: linear-gradient(transparent, #000 9%, #000 86%, transparent); mask: linear-gradient(transparent, #000 9%, #000 86%, transparent); }
+.model-stage canvas:active { cursor: grabbing; }
+.model-labels a { touch-action: pan-y; -webkit-user-drag: none; position: absolute; left: 0; top: 0; padding: 4px 2px; font-size: .92rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; text-decoration: none; text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 10px var(--bg); }
+.model-labels a::after { content: ""; position: absolute; inset: -9px -6px; }
+.model-labels a small { color: var(--day); font-weight: 800; }
+.model-note { color: var(--slate); font-size: .88rem; }
 
 /* 숫자 띠 */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--ink); color: var(--bg); border-radius: var(--r); overflow: hidden; }
@@ -272,6 +322,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .place .ph { --ar: 4 / 5; }
 .place .ph img { transition: transform .5s ease; }
 .place:hover .ph img { transform: scale(1.04); }
+.place .ph .credit { white-space: normal; border-radius: 11px; }
 .place b { font-size: 1.08rem; font-weight: 800; letter-spacing: -.02em; }
 .place span { display: block; font-size: .86rem; color: var(--slate); }
 .place .when { color: var(--day); font-weight: 700; }
@@ -286,7 +337,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .sc-big { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
 .sc-big small { font-size: .5em; font-weight: 700; letter-spacing: -.02em; color: var(--slate); }
 .sc-sub { color: var(--slate); font-size: .9rem; }
-.sc-extra { margin-top: 6px; font-weight: 700; font-size: .9rem; color: var(--accent); }
+.sc-extra { margin-top: -2px; font-weight: 700; font-size: .9rem; color: var(--accent); }
 .shortcut:hover, .shortcut .sc-main:hover .sc-big { color: var(--ink); }
 .progress { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; margin-top: 6px; }
 .progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--d2); border-radius: inherit; transition: width .4s; }
@@ -296,10 +347,10 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .date-nav { position: sticky; top: var(--bar-h); z-index: 20; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 0; margin-bottom: 8px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .date-nav a { display: grid; justify-items: center; padding: 6px 4px; border-radius: 12px; background: var(--surface); text-decoration: none; font-size: .82rem; font-weight: 600; color: var(--slate); line-height: 1.3; }
 .date-nav a b { font-size: 1.05rem; font-weight: 800; color: var(--day); }
-.date-nav a:hover { background: var(--day); color: #fff; }
-.date-nav a:hover b { color: #fff; }
-.date-nav a[aria-current="true"] { background: var(--day); color: #fff; }
-.date-nav a[aria-current="true"] b { color: #fff; }
+.date-nav a:hover { background: var(--day); color: var(--on-day); }
+.date-nav a:hover b { color: var(--on-day); }
+.date-nav a[aria-current="true"] { background: var(--day); color: var(--on-day); }
+.date-nav a[aria-current="true"] b { color: var(--on-day); }
 
 .itinerary { padding-block: clamp(28px, 5vw, 56px); border-top: 1px solid var(--rule); }
 .itinerary:first-of-type { border-top: 0; }
@@ -308,7 +359,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .day-cover .ph { --ar: 21 / 9; }
 .day-head-copy { display: grid; gap: 6px; }
 .day-stamp { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--day); font-weight: 700; }
-.day-no { display: inline-grid; place-items: center; min-width: 2.2em; height: 2.2em; padding: 0 .6em; border-radius: 999px; background: var(--day); color: #fff; font-weight: 800; }
+.day-no { display: inline-grid; place-items: center; min-width: 2.2em; height: 2.2em; padding: 0 .6em; border-radius: 999px; background: var(--day); color: var(--on-day); font-weight: 800; }
 .day-head h3 { font-size: clamp(1.8rem, 5.6vw, 2.9rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; }
 .day-summary { color: var(--slate); max-width: 60ch; }
 @media (max-width: 760px) { .day-cover .ph { --ar: 16 / 10; margin-inline: calc(-1 * var(--gut)); border-radius: 0; } }
@@ -346,20 +397,102 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .day-list li.is-now .slot::before { content: "지금"; color: var(--day); font-size: .9rem; font-weight: 800; }
 .stop-ph { margin-top: 12px; display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 8px; }
 .stop-ph .ph { --ar: 16 / 9; border-radius: var(--r-sm); }
-.map-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 36px; padding: 4px 12px 4px 10px; border-radius: 999px; background: var(--surface); font-size: .85rem; font-weight: 700; text-decoration: none; }
+.stop-ph .ph .credit { white-space: normal; border-radius: 11px; }
+/* 휴대폰에서는 날짜 머리 사진처럼 화면 끝까지. 중요한 일정의 옅은 바탕도 사진과 같은 폭으로 맞춘다 */
+@media (max-width: 760px) {
+  .day-list .stop-ph { gap: 3px; margin-inline: calc(-1 * var(--gut)); }
+  .day-list .stop-ph .ph { border-radius: 0; }
+  .day-list .stop-ph:not([style]) .ph:not([style*="--ar"]) { --ar: 3 / 2; }
+  .day-list li.is-key:has(.stop-ph) { margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); border-radius: 0; }
+}
+/* 넓은 화면에서는 글은 왼쪽, 사진은 오른쪽. 사진이 글과 함께 보인다 */
+@media (min-width: 900px) {
+  .day-list > li:is(:not(.is-swapped), .keeps-folds) > div:has(> .stop-ph) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); grid-template-rows: repeat(12, auto) 1fr; column-gap: 40px; }
+  .day-list > li > div:has(> .stop-ph) > * { grid-column: 1; }
+  .day-list > li > div:has(> .stop-ph) > .stop-ph { grid-column: 2; grid-row: 1 / -1; align-self: start; margin-top: 4px; }
+}
+.map-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 44px; padding: 4px 12px 4px 10px; border-radius: 999px; background: var(--surface); font-size: .85rem; font-weight: 700; text-decoration: none; }
 .map-link::before { content: ""; width: 14px; height: 14px; background: var(--day); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .map-link:hover { background: var(--ink); color: var(--bg); }
 .map-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .map-links .map-link { margin-top: 0; }
 .route-links { list-style: none; margin: 8px 0 0; padding: 0; }
-.route-links a { display: inline-block; padding: 8px 0; font-size: .92rem; font-weight: 700; text-decoration: none; }
+.route-links a { display: inline-block; padding: 10px 0; font-size: .92rem; font-weight: 700; text-decoration: none; }
 .route-links a::after { content: " ↗" / ""; color: var(--slate); }
 .route-links span { margin-right: 4px; color: var(--k-move); }
-.meal-map { margin-left: 6px; font-size: .84rem; font-weight: 600; color: var(--slate); }
+/* 글자는 작아도 누르는 자리는 44px */
+.meal-map { display: inline-block; margin: -11px -6px -11px -2px; padding: 11px 6px; font-size: .84rem; font-weight: 600; color: var(--slate); }
+/* 볼거리·메뉴·비 오면: 상자나 선 없이 글자 굵기와 여백으로만 나눈다 */
+.look, .menu { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.look b, .menu b { font-weight: 800; letter-spacing: -.015em; }
+.look li { color: color-mix(in srgb, var(--ink) 82%, var(--slate)); }
+.look b { margin-right: 4px; color: var(--ink); }
+.menu li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
+.menu [lang="ja"] { color: var(--slate); font-size: .84rem; font-weight: 500; }
+.menu b [lang="ja"] { display: block; margin-top: 2px; }
+.menu em { font-style: normal; font-weight: 700; }
+.menu p { grid-column: 1 / -1; margin: 0; color: var(--slate); font-size: .9rem; }
+.rain-alt { margin-top: 12px; font-size: .92rem; }
+.rain-alt b { margin-right: 4px; color: var(--k-move); font-weight: 800; }
+/* '비 오면' 글은 '비 오는 날'을 켰을 때 제목 자리에 나온다(today.js). 단추는 스크립트가 넣으므로 스크립트가 없으면 그대로 보인다 */
+.itinerary:has(.day-rain) .rain-alt { display: none; }
+
+/* 접는 줄: say.html의 주문 목록과 같은 글자와 +. 상자·선·바탕은 쓰지 않는다 */
+.more { margin-top: 6px; }
+:is(.more, details.budget) > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0; list-style: none; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; }
+:is(.more, details.budget) > summary::-webkit-details-marker { display: none; }
+:is(.more, details.budget) > summary::after { content: "+" / ""; flex: none; color: var(--slate); font-size: 1.3rem; font-weight: 500; line-height: 1; }
+:is(.more, details.budget)[open] > summary::after { content: "−" / ""; }
+.more[open] { padding-bottom: 10px; }
+.more[open] > summary { color: var(--slate); font-weight: 600; }
+.more > summary + * { margin-top: 2px; }
+.more > * + .menu { margin-top: 16px; }
+.more + :is(.route-links, .map-links) { margin-top: 2px; }
+.sources > summary { color: var(--slate); font-size: .92rem; }
+
+/* 비 오는 날이나 예약이 안 된 날로 바꾼 일정은 제목과 대신 할 일만 남긴다. 뺀 일정은 흐리게 */
+.day-rain { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.day-rain span { color: var(--slate); font-size: .92rem; }
+/* 같은 곳에 그대로 있으면(folds) 사진과 접어 둔 글, 지도는 남긴다 */
+.day-list li.is-swapped > div > :not(h4, .swap, .day-rain, .keeps-folds > div > :is(.stop-ph, .more, .map-links)) { display: none; }
+p.swap { margin-top: 6px; }
+p.swap b { margin-right: 4px; color: var(--k-move); font-weight: 800; }
+/* 띠는 원래 순서라서, 바꾼 날에는 서로 다른 말을 하지 않게 숨긴다 */
+.itinerary:has(.day-list li.is-swapped) .route { display: none; }
+.day-list li.is-dropped > div, .day-list li.is-dropped .slot > :not(.text-btn) { opacity: .4; }
+.slot .text-btn { justify-self: start; margin-block: -8px; font-size: .92rem; }
+
+/* 오늘의 발견: 아이가 찾으면 사진에 색이 켜진다 */
+.finds { margin-top: 32px; }
+.finds > h4 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; }
+.finds > p { margin-top: 4px; color: var(--slate); font-size: .92rem; }
+.finds ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.finds .ph { --ar: 4 / 5; border-radius: var(--r-sm); }
+.finds h5 { margin-top: 10px; font-size: 1.05rem; font-weight: 800; }
+.finds li p { margin-top: 4px; color: var(--slate); font-size: .92rem; }
+/* 여행 중에는 흑백으로 시작한다. 누르면 사진이 한 바퀴 돌고, 뒷면이 보이는 사이에 색이 켜진다 */
+.find-photo { position: relative; perspective: 1100px; }
+.find-card { transform-style: preserve-3d; }
+.find-card > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.find-back { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--r-sm); background: var(--day); color: var(--on-day); font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; transform: rotateY(180deg); }
+.find-press { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.finds.is-live li:not(.is-found) .ph { filter: grayscale(1); }
+.finds li.is-found .find-card { transform: rotateY(360deg); }
+.finds li:not(.is-found) .find-back { color: transparent; }
+.finds.can-turn .find-card { transition: transform .9s cubic-bezier(.45, .05, .3, 1); }
+.finds.can-turn .ph { transition: filter 0s .38s; }
+.finds li > .credit { display: block; margin-top: 6px; color: var(--slate); font-size: .72rem; line-height: 1.4; text-decoration: none; }
+@media (max-width: 760px) {
+  .finds ul { margin-block: -8px -22px; padding-block: 22px; overflow-y: hidden; }
+  .finds ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 64%; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .finds ul::-webkit-scrollbar { display: none; }
+  .finds li { scroll-snap-align: start; }
+}
+
 @media (max-width: 600px) {
   .day-list > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .slot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-  .done-check { margin-left: auto; }
+  .done-check, .slot .text-btn { margin-left: auto; }
 }
 
 .meals { margin-top: 24px; padding: clamp(18px, 3vw, 26px); border-radius: var(--r); background: var(--surface); }
@@ -369,6 +502,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .meals dt { font-weight: 800; color: var(--k-meal); }
 .meals dd { margin: 0; }
 .meals .pick { font-weight: 600; }
+@media (max-width: 600px) { .meals dl { gap: 18px; } .meals dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .meals .alt { margin-top: 4px; color: var(--slate); font-size: .92rem; }
 .meals .alt span { display: inline-block; margin-right: 6px; padding: 0 8px; border-radius: 999px; background: var(--bg); font-size: .76rem; font-weight: 700; }
 
@@ -376,7 +510,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .status { padding: clamp(16px, 3vw, 24px); border-radius: var(--r); background: var(--surface); }
 .status.known { background: color-mix(in srgb, var(--day) 10%, var(--bg)); }
 .status h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.02rem; font-weight: 800; }
-.status.known .badge { background: var(--day); color: #fff; }
+.status.known .badge { background: var(--day); color: var(--on-day); }
 .status ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
 @media (max-width: 760px) { .status-grid { grid-template-columns: minmax(0, 1fr); } }
 
@@ -403,10 +537,10 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .terminals:first-child { border-top: 0; padding-top: 0; }
 .terminals h2 { font-size: clamp(1.5rem, 4.4vw, 2.2rem); font-weight: 800; letter-spacing: -.04em; }
 .terminal-goal { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-.terminal-goal span { padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: .8rem; }
+.terminal-goal span { padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-day); font-weight: 700; font-size: .8rem; }
 .terminal-goal b { font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: -.05em; }
 .leg-note { margin-top: 12px; color: color-mix(in srgb, var(--ink) 82%, var(--slate)); }
-.terminal-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 18px; }
+.terminal-cols { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 18px; }
 .terminal { padding: clamp(16px, 3vw, 24px); border-radius: var(--r); background: var(--surface); }
 .terminal h3 { font-size: 1.05rem; font-weight: 800; }
 .legs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; position: relative; }
@@ -440,6 +574,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .timetable td, .timetable tbody th { font-variant-numeric: tabular-nums; }
 .fares { margin-top: 24px; }
 .fares td { white-space: nowrap; }
+.fares td small, .fares td:nth-child(2) { white-space: normal; }
 .fares > p { margin-top: 10px; font-size: .9rem; color: var(--slate); }
 .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 12px; }
 .info-grid article { padding: clamp(18px, 3vw, 24px); border-radius: var(--r); background: var(--surface); }
@@ -456,7 +591,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .check-group + .checklist { margin-top: 12px; }
 .checklist li { padding: 16px 18px; border-radius: var(--r); background: var(--surface); display: grid; gap: 8px; }
 .checklist label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; cursor: pointer; }
-.checklist input { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--rule); background: var(--bg); display: grid; place-items: center; cursor: pointer; }
+.checklist input { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--slate); background: var(--bg); display: grid; place-items: center; cursor: pointer; }
 .checklist input::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
 .checklist input:checked { background: var(--d2); box-shadow: none; }
 .checklist input:checked::after { opacity: 1; }
@@ -465,6 +600,9 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .checklist strong { font-size: 1.02rem; }
 .checklist small { color: var(--slate); font-size: .9rem; }
 .checklist li:has(input:checked) strong { color: var(--slate); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.checklist li > .more { margin: -4px 0 0 40px; }
+.checklist .more > summary { color: var(--slate); font-size: .9rem; }
+.checklist .more p { margin-top: 4px; color: var(--slate); font-size: .9rem; }
 .checklist li > a { margin-left: 40px; font-size: .88rem; font-weight: 700; color: var(--d3); }
 
 /* 가족 공유: 박스 없이 글자와 기존 버튼만 쓴다 */
@@ -486,7 +624,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .section-heading h2 { font-size: clamp(1.5rem, 4.4vw, 2.2rem); font-weight: 800; letter-spacing: -.04em; }
 .section-heading p { margin-top: 8px; color: var(--slate); max-width: 64ch; }
 .section-heading + * { margin-top: 16px; }
-.entry-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 12px; }
+ol.entry-steps { margin-bottom: 0; padding-left: 1.3em; display: grid; gap: 12px; }
 .entry-steps strong { display: block; }
 .shop-search { margin-top: 16px; padding: 16px; border-radius: var(--r); background: var(--surface); }
 .shop-search label { font-weight: 700; display: block; margin-bottom: 8px; }
@@ -505,6 +643,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .shop-list li { padding: 4px 0; font-size: .95rem; }
 .shop-list small { display: block; color: var(--accent); font-size: .78rem; }
 details.budget { margin-top: 10px; }
+details.budget caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 details summary { cursor: pointer; font-weight: 700; min-height: 28px; }
 details[open] summary { margin-bottom: 8px; }
 .character-credit { margin-top: 18px; font-size: .86rem; color: var(--slate); }
@@ -562,7 +701,7 @@ details[open] summary { margin-bottom: 8px; }
   :root { color-scheme: light; }
   body { padding-bottom: 0 !important; background: #fff; }
   .app-bar { position: static; backdrop-filter: none; }
-  .tabbar, .footer, .skip-link, .today, .done-check, .preview-note, .date-nav, .jump-links, .shop-search, .cal-hint, .panels-all, .panel-links, .sc-extra, .next-link, .places-section, .gallery, .stop-ph, .map-links, .route-links, .meal-map, .map-link, .day-cover, .hero .ph, .page-cover .ph, .day-panel .ph { display: none !important; }
+  .press-hint, [aria-labelledby="shortcut-title"], .tabbar, .footer, .skip-link, .today, .done-check, .text-btn, .day-rain, .find-press, .preview-note, .date-nav, .jump-links, .shop-search, .cal-hint, .panels-all, .panel-links, .next-link, .places-section, .model, .gallery, .stop-ph, .map-links, .route-links, .meal-map, .map-link, .day-cover, .hero .ph, .page-cover .ph, .day-panel .ph { display: none !important; }
   .hero { min-height: 0; color: #000; background: none; }
   .hero::after { display: none; }
   .hero-intro { color: #333; }
@@ -570,7 +709,7 @@ details[open] summary { margin-bottom: 8px; }
   .day-panels .day-panel[hidden] { display: grid !important; }
   .day-panel { grid-template-columns: minmax(0, 1fr); border: 1px solid #999; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
   .facts { background: none; color: #000; border: 1px solid #999; }
-  .day-list li, .panel-list li, .meals dl > div, .status, .branch-cols section, .legs li, .checklist li, .info-grid article, .budget tr, .day-head, .shortcut, .flow li { break-inside: avoid; }
+  .day-list li, .panel-list li, .meals dl > div, .status, .branch-cols section, .legs li, .checklist li, .info-grid article, .budget tr, .day-head, .flow li { break-inside: avoid; }
   h2, h3, h4, h5 { break-after: avoid; }
   .kind::before, .badge, .legs li::before, .cal-day[aria-current="true"], .day-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; }
@@ -578,6 +717,11 @@ details[open] summary { margin-bottom: 8px; }
   a.print-url::after, a[data-print]::after { content: " " attr(href); display: block; font-size: .72rem; font-weight: 400; color: #444; overflow-wrap: anywhere; word-break: break-all; }
   a[data-print]::after { content: " " attr(data-print); }
   details::details-content { content-visibility: visible; display: block; }
+  .more > summary::after, details.budget > summary::after, .say-days summary::after { content: none !important; }
+  [data-say-hint], .finds > h4 + p { display: none !important; }
+  .itinerary li:not(.is-swapped) .rain-alt { display: block !important; }
+  .finds ul { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .find-photo, .finds li > .credit { display: none; }
   .shop-area[hidden], .shop-floor[hidden] { display: block !important; }
   .shop-list li[hidden] { display: list-item !important; }
   .wallet-status, .wallet-add, .wallet-info, .viewer-links, .viewer-close, .ticket-actions { display: none !important; }
@@ -586,3 +730,71 @@ details[open] summary { margin-bottom: 8px; }
   .ticket-img { max-width: 100%; max-height: 95vh; height: auto; border: 0; }
   .ticket-card { break-inside: avoid; }
 }
+
+/* ───── 일본어로 보여 주기 ───── */
+/* 선과 상자 없이 큰 글자와 여백으로만 나눈다. 일본어는 일본 글꼴로 그려야 한자 모양이 바르다 */
+.say [lang="ja"], .say-big { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
+.say .nb, .say-big .nb { white-space: nowrap; }
+.say .page-cover { margin-bottom: 0; }
+.say .page-cover h1 + p { margin-top: 14px; color: var(--slate); }
+@media (max-width: 760px) { .say .page-cover .ph { --ar: 2 / 1; } }
+.say .page-head .say-link { margin-top: 16px; }
+.say-link a { display: inline-block; padding-block: 8px; font-size: clamp(1.4rem, 5.6vw, 1.7rem); font-weight: 800; letter-spacing: -.035em; color: var(--accent); text-decoration: none; }
+.say-link a[href^="http"]::after { content: " ↗" / ""; }
+.say-link small { display: block; margin-top: -4px; color: var(--slate); }
+.say-jump { display: flex; gap: 24px; margin-top: 12px; }
+.say-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.say > section { padding-top: clamp(48px, 9vw, 80px); }
+.say h2 { font-size: clamp(2.6rem, 12vw, 4rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.say #urgent h2 { color: var(--accent); }
+.say-note { margin-top: 14px; color: var(--slate); font-size: .92rem; }
+.say-note a { color: var(--ink); font-weight: 700; }
+
+.say-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.say-list > li { padding-block: 14px; }
+.say-list button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.say-list b { display: block; font-size: clamp(1.4rem, 5.8vw, 1.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.3; text-wrap: pretty; }
+.say-list [lang="ja"] { display: block; margin-top: 6px; color: var(--slate); font-size: .98rem; }
+.say-list b > span, .say-list [lang="ja"] > span { display: inline-block; }
+.say-list small { display: block; margin-top: 4px; color: var(--slate); }
+.say-list small [lang="ja"] { display: inline; font-size: inherit; }
+.say-list button:hover b { color: var(--accent); }
+
+/* 주문: 날짜는 그날 색, 가게 이름은 크게. 누르면 그 자리에서 메뉴가 펼쳐진다 */
+.say-days section { margin-top: 32px; }
+.say-days h3 { margin-bottom: 4px; color: var(--day); font-size: 1rem; font-weight: 800; }
+.say-days details[open] { margin-bottom: 28px; }
+.say-days summary { display: flex; align-items: baseline; gap: 8px; min-height: 48px; padding-block: 8px; list-style: none; }
+.say-days summary::-webkit-details-marker { display: none; }
+.say-days summary::after { content: "+" / ""; margin-left: auto; color: var(--slate); font-size: 1.3rem; font-weight: 500; line-height: 1; }
+.say-days details[open] summary { margin-bottom: 0; }
+.say-days details[open] summary::after { content: "−" / ""; }
+.say-days summary b { font-size: clamp(1.3rem, 5.2vw, 1.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.25; }
+.say-days summary small { flex: none; color: var(--slate); font-weight: 600; }
+.say-shop { color: var(--slate); font-size: .92rem; }
+.say-days .menu { margin-top: 18px; gap: 20px; }
+.say-days .menu b { font-size: 1.1rem; }
+.say-days .menu b [lang="ja"] { display: block; margin: 2px 0 0; font-size: .92rem; }
+.say-days .menu p { margin-top: 2px; }
+.say-count { grid-column: 1 / -1; display: flex; gap: 4px; }
+.say-count button { width: 3.25rem; white-space: nowrap; text-align: left; min-height: 48px; padding: 0; border: 0; background: none; color: var(--slate); font: inherit; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.say-count button[aria-pressed="true"] { color: var(--day); font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; }
+.say-count button[aria-pressed="true"]::after { content: "개"; font-size: .6em; }
+.say-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 14px; }
+.say-foot button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--slate); font: inherit; font-weight: 700; cursor: pointer; }
+.say-foot .say-go { color: var(--accent); font-size: clamp(1.4rem, 5.8vw, 1.75rem); font-weight: 800; letter-spacing: -.035em; text-align: left; }
+
+/* 보여 주는 화면: 다크 모드에서도 흰 종이에 검은 글자 */
+.say-sheet { color-scheme: light; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: max(20px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); border: 0; background: #fff; color: #000; cursor: pointer; overscroll-behavior: contain; }
+.say-sheet[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 14px; }
+.say-area { display: grid; align-content: center; overflow: hidden; }
+.say-big { font-size: 2.6rem; font-weight: 700; line-height: 1.28; overflow-wrap: normal; }
+.say-big > span { display: block; }
+.say-big > * + * { margin-top: .42em; }
+.say-big ul { list-style: none; margin-bottom: 0; padding: 0; display: grid; gap: .42em; }
+.say-big li { display: grid; grid-template-columns: minmax(min-content, 1fr) auto; gap: .5em; align-items: baseline; }
+.say-big li b { font-weight: 800; }
+.say-meaning { color: #444; font-size: 1rem; }
+.say-close { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: #444; font: inherit; font-weight: 700; cursor: pointer; }
+
+@media print { .say-count, .say-foot, .say .page-head .say-link, .say-jump { display: none !important; } }

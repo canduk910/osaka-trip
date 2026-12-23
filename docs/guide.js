@@ -145,6 +145,7 @@
       link.addEventListener('click', (event) => {
         event.preventDefault();
         select(link.dataset.day, true);
+        window.dispatchEvent(new CustomEvent('osaka:pick-day', { detail: link.dataset.day }));
         const panel = panels.find((item) => item.dataset.panel === link.dataset.day);
         const rect = panel.getBoundingClientRect();
         const bottomLimit = window.innerHeight - (parseFloat(getComputedStyle(root).getPropertyValue('--tabbar-h')) || 0);
@@ -170,6 +171,43 @@
     });
   }
 
+  // 주소가 접힌 곳이나 일정 하나를 가리키면 펼쳐 둔다(홈의 '자세히', 주문 바로 열기).
+  const openTarget = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    const folded = target.matches('.day-list > li') ? target.querySelectorAll('details.more') : [];
+    for (const box of [target.closest('details'), ...folded]) if (box) box.open = true;
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+
+  // 미리보기(?now=)라는 것을 모든 화면 맨 위에 알리고, 어느 화면으로 가도 이어지게 한다.
+  const preview = /^\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)$/.exec(new URLSearchParams(location.search).get('now') ?? '');
+  if (preview) {
+    const note = document.createElement('p');
+    note.className = 'preview-note';
+    const leave = document.createElement('a');
+    leave.href = location.pathname;
+    leave.textContent = '끝내기';
+    note.append(`미리보기 ${Number(preview[1])}/${Number(preview[2])} ${preview[3]} · 체크는 저장되지 않아요 `, leave);
+    document.querySelector('.app-bar').after(note);
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest?.('a[href^="./"]');
+      if (!target) return;
+      const url = new URL(target.href);
+      url.search = location.search;
+      target.href = url.href;
+    }, true);
+  }
+
+  // 보낼 메시지 복사
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    if (!navigator.clipboard) break;
+    button.hidden = false;
+    button.addEventListener('click', () => navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent)
+      .then(() => { button.textContent = '복사했어요'; }, () => { button.textContent = '글을 길게 눌러 복사해 주세요'; }));
+  }
+
   // 인쇄할 때 접혀 있는 질문과 답도 함께 나오도록 펼쳤다가 되돌린다.
   const closedDetails = new Set();
   window.addEventListener('beforeprint', () => {
@@ -187,9 +225,11 @@
 
   // 안내 페이지를 오프라인용으로 저장한다. 실패해도 화면에는 영향이 없다.
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js')
-      .then(() => navigator.serviceWorker.ready)
+    const save = () => navigator.serviceWorker.ready
       .then((registration) => registration.active?.postMessage('save-guide'))
       .catch(() => {});
+    // 새 버전이 넘겨받으면 그 버전에도 저장하라고 알린다. 안 그러면 한 번 더 열 때까지 예전 화면이 섞인다.
+    navigator.serviceWorker.addEventListener('controllerchange', save);
+    navigator.serviceWorker.register('./sw.js').then(save, () => {});
   }
 })();

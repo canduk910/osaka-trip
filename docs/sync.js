@@ -4,7 +4,7 @@
   const PREFIX = 'osaka-winter-2027:';
   const trip = window.OsakaTrip;
   const checks = window.OsakaChecks;
-  const IDS = [...trip.items, ...trip.prep].map((item) => item.id);
+  const IDS = [...[...trip.items, ...trip.prep].map((item) => item.id), trip.unbookedId];
   const POLL_MS = 30000;
   const MAX_WAIT_MS = 300000;
   const TIMEOUT_MS = 20000;
