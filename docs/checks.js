@@ -13,8 +13,8 @@
       return null;
     }
   };
-  const write = (key, value) => {
-    if (!preview) {
+  const write = (key, value, keep = true) => {
+    if (keep && !preview) {
       try {
         localStorage.setItem(PREFIX + key, value);
         memory.delete(key);
@@ -37,6 +37,13 @@
   window.OsakaChecks = {
     isDone,
     changedAt,
+    // 화면 설정: 뺀 일정 drop:<id>, 비 오는 날 rain:<날>(끈 시각은 rain-off, 그때 완료해 둔 일정은 rain-past), 찾은 것 find:<id>. 끈 것은 빈 글자다.
+    // 이 휴대폰에만 남고 가족과 맞추지 않는다. keep이 false면 이번 방문만 기억한다.
+    pref: (key) => read(key) ?? '',
+    setPref(key, value, keep = true) {
+      write(key, value ? String(value) : '', keep);
+      announce();
+    },
     setDone(id, done) {
       // 시계가 느린 휴대폰에서도, 지금 보이는 상태를 보고 누른 것이 더 나중이 되게 한다.
       put(id, done, Math.max(Date.now(), changedAt(id) + 1));
