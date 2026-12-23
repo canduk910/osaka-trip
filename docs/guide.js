@@ -171,6 +171,17 @@
     });
   }
 
+  // '본문으로'와 '맨 위로'는 주소를 바꾸지 않고 옮긴다. 주소가 바뀌면 펼쳐 둔 여행지가 닫힌다.
+  const main = document.getElementById('main');
+  for (const jump of document.querySelectorAll('.skip-link, a[href="#top"]')) {
+    jump.addEventListener('click', (event) => {
+      event.preventDefault();
+      main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    });
+  }
+
   // 주소가 접힌 곳이나 일정 하나를 가리키면 펼쳐 둔다(홈의 '자세히', 주문 바로 열기).
   const openTarget = () => {
     const target = document.getElementById(location.hash.slice(1));

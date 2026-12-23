@@ -1,11 +1,11 @@
 // 오프라인 티켓 지갑과 안내 페이지 서비스 워커.
 // 지갑과 안내는 캐시를 따로 쓴다. 안내 저장이 실패하거나 느려도 지갑 준비에는 영향이 없어야 한다.
 // 범위: 이 파일이 놓인 프로젝트 경로(예: https://사용자.github.io/osaka-trip/) 아래로 자동 한정된다.
-// 지갑 셸(SHELL_FILES)과 안내 파일(GUIDE_FILES)만 다룬다. 다른 요청은 respondWith를 호출하지 않아 가로채지 않는다.
+// 지갑 셸(SHELL_FILES), 안내 파일(GUIDE_FILES), 위키미디어 사진만 다룬다. 다른 요청은 respondWith를 호출하지 않아 가로채지 않는다.
 // 캐시 이름은 'osaka-wallet-shell-' 접두사 + 버전이다. activate에서는 이 접두사가 붙은 예전 캐시만 지워서
 // 같은 오리진의 다른 캐시(무관한 캐시 저장소)는 절대 삭제하지 않는다.
 // 셸 파일은 경로(pathname) 기준으로 판별해서, HTML의 ?v= 쿼리가 바뀌어도 새 JS/CSS도 오프라인에서 동작한다.
-const VERSION = '20261224-1';
+const VERSION = '20261224-2';
 const CACHE_PREFIX = 'osaka-wallet-shell-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 
@@ -25,8 +25,8 @@ const GUIDE_PREFIX = 'osaka-guide-';
 const GUIDE_CACHE = `${GUIDE_PREFIX}${VERSION}`;
 const GUIDE_TIMEOUT_MS = 3000;
 const GUIDE_FILES = [
-  'index.html', 'itinerary.html', 'transport.html', 'checklist.html', 'characters.html', 'family.html', 'say.html',
-  'styles.css', 'guide.js', 'schedule.js', 'checks.js', 'today.js', 'sync.js', 'family.js', 'characters.js', 'model.js', 'say.js', 'assets/favicon.png',
+  'index.html', 'itinerary.html', 'places.html', 'transport.html', 'checklist.html', 'characters.html', 'family.html', 'say.html',
+  'styles.css', 'guide.js', 'schedule.js', 'checks.js', 'today.js', 'sync.js', 'family.js', 'characters.js', 'model.js', 'castle.js', 'say.js', 'assets/favicon.png',
 ];
 const GUIDE_PATHS = new Map(GUIDE_FILES.map((file) => [`${scopePath}/${file}`, new URL(file, scopeUrl).href]));
 GUIDE_PATHS.set(`${scopePath}/`, new URL('index.html', scopeUrl).href);
@@ -88,6 +88,33 @@ const respondGuide = (event, guideUrl, shellUrl) => {
   );
 };
 
+// 한 번 본 사진은 남겨 두고 다음부터 그것을 보여 준다. 지하철처럼 연결이 약한 곳에서도 사진이 나온다.
+// 사진은 주소가 같으면 바뀌지 않으므로 버전과 상관없이 둔다. 저장할 자리가 모자랄 때만 먼저 넣은 것부터 지운다.
+const PHOTO_CACHE = 'osaka-photos';
+const PHOTO_ORIGIN = 'https://upload.wikimedia.org';
+
+const respondPhoto = async (event) => {
+  const { url } = event.request;
+  const cache = await caches.open(PHOTO_CACHE).catch(() => null);
+  const saved = await cache?.match(url, { ignoreVary: true }).catch(() => null);
+  if (saved) return saved;
+  // cors로 받아야 성공했는지 알 수 있고, 저장 공간도 실제 크기만큼만 쓴다. 답이 아예 없을 때만 원래 요청을 보낸다.
+  const response = await fetch(url, { mode: 'cors', credentials: 'omit' }).catch(() => null);
+  if (!response?.ok) {
+    // 같은 사진을 다른 크기로 본 적이 있으면 그것을 보여 준다.
+    const file = url.split('/').pop().replace(/^\d+px-/, '');
+    const other = (await cache?.keys().catch(() => []) ?? []).find((key) => key.url.endsWith(`-${file}`));
+    return (other && await cache.match(other, { ignoreVary: true })) || response || fetch(event.request);
+  }
+  if (cache) {
+    const copy = response.clone();
+    event.waitUntil(cache.put(url, copy)
+      .catch(async (error) => { if (error.name === 'QuotaExceededError') await cache.delete((await cache.keys())[0]); }) // 받다가 끊긴 것은 지우지 않는다.
+      .catch(() => {}));
+  }
+  return response;
+};
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     // addAll은 원자적이라 셸 파일 하나라도 실패하면 캐시를 만들지 않는다.
@@ -115,6 +142,10 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (url.origin === PHOTO_ORIGIN && request.destination === 'image') {
+    event.respondWith(respondPhoto(event));
+    return;
+  }
   if (url.origin !== scopeUrl.origin) return; // 다른 오리진 요청은 건드리지 않는다.
 
   // 지갑이 요청한 공용 파일(또는 요청한 페이지를 알 수 없는 것)은 아래 지갑 방식으로 처리한다.

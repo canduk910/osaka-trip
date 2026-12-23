@@ -314,7 +314,7 @@ test('준비 목록과 홈의 항목이 데이터와 같다', () => {
   assert.deepEqual(read('index.html').match(/data-check-ids="([^"]+)"/)[1].split(' ').sort(), [...ids].sort());
 });
 test('모든 페이지가 같은 캐시 버전을 쓴다', () => {
-  const pages = ['index', 'itinerary', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family', 'say'];
+  const pages = ['index', 'itinerary', 'places', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family', 'say'];
   const versions = new Set(pages.flatMap((p) => [...read(`${p}.html`).matchAll(/\?v=([\w-]+)/g)].map((m) => m[1])));
   assert.equal(versions.size, 1);
 });
@@ -340,4 +340,50 @@ test('바로 열 화면은 한 시각에 하나뿐이다', () => {
       }
     }
   }
+});
+test('내일 날씨는 밤 7시부터 보여 주고, 날짜를 주면 그날 값을 찾는다', () => {
+  assert.equal(trip.isNight(at('2027-01-31T18:59')), false);
+  assert.equal(trip.isNight(at('2027-01-31T19:00')), true);
+  assert.equal(trip.isNight(at('2027-02-01T06:00')), false);
+  assert.equal(trip.isNight(at('2027-01-30T20:00')), false);
+  assert.deepEqual({ ...trip.readForecast(forecast, at('2027-01-31T20:00'), 2) }, { max: 8, rain: 80 });
+  assert.deepEqual({ ...trip.readForecast(forecast, at('2027-02-01T20:00'), 3) }, { max: 11, rain: 0 });
+});
+test('떠나기 전 아흐레 동안 여행지를 하루에 하나씩 읽는다', () => {
+  const ids = [...trip.sights].map((sight) => sight.id);
+  assert.equal(trip.storyAt(at('2027-01-21T21:00')), null);
+  assert.deepEqual(ids.map((_, i) => trip.storyAt(at('2027-01-22T21:00') + i * trip.dayMs).id), ids);
+  assert.equal(trip.storyAt(at('2027-01-31T00:00')), null);
+});
+
+const placesHtml = read('places.html');
+test('여행지 화면의 아홉 곳이 데이터와 같고, 다른 화면과 서로 이어진다', () => {
+  const sights = Array.from(trip.sights, (sight) => ({ ...sight }));
+  const found = [...placesHtml.matchAll(/<article class="sight" id="([^"]+)" data-day="(\d)"[\s\S]*?<h1[^>]*>([^<]+)</g)].map(([, id, day, title]) => ({ id, day: Number(day), title }));
+  assert.deepEqual(found, sights);
+  const listed = [...placesHtml.match(/<section class="[^"]*sights[\s\S]*?<\/section>/)[0].matchAll(/href="#([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(listed, sights.map((sight) => sight.id));
+  for (const [, id] of placesHtml.matchAll(/href="\.\/itinerary\.html#([^"]+)"/g)) assert.ok(find(id), id);
+  for (const page of ['index.html', 'itinerary.html']) {
+    const linked = new Set([...read(page).matchAll(/href="\.\/places\.html#([^"]+)"/g)].map((m) => m[1]));
+    assert.deepEqual([...linked].sort(), sights.map((sight) => sight.id).sort(), page);
+  }
+});
+test("'지금 볼 것'은 짧고, 있는 여행지로 이어지며, 비가 와서 다른 곳에 가면 빠진다", () => {
+  const ids = new Set([...trip.sights].map((sight) => sight.id));
+  const seen = new Set();
+  for (const item of trip.items) {
+    if (!item.look) continue;
+    const [text, sight, until] = item.look;
+    assert.ok(text.length <= 30, text);
+    if (sight) { assert.ok(ids.has(sight), sight); seen.add(sight); assert.equal([...trip.sights].find((s) => s.id === sight).day === item.day || sight === 'rapit', true, item.id); }
+    if (until) assert.ok(trip.clock(item.day, until) > item.startMs, item.id);
+    const wet = trip.shown(item, item.rain ? EVE : 0);
+    assert.equal(Boolean(wet.look), !item.rain || Boolean(item.rain.folds && !('look' in item.rain)), item.id);
+  }
+  assert.deepEqual([...seen].sort(), [...ids].sort());
+});
+test('여행지 화면의 사진은 모두 출처가 있다', () => {
+  const credits = new Set([...read('credits.html').matchAll(/<li id="([^"]+)">/g)].map((m) => m[1]));
+  for (const [, id] of placesHtml.matchAll(/href="\.\/credits\.html#([^"]+)"/g)) assert.ok(credits.has(id), id);
 });

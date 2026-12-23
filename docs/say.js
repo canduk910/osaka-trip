@@ -165,6 +165,32 @@
     update();
   }
 
+  // 아이가 말해요: 일본어 목소리가 있는 휴대폰에서는 누르면 천천히 읽어 준다. 없으면 한글 소리만 보고 말한다.
+  const kid = page.querySelector('#kid');
+  const giveVoice = () => {
+    const voice = speechSynthesis.getVoices().find(({ lang }) => /^ja\b/i.test(lang.replace('_', '-')));
+    if (!voice || kid.querySelector('button')) return;
+    for (const item of kid.querySelectorAll('li')) {
+      const button = make('button');
+      button.type = 'button';
+      button.append(...item.childNodes);
+      item.append(button);
+      button.addEventListener('click', () => {
+        const line = new SpeechSynthesisUtterance(item.querySelector('[lang="ja"]').textContent);
+        Object.assign(line, { voice, lang: 'ja-JP', rate: .8 });
+        line.onstart = () => button.classList.add('is-on');
+        line.onend = line.onerror = () => button.classList.remove('is-on');
+        speechSynthesis.cancel();
+        speechSynthesis.speak(line);
+      });
+    }
+    for (const hint of page.querySelectorAll('[data-kid-hint]')) hint.hidden = false;
+  };
+  if ('speechSynthesis' in window) {
+    giveVoice();
+    speechSynthesis.addEventListener?.('voiceschanged', giveVoice); // 목소리 목록이 늦게 오는 휴대폰이 있다.
+  }
+
   for (const hint of page.querySelectorAll('[data-say-hint]')) hint.hidden = false;
   // 새로고침이나 뒤로 가기로 돌아왔을 때는 다시 띄우지 않는다. 주소의 위치로 옮겨진 다음에 띄워야 포커스가 '닫기'에 남는다.
   if (wanted && performance.getEntriesByType('navigation')[0]?.type === 'navigate') setTimeout(wanted);
