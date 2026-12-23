@@ -10,12 +10,12 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./styles.css?v=20261224-3">
-  <script src="./schedule.js?v=20261224-3" defer></script>
-  <script src="./checks.js?v=20261224-3" defer></script>
-  <script src="./guide.js?v=20261224-3" defer></script>
-  <script src="./sync.js?v=20261224-3" defer></script>
-  <script src="./family.js?v=20261224-3" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261224-4">
+  <script src="./schedule.js?v=20261224-4" defer></script>
+  <script src="./checks.js?v=20261224-4" defer></script>
+  <script src="./guide.js?v=20261224-4" defer></script>
+  <script src="./sync.js?v=20261224-4" defer></script>
+  <script src="./family.js?v=20261224-4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -50,12 +50,14 @@
     </section>
 
     <section data-family="off" hidden>
+      <p>가족용 링크는 이 사이트를 만든 사람이 한 번 만들어서 가족 대화방에 보내 줘요. 받은 링크를 누르기만 하면 연결돼요. 링크가 없어도 체크는 이 휴대폰에 남고, 여행하는 데는 문제없어요.</p>
       <form data-family-join>
         <p class="field"><label for="family-link">받은 가족용 링크</label><input type="text" id="family-link" autocomplete="off" autocapitalize="off" spellcheck="false" required></p>
         <p class="panel-links"><button type="submit" class="panel-link">연결하기</button></p>
       </form>
       <details>
-        <summary>가족용 링크를 처음 만들기</summary>
+        <summary>사이트를 만든 사람이 처음 한 번 하는 일</summary>
+        <p>구글 시트에 붙인 스크립트의 웹 앱 주소와, 만들 때 나온 암호를 넣어요. <a href="https://github.com/canduk910/osaka-trip/blob/main/apps-script/README.md">만드는 순서</a>를 그대로 따라 해요. 주소와 암호는 가족 말고는 볼 수 없는 곳에만 둬요.</p>
         <form data-family-create>
           <p class="field"><label for="family-url">웹 앱 주소</label><input type="text" id="family-url" autocomplete="off" autocapitalize="off" spellcheck="false" required></p>
           <p class="field"><label for="family-key">암호</label><input type="text" id="family-key" autocomplete="off" autocapitalize="off" spellcheck="false" required></p>

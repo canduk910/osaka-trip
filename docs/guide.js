@@ -48,6 +48,29 @@
     }
     window.addEventListener('osaka:checks', showChecks);
     showChecks();
+
+    // 열 때 이미 마친 것은 이름만 남기고, 묶음을 다 마쳤으면 맨 뒤로 보낸다. 그래야 남은 일이 먼저 보인다.
+    // 체크하는 순간에는 자리를 바꾸지 않는다. '설명 보기'를 누르거나 주소가 그 항목을 가리키면 다시 펼친다.
+    const target = location.hash.slice(1);
+    for (const item of checkItems.filter((input) => input.checked && input.id !== target)) {
+      const li = item.closest('.checklist > li');
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'text-btn';
+      more.textContent = '설명 보기';
+      more.setAttribute('aria-label', `${li.querySelector('strong').textContent} 설명 보기`);
+      more.addEventListener('click', () => {
+        li.classList.remove('is-folded');
+        more.remove();
+        item.focus({ preventScroll: true });
+      });
+      li.classList.add('is-folded');
+      li.append(more);
+    }
+    const lists = [...document.querySelectorAll('.checklist')];
+    const finished = lists.filter((list) => [...list.querySelectorAll('input')].every((input) => input.checked));
+    if (finished.length < lists.length) for (const list of finished) list.parentElement.append(list.previousElementSibling, list);
+    if (finished.length && target) document.getElementById(target)?.scrollIntoView();
   }
 
   // 홈 바로 가기: 체크리스트 진행 수
@@ -186,8 +209,11 @@
   const openTarget = () => {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
+    const outer = target.closest('details');
+    const wasClosed = outer && outer !== target && !outer.open;
     const folded = target.matches('.day-list > li') ? target.querySelectorAll('details.more') : [];
-    for (const box of [target.closest('details'), ...folded]) if (box) box.open = true;
+    for (const box of [outer, ...folded]) if (box) box.open = true;
+    if (wasClosed) target.scrollIntoView(); // 접힌 줄 안의 한 줄이면 펼친 다음에 그 자리로 간다.
   };
   openTarget();
   window.addEventListener('hashchange', openTarget);

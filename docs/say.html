@@ -10,12 +10,12 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./styles.css?v=20261224-3">
-  <script src="./schedule.js?v=20261224-3" defer></script>
-  <script src="./checks.js?v=20261224-3" defer></script>
-  <script src="./guide.js?v=20261224-3" defer></script>
-  <script src="./sync.js?v=20261224-3" defer></script>
-  <script src="./say.js?v=20261224-3" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261224-4">
+  <script src="./schedule.js?v=20261224-4" defer></script>
+  <script src="./checks.js?v=20261224-4" defer></script>
+  <script src="./guide.js?v=20261224-4" defer></script>
+  <script src="./sync.js?v=20261224-4" defer></script>
+  <script src="./say.js?v=20261224-4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -36,7 +36,7 @@
       <div><h1>일본어로 보여 주기</h1>
       <p><span data-say-hint hidden>문장을 누르면 일본어가 크게 떠요. </span>그대로 보여 주면 돼요. 인터넷이 없어도 열려요.</p>
       <p class="say-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%88%E3%82%A4%E3%83%AC">가까운 화장실 찾기</a> <small>구글맵이라 인터넷이 필요해요.</small></p>
-      <nav class="say-jump" aria-label="이 화면 목차"><a href="#urgent">급할 때</a> <a href="#night">밤에 아프면</a> <a href="#kid">아이 말</a> <a href="#ask">부탁</a> <a href="#order">주문</a></nav></div>
+      <nav class="say-jump" aria-label="이 화면 목차"><a href="#urgent">급할 때</a> <a href="#night">밤에 아프면</a> <a href="#kid">아이 말</a> <a href="#ask">부탁</a> <a href="#staff">물어보기</a> <a href="#order">주문</a></nav></div>
       <figure class="ph" data-day="1" style="--pos: 50% 46%"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/960px-Dotonbori,_Osaka,_at_night,_November_2016.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/500px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/960px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/1280px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/1920px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 1920w" sizes="(max-width: 760px) 100vw, 400px" alt="밤의 도톤보리 강과 에비스바시 쪽 네온 간판" fetchpriority="high" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><a class="credit" href="./credits.html#dotonbori">사진 Martin Falbisoner · CC BY-SA 4.0</a><div class="art ico-shop" aria-hidden="true"><b>도톤보리</b></div></figure>
     </header>
 
@@ -47,12 +47,25 @@
         <li id="say-lost" data-meaning="아이를 잃어버렸어요. 찾는 걸 도와주세요. 초등학교 1학년, 키 129센티, 한국어만 할 수 있어요"><b><span>아이를 잃어버렸어요.</span> <span>찾는 걸 도와주세요</span></b><span lang="ja"><span>子どもが<wbr>迷子に<wbr>なりました。</span> <span>探すのを<wbr>手伝って<wbr>ください。</span> <span>小学1年生、<wbr>身長<wbr><span class="nb">129センチです。</span></span> <span>韓国語しか<wbr>話せません。</span></span><small>학년과 키, 한국어만 한다는 말도 들어 있어요. 오늘 찍은 사진을 함께 보여 줘요. USJ 미아 센터는 입구 안 왼쪽이에요.</small></li>
         <li id="say-sick"><b><span>아이가 아파요.</span> <span>가까운 병원을 알려 주세요</span></b><span lang="ja"><span>子どもの<wbr>具合が<wbr>悪いです。</span> <span>近くの<wbr>病院を<wbr>教えて<wbr>ください。</span></span></li>
         <li id="say-ambulance"><b><span>도와주세요.</span> <span>구급차를 불러 주세요</span></b><span lang="ja"><span>助けて<wbr>ください。</span> <span>救急車を<wbr>呼んで<wbr>ください。</span></span></li>
-        <li id="say-lostitem"><b><span>물건을 잃어버렸어요.</span> <span>들어온 것이 있는지 봐 주세요</span></b><span lang="ja"><span>落とし物を<wbr>しました。</span> <span>届いて<wbr>いないか<wbr>確認して<wbr>いただけますか。</span></span><small>무엇인지는 사진이나 번역 앱으로 보여 줘요.</small></li>
+        <li id="say-lostitem"><b><span>물건을 잃어버렸어요.</span> <span>들어온 것이 있는지 봐 주세요</span></b><span lang="ja"><span>落とし物を<wbr>しました。</span> <span>届いて<wbr>いないか<wbr>確認して<wbr>いただけますか。</span></span><small>무엇인지는 사진이나 번역 앱으로 보여 줘요. 여권이면 <a href="#passport">할 일</a>을 봐요.</small></li>
         <li id="say-nabeya"><b><span>이 주소로 가 주세요.</span> <span>나베야</span></b><span lang="ja"><span>この<wbr>住所まで<wbr>お願いします。</span> <span>大阪市<wbr>西成区<wbr>天下茶屋北<wbr><span class="nb">2-6-5</span></span> <span>すき焼き<wbr>「なべや」</span></span><small>2월 1일 17:45, 쓰텐카쿠에서 탈 때예요. 800엔 안팎이에요.</small></li>
         <li id="say-taxi"><b><span>택시를 불러 주실 수 있어요?</span></b><span lang="ja"><span>タクシーを<wbr>呼んで<wbr>いただけますか。</span></span><small>부르면 보통 400엔이 더 들어요.</small></li>
         <li id="say-namba"><b><span>난카이 난바역까지 가 주세요</span></b><span lang="ja"><span>南海<wbr>なんば駅まで<wbr>お願いします。</span></span><small>숙소와 이어진 역이에요.</small></li>
       </ul>
       <p class="say-note">구급차와 소방은 <a href="tel:119">119</a>, 경찰은 <a href="tel:110">110</a>이에요. 한국어 핫라인은 <a class="nb" href="tel:+815038162787">050-3816-2787</a>이에요.</p>
+      <details class="more" id="passport"><summary>여권을 잃어버렸으면</summary>
+        <ul class="look">
+          <li><b>먼저</b> 가방과 숙소, 들른 가게를 다시 찾아봐요. 정부24에 분실 신고를 하면 찾아도 못 쓰니 서두르지 않아요.</li>
+          <li><b>경찰</b> 파출소나 경찰서에 신고하고 접수증을 받아요. 간이 접수증도 돼요. 아래 말을 보여 줘요.</li>
+          <li><b>주오사카 총영사관</b> 평일 09:00~16:00에 긴급여권을 신청해요. 되도록 그날 나와요. 비행기가 2월 3일 저녁이니 늦어도 그날 아침 9시에는 가요. <a class="meal-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%90%E5%A4%A7%E9%98%AA%E5%A4%A7%E9%9F%93%E6%B0%91%E5%9B%BD%E7%B7%8F%E9%A0%98%E4%BA%8B%E9%A4%A8" aria-label="주오사카 총영사관 지도">지도</a></li>
+          <li><b>들고 갈 것</b> 접수증, 신분증, 한 사람에 현금 6,500엔과 사진값 500엔, 항공권이에요. 신용카드는 안 받아요. 신분증이 없으면 창구에서 말해요.</li>
+          <li><b>전화</b> <a class="nb" href="tel:+81642562345">06-4256-2345</a>, 밤과 주말에는 <a class="nb" href="tel:+819030500746">090-3050-0746</a>이에요.</li>
+        </ul>
+        <ul class="say-list">
+          <li id="say-passport"><b><span>여권을 잃어버렸어요.</span> <span>분실 신고 접수증을 받고 싶어요</span></b><span lang="ja"><span>パスポートを<wbr>なくしました。</span> <span>遺失届を<wbr>出したいです。</span> <span>受理の<wbr>証明になる<wbr>紙を<wbr>いただけますか。</span></span></li>
+        </ul>
+        <a class="print-url" href="https://www.mofa.go.kr/jp-osaka-ko/brd/m_20228/view.do?seq=1295925">총영사관 안내(한국어) ↗</a>
+      </details>
     </section>
 
     <section id="night" aria-labelledby="night-title">
@@ -100,12 +113,41 @@
       </ul>
     </section>
 
+    <section id="staff" aria-labelledby="staff-title">
+      <h2 id="staff-title">물어보기</h2>
+      <p class="say-note">일정에서 ‘물어봐요’라고 적은 곳에서 쓰는 말이에요. 가는 순서대로예요.</p>
+      <ul class="say-list">
+        <li id="say-lane"><b><span>아이 키가 129센티예요.</span> <span>어느 줄로 가면 돼요?</span></b><span lang="ja"><span>子どもは<wbr>身長<wbr><span class="nb">129センチです。</span></span> <span>どの列に<wbr>並べば<wbr>いいですか。</span></span><small>1월 31일 입국 심사와 세관에서 써요.</small></li>
+        <li id="say-kix-ticket"><b><span>난바까지 어른 두 장, 어린이 한 장 주세요.</span> <span>라피트 특급권은 있어요</span></b><span lang="ja"><span>なんばまでの<wbr>乗車券を<wbr><span class="nb">大人2枚、</span><wbr><span class="nb">子ども1枚</span><wbr>ください。</span> <span>ラピートの<wbr>特急券は<wbr>持っています。</span></span><small>간사이공항역 난카이 창구예요. 어른이 ICOCA를 쓰면 <a href="#say-kix-child">어린이 표만 사는 말</a>을 보여 줘요.</small></li>
+        <li id="say-kix-child"><b><span>난바까지 어린이 표를 한 장 주세요.</span> <span>초등학교 1학년이에요. 라피트 특급권은 있어요</span></b><span lang="ja"><span>なんばまでの<wbr>子ども用の<wbr>乗車券を<wbr><span class="nb">1枚ください。</span></span> <span>小学1年生です。</span> <span>ラピートの<wbr>特急券は<wbr>持っています。</span></span><small>간사이공항역에서 아이 것만 살 때 써요.</small></li>
+        <li id="say-tax"><b><span>여기서 산 것도 면세가 돼요?</span> <span>어디에서 하면 돼요?</span></b><span lang="ja"><span>ここで<wbr>買った物は<wbr>免税に<wbr>なりますか。</span> <span>手続きは<wbr>どこで<wbr>しますか。</span></span><small>포켓몬센터 DX에서 계산할 때 써요.</small></li>
+        <li id="say-refund-how"><b><span>면세 돈을 돌려받을 방법은 어디에서 등록해요?</span> <span>나중에 해야 하면 사이트와 기한을 종이에 적어 주시겠어요?</span></b><span lang="ja"><span>免税の<wbr>返金方法の<wbr>登録は、<wbr>どこで<wbr>しますか。</span> <span>あとで<wbr>自分で<wbr>登録する<wbr>場合は、<wbr>登録する<wbr>サイトと<wbr>期限を<wbr>紙に<wbr>書いて<wbr>いただけますか。</span></span><small>면세로 계산할 때 가게마다 써요. 받은 종이는 영수증과 함께 둬요.</small></li>
+        <li id="say-view"><b><span>지금 전망대에서 경치가 보여요?</span> <span>표를 사기 전에 알고 싶어요</span></b><span lang="ja"><span>今、<wbr>展望台から<wbr>景色は<wbr>見えますか。</span> <span>チケットを<wbr>買う前に<wbr>知りたいです。</span></span><small>2월 1일 하루카스 16층 매표소예요.</small></li>
+        <li id="say-switch"><b><span>아이는 타지 않아요.</span> <span>어른 두 명이 번갈아 탈 수 있어요?</span></b><span lang="ja"><span>子どもは<wbr>乗りません。</span> <span>大人2人が<wbr>交代で<wbr>乗れますか。</span> <span>（チャイルド<wbr>スイッチ）</span></span><small>2월 2일 포비든 저니 입구예요.</small></li>
+        <li id="say-seat"><b><span>음료만 사도 앉을 수 있어요?</span></b><span lang="ja"><span>飲み物だけでも<wbr>座れますか。</span></span><small>쓰리 브룸스틱스예요.</small></li>
+        <li id="say-late"><b><span>익스프레스 패스 시간에 늦었어요. 지금이라도 탈 수 있어요?</span> <span>못 타면 어떻게 하면 돼요?</span></b><span lang="ja"><span>エクスプレス・パスの<wbr>指定時間に<wbr>遅れて<wbr>しまいました。</span> <span>今からでも<wbr>乗れますか。</span> <span>乗れない<wbr>場合は、<wbr>どうすれば<wbr>いいですか。</span></span><small>2월 2일 마리오카트와 요시 입구예요. 익스프레스 패스 화면을 함께 보여 줘요.</small></li>
+        <li id="say-stopped"><b><span>마리오카트가 멈췄어요.</span> <span>이 패스로 대신 탈 수 있는 것이 있어요?</span></b><span lang="ja"><span>マリオカートが<wbr>止まっています。</span> <span>このパスで<wbr>代わりに<wbr>乗れる<wbr>アトラクションは<wbr>ありますか。</span></span><small>익스프레스 패스 화면을 함께 보여 줘요.</small></li>
+        <li id="say-canplay"><b><span>이 아이도 할 수 있어요?</span> <span>키 129센티예요</span></b><span lang="ja"><span>この子も<wbr>できますか。</span> <span>身長<wbr><span class="nb">129センチです。</span></span></span><small>닌텐도 월드의 굼바 손잡이처럼 키 기준을 모를 때 써요.</small></li>
+        <li id="say-namba-ticket"><b><span>간사이공항까지 어른 두 장, 어린이 한 장 주세요.</span> <span>라피트 특급권은 있어요</span></b><span lang="ja"><span>関西空港までの<wbr>乗車券を、<wbr><span class="nb">大人2枚、</span><wbr><span class="nb">子ども1枚</span><wbr>ください。</span> <span>ラピートの<wbr>特急券は<wbr>持っています。</span></span><small>2월 3일 난카이 난바역 창구예요. 어른이 ICOCA를 쓰면 <a href="#say-namba-child">어린이 표만 사는 말</a>을 보여 줘요.</small></li>
+        <li id="say-namba-child"><b><span>간사이공항까지 어린이 표를 한 장 주세요.</span> <span>초등학교 1학년이에요. 라피트 특급권은 있어요</span></b><span lang="ja"><span>関西空港までの<wbr>子ども用の<wbr>乗車券を<wbr><span class="nb">1枚ください。</span></span> <span>小学1年生です。</span> <span>ラピートの<wbr>特急券は<wbr>持っています。</span></span><small>난카이 난바역에서 아이 것만 살 때 써요.</small></li>
+      </ul>
+    </section>
+
     <section id="order" aria-labelledby="order-title">
       <h2 id="order-title">주문</h2>
       <p class="say-note"><span class="press-hint">가게를 누르면 메뉴가 나와요. </span><span data-say-hint hidden>개수를 고르면 한 화면에 모아 보여 줘요. </span>가격은 12월 23일에 본 것이라 다를 수 있어요. 알레르기가 있으면 <a href="#say-allergy">재료를 확인해 달라는 문장</a>도 꼭 보여 줘요.</p>
       <div class="say-days">
         <section data-day="1" aria-labelledby="order-1">
           <h3 id="order-1">1월 31일</h3>
+          <details id="order-shiro">
+            <summary><b>시로키츠네</b> <small>점심을 바꿀 때, 비 오는 날</small></summary>
+            <p class="say-shop"><span lang="ja"><span>白狐</span></span> 난바CITY 남관 1층이에요. 지금 값은 미확인이에요. 2024~2026년 손님 사진과 기사에서는 어린이 세트 748엔, 닭튀김 우동 1,078엔이었어요.</p>
+            <ul class="menu">
+            <li><b>어린이 세트 <span lang="ja"><span>こぎつね<wbr>定食</span></span></b><p>작은 우동과 밥, 주스에 장난감이 따라와요. 몇 살까지인지는 미확인이니 <a href="#say-kids">어린이 메뉴를 시킬 수 있는지</a> 물어봐요.</p></li>
+            <li><b>닭튀김 우동 <span lang="ja"><span>鶏天<wbr>うどん<wbr>（単品）</span></span></b><p>우동 위에 닭튀김을 올려요.</p></li>
+            <li><b>큰 새우튀김덮밥 <span lang="ja"><span>天然<wbr>大海老<wbr>天丼</span></span></b><p>이 집의 대표 메뉴예요.</p></li>
+            </ul>
+          </details>
           <details id="order-imai">
             <summary><b>도톤보리 이마이</b> <small>저녁</small></summary>
             <p class="say-shop"><span lang="ja"><span>道頓堀 今井</span></span> 도톤보리 본점 메뉴예요. 다이마루 지하 2층 지점은 키츠네우동 930엔만 확인했어요.</p>

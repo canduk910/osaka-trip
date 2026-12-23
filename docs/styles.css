@@ -207,6 +207,9 @@ small { font-size: .86rem; }
 button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .today-note { margin-top: 0; font-size: .88rem; color: var(--slate); }
 .today-note a { display: inline-block; padding: 8px 0; }
+.today-door { margin-top: 4px; }
+.today-refund { margin-bottom: 36px; max-width: 40rem; }
+.today-refund a { padding-block: 8px; font-weight: 700; }
 .today-more { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .today-more a { display: inline-flex; align-items: center; min-height: 44px; font-size: .95rem; font-weight: 700; }
 
@@ -222,6 +225,7 @@ button.panel-link { border: 0; font: inherit; font-weight: 700; cursor: pointer;
 .leave { margin-top: 10px; }
 .leave b { font-size: 1.15rem; font-weight: 800; letter-spacing: -.025em; }
 .leave span { color: var(--slate); white-space: nowrap; }
+.leave small { display: block; margin-top: 2px; color: var(--slate); font-size: .92rem; font-weight: 400; }
 .leave.is-soon, .leave.is-soon span { color: var(--day); font-weight: 700; }
 .late { max-width: 36rem; }
 .late h3 { margin-top: 10px; font-size: 1rem; font-weight: 800; }
@@ -516,6 +520,7 @@ html:has(.places-page) { scroll-behavior: auto; }
 .look b, .menu b { font-weight: 800; letter-spacing: -.015em; }
 .look li { color: color-mix(in srgb, var(--ink) 82%, var(--slate)); }
 .look b { margin-right: 4px; color: var(--ink); }
+.ride-steps { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 6px; }
 .menu li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
 .menu [lang="ja"] { color: var(--slate); font-size: .84rem; font-weight: 500; }
 .menu b [lang="ja"] { display: block; margin-top: 2px; }
@@ -698,7 +703,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .check-group { margin-top: 28px; font-size: 1.2rem; font-weight: 800; }
 .check-group small { margin-left: 6px; color: var(--slate); font-weight: 600; }
 .check-group + .checklist { margin-top: 12px; }
-.checklist li { padding: 16px 18px; border-radius: var(--r); background: var(--surface); display: grid; gap: 8px; }
+.checklist > li { padding: 16px 18px; border-radius: var(--r); background: var(--surface); display: grid; gap: 8px; }
 .checklist label { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; cursor: pointer; }
 .checklist input { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--slate); background: var(--bg); display: grid; place-items: center; cursor: pointer; }
 .checklist input::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
@@ -708,11 +713,19 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .checklist label > span { display: grid; gap: 4px; }
 .checklist strong { font-size: 1.02rem; }
 .checklist small { color: var(--slate); font-size: .9rem; }
-.checklist li:has(input:checked) strong { color: var(--slate); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.checklist li > .more { margin: -4px 0 0 40px; }
+.checklist > li:has(input:checked) strong { color: var(--slate); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.checklist > li > .more { margin: -4px 0 0 40px; }
+.checklist > li > .look { margin: -4px 0 0 40px; gap: 4px; font-size: .9rem; }
+.checklist > li > .look li { color: var(--slate); }
+/* 열 때 이미 마친 것은 이름과 '설명 보기'만 한 줄로 남긴다 */
+@media screen {
+  .checklist > li.is-folded { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: 6px; }
+  .checklist > li.is-folded > :not(label, .text-btn), .checklist > li.is-folded small { display: none; }
+}
+.checklist .text-btn { color: var(--slate); font-size: .88rem; }
 .checklist .more > summary { color: var(--slate); font-size: .9rem; }
 .checklist .more p { margin-top: 4px; color: var(--slate); font-size: .9rem; }
-.checklist li > a { margin-left: 40px; font-size: .88rem; font-weight: 700; color: var(--d3); }
+.checklist > li > a { margin-left: 40px; font-size: .88rem; font-weight: 700; color: var(--d3); }
 
 /* 가족 공유: 박스 없이 글자와 기존 버튼만 쓴다 */
 .page-head > .sync-line { margin-top: 12px; font-size: .88rem; }
@@ -725,6 +738,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .family .panel-links { margin-top: 16px; }
 .family-note { margin-top: 16px; color: var(--slate); font-size: .9rem; }
 .family details { margin-top: 32px; }
+.family form { margin-top: 20px; }
 .family details .field { margin-top: 14px; }
 
 /* ───── 캐릭터 ───── */
@@ -739,8 +753,8 @@ ol.entry-steps { margin-bottom: 0; padding-left: 1.3em; display: grid; gap: 12px
 .shop-search label { font-weight: 700; display: block; margin-bottom: 8px; }
 .search-controls { display: flex; gap: 8px; }
 .search-controls input { flex: 1; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--rule); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
-.search-controls button, .viewer-close, .ticket-action, .viewer-links button { font: inherit; font-weight: 700; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
-.search-controls button:hover, .viewer-close:hover, .ticket-action:hover { border-color: var(--ink); }
+.search-controls button { font: inherit; font-weight: 700; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+.search-controls button:hover { border-color: var(--ink); }
 #shop-count { margin-top: 8px; font-size: .9rem; color: var(--slate); }
 .shop-area { margin-top: 14px; padding: clamp(16px, 3vw, 26px); border-radius: var(--r); background: var(--surface); }
 .shop-area h3 { font-size: 1.3rem; font-weight: 800; }
@@ -758,11 +772,16 @@ details[open] summary { margin-bottom: 8px; }
 .character-credit { margin-top: 18px; font-size: .86rem; color: var(--slate); }
 
 /* ───── 티켓 지갑 ───── */
-.wallet-status { margin-top: 18px; }
 .wallet-msg { margin-top: 10px; font-weight: 700; color: var(--d3); }
 .wallet-msg:empty { display: none; }
-.wallet-add, .wallet-list, .ticket-viewer, .wallet-info { margin-top: 28px; }
-.wallet-add h2, .wallet-list h2, .ticket-viewer h2, .wallet-info h2 { font-size: 1.35rem; font-weight: 800; }
+.wallet-add, .wallet-info { margin-top: 36px; }
+.wallet-add h2, .wallet-info h2 { font-size: 1.35rem; font-weight: 800; }
+.wallet-add h2 + p { margin-top: 6px; }
+.wallet-state { margin-top: 10px; color: var(--slate); font-size: .9rem; }
+.wallet-state + .wallet-state { margin-top: 2px; }
+/* 티켓이 있으면 설명 대신 티켓이 첫 화면에 온다 */
+.wallet:has([data-wallet-list]:not([hidden])) .page-head > p:not(.jump-links) { display: none; }
+.wallet-list { margin-top: 8px; }
 .wallet-form { margin-top: 12px; display: grid; gap: 14px; padding: clamp(16px, 3vw, 24px); border-radius: var(--r); background: var(--surface); }
 .field { display: grid; gap: 6px; }
 .field label, .field-label { font-weight: 700; }
@@ -771,23 +790,35 @@ details[open] summary { margin-bottom: 8px; }
 .file-button { position: relative; display: inline-flex; justify-self: start; align-items: center; min-height: 46px; padding: 8px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 700; cursor: pointer; }
 .file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .file-button:has(input:disabled) { opacity: .5; cursor: not-allowed; }
-.wallet-count { color: var(--slate); font-weight: 600; font-size: .9em; }
-.ticket-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-.ticket-card { display: grid; gap: 4px; padding: 16px 18px; background: var(--surface); border-radius: var(--r); }
-.ticket-kind { background: var(--d3); color: #fff; justify-self: start; }
-.ticket-name { font-size: 1.02rem; overflow-wrap: anywhere; }
-.ticket-meta { color: var(--slate); }
-.ticket-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.ticket-action.danger { color: var(--d1); border-color: var(--d1); }
-.ticket-viewer { padding: clamp(16px, 3vw, 24px); background: var(--surface); border-radius: var(--r); }
-.viewer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.viewer-name { font-weight: 700; overflow-wrap: anywhere; flex: 1; min-width: 12rem; }
-.viewer-body { margin-top: 12px; display: grid; justify-items: center; overflow-x: auto; }
-.ticket-img { max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
-.ticket-pdf { width: 100%; height: min(80vh, 1100px); border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
-.viewer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; font-weight: 700; }
-.viewer-links button { border-color: var(--d3); color: var(--d3); }
-.viewer-note { margin-top: 8px; font-size: .86rem; color: var(--slate); }
+.ticket-list { list-style: none; margin: 0; padding: 0; }
+.ticket-open { display: block; width: 100%; padding: 14px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ticket-open b { display: block; font-size: clamp(1.6rem, 6.4vw, 2.1rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.25; }
+.ticket-open:hover b { color: var(--accent); }
+.ticket-open span { color: var(--slate); }
+.wallet-files ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.wallet-files b { display: block; overflow-wrap: anywhere; }
+.wallet-files small { color: var(--slate); }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.ticket-actions .text-btn { font-size: .92rem; }
+
+/* 직원에게 보여 주는 화면: 다크 모드에서도 흰 바탕에 티켓 한 장 */
+.ticket-sheet { color-scheme: light; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: max(14px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom)); border: 0; background: #fff; color: #000; overscroll-behavior: contain; }
+.ticket-sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; }
+.ticket-head, .ticket-foot { margin: 0; padding-inline: 22px; }
+.ticket-head h2 { font-size: clamp(1.6rem, 6.4vw, 2.1rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+.ticket-head p { margin-top: 2px; color: #444; font-size: .92rem; overflow-wrap: anywhere; }
+.ticket-head p b { color: #000; font-size: 1.15rem; font-weight: 800; }
+.ticket-pages { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ticket-pages::-webkit-scrollbar { display: none; }
+.ticket-page { min-height: 0; display: grid; place-items: center; padding-inline: 14px; scroll-snap-align: center; scroll-snap-stop: always; }
+.ticket-page img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.ticket-page object { width: 100%; height: 100%; }
+.ticket-foot { display: grid; grid-template-columns: repeat(3, 1fr); }
+.ticket-foot button { min-height: 52px; padding: 0; border: 0; background: none; color: #000; font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+.ticket-foot button:first-child { text-align: left; }
+.ticket-foot button:last-child { text-align: right; }
+.ticket-foot button:nth-child(2) { color: #444; }
+.ticket-foot button:disabled { color: #bbb; cursor: default; }
 .wallet-info ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; }
 
 /* ───── 사진 출처 ───── */
@@ -819,11 +850,11 @@ details[open] summary { margin-bottom: 8px; }
   .day-panels .day-panel[hidden] { display: grid !important; }
   .day-panel { grid-template-columns: minmax(0, 1fr); border: 1px solid #999; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
   .facts { background: none; color: #000; border: 1px solid #999; }
-  .day-list li, .panel-list li, .meals dl > div, .status, .branch-cols section, .legs li, .checklist li, .info-grid article, .budget tr, .day-head, .flow li { break-inside: avoid; }
+  .day-list li, .panel-list li, .meals dl > div, .status, .branch-cols section, .legs li, .checklist > li, .info-grid article, .budget tr, .day-head, .flow li { break-inside: avoid; }
   h2, h3, h4, h5 { break-after: avoid; }
   .kind::before, .badge, .legs li::before, .cal-day[aria-current="true"], .day-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; }
-  .source-links:has(.print-url), .checklist li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .source-links:has(.print-url), .checklist > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   a.print-url::after, a[data-print]::after { content: " " attr(href); display: block; font-size: .72rem; font-weight: 400; color: #444; overflow-wrap: anywhere; word-break: break-all; }
   a[data-print]::after { content: " " attr(data-print); }
   details::details-content { content-visibility: visible; display: block; }
@@ -834,11 +865,7 @@ details[open] summary { margin-bottom: 8px; }
   .find-photo, .finds li > .credit { display: none; }
   .shop-area[hidden], .shop-floor[hidden] { display: block !important; }
   .shop-list li[hidden] { display: list-item !important; }
-  .wallet-status, .wallet-add, .wallet-info, .viewer-links, .viewer-close, .ticket-actions { display: none !important; }
-  .ticket-viewer { border: 0; padding: 0; }
-  .ticket-pdf { width: 100%; height: auto; min-height: 90vh; border: 0; }
-  .ticket-img { max-width: 100%; max-height: 95vh; height: auto; border: 0; }
-  .ticket-card { break-inside: avoid; }
+  .wallet-add, .wallet-info, .wallet-files { display: none !important; }
   .places-page:not(:has(.sight:target)) .sights { display: none; }
   .places-page:not(:has(.sight:target)) .sight, .sight:target { display: block; }
   .sight + .sight { margin-top: 28px; }
@@ -858,7 +885,7 @@ details[open] summary { margin-bottom: 8px; }
 /* ───── 일본어로 보여 주기 ───── */
 /* 선과 상자 없이 큰 글자와 여백으로만 나눈다. 일본어는 일본 글꼴로 그려야 한자 모양이 바르다 */
 .say [lang="ja"], .say-big { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
-.say .nb, .say-big .nb { white-space: nowrap; }
+.nb { white-space: nowrap; }
 .say .page-cover { margin-bottom: 0; }
 .say .page-cover h1 + p { margin-top: 14px; color: var(--slate); }
 @media (max-width: 760px) { .say .page-cover .ph { --ar: 2 / 1; } }
