@@ -436,7 +436,7 @@ test('준비 목록과 홈의 항목이 데이터와 같다', () => {
   assert.deepEqual(read('index.html').match(/data-check-ids="([^"]+)"/)[1].split(' ').sort(), [...ids].sort());
 });
 test('모든 페이지가 같은 캐시 버전을 쓴다', () => {
-  const pages = ['index', 'itinerary', 'places', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family', 'say'];
+  const pages = ['index', 'itinerary', 'places', 'food', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family', 'say'];
   const versions = new Set(pages.flatMap((p) => [...read(`${p}.html`).matchAll(/\?v=([\w-]+)/g)].map((m) => m[1])));
   assert.equal(versions.size, 1);
 });
@@ -508,4 +508,30 @@ test("'지금 볼 것'은 짧고, 있는 여행지로 이어지며, 비가 와�
 test('여행지 화면의 사진은 모두 출처가 있다', () => {
   const credits = new Set([...read('credits.html').matchAll(/<li id="([^"]+)">/g)].map((m) => m[1]));
   for (const [, id] of placesHtml.matchAll(/href="\.\/credits\.html#([^"]+)"/g)) assert.ok(credits.has(id), id);
+});
+
+const food = read('food.html');
+const plain = (text) => text.replace(/<[^>]+>|\s/g, '');
+const dishes = (body) => new Map([...body.matchAll(/<span lang="ja">([\s\S]*?)<\/span>(?:<\/span>)?<\/b><em>([^<]+)<\/em>/g)].map(([, ja, price]) => [plain(ja), price]));
+test('맛집 화면과 일본어 주문 화면의 값이 같다', () => {
+  const say = read('say.html');
+  const shops = [...food.matchAll(/<(article|details)[^>]* data-order="([^"]+)"[\s\S]*?<\/\1>/g)];
+  assert.ok(shops.length > 20);
+  let same = 0;
+  for (const [body, , order] of shops) {
+    const card = say.match(new RegExp(`<details id="order-${order}">[\\s\\S]*?</details>`));
+    assert.ok(card, order);
+    const said = dishes(card[0]);
+    for (const [name, price] of dishes(body)) if (said.has(name)) { same += 1; assert.equal(said.get(name), price, `${order} ${name}`); }
+  }
+  assert.ok(same > 50, String(same));
+});
+test('맛집으로 가는 링크와 사진 출처가 모두 있다', () => {
+  const ids = new Set([...food.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const page of ['index', 'itinerary', 'food']) {
+    for (const [, id] of read(`${page}.html`).matchAll(/href="\.\/food\.html#([^"]+)"/g)) assert.ok(ids.has(id), `${page} ${id}`);
+  }
+  const credits = new Set([...read('credits.html').matchAll(/<li id="([^"]+)">/g)].map((m) => m[1]));
+  for (const [, id] of food.matchAll(/href="\.\/credits\.html#([^"]+)"/g)) assert.ok(credits.has(id), id);
+  for (const [, id] of food.matchAll(/href="\.\/itinerary\.html#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
 });

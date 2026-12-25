@@ -5,7 +5,7 @@
 // 캐시 이름은 'osaka-wallet-shell-' 접두사 + 버전이다. activate에서는 이 접두사가 붙은 예전 캐시만 지워서
 // 같은 오리진의 다른 캐시(무관한 캐시 저장소)는 절대 삭제하지 않는다.
 // 셸 파일은 경로(pathname) 기준으로 판별해서, HTML의 ?v= 쿼리가 바뀌어도 새 JS/CSS도 오프라인에서 동작한다.
-const VERSION = '20261224-4';
+const VERSION = '20261224-5';
 const CACHE_PREFIX = 'osaka-wallet-shell-';
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 
@@ -25,7 +25,7 @@ const GUIDE_PREFIX = 'osaka-guide-';
 const GUIDE_CACHE = `${GUIDE_PREFIX}${VERSION}`;
 const GUIDE_TIMEOUT_MS = 3000;
 const GUIDE_FILES = [
-  'index.html', 'itinerary.html', 'places.html', 'transport.html', 'checklist.html', 'characters.html', 'family.html', 'say.html',
+  'index.html', 'itinerary.html', 'places.html', 'food.html', 'transport.html', 'checklist.html', 'characters.html', 'family.html', 'say.html',
   'styles.css', 'guide.js', 'schedule.js', 'checks.js', 'today.js', 'sync.js', 'family.js', 'characters.js', 'model.js', 'castle.js', 'say.js', 'assets/favicon.png',
 ];
 const GUIDE_PATHS = new Map(GUIDE_FILES.map((file) => [`${scopePath}/${file}`, new URL(file, scopeUrl).href]));
