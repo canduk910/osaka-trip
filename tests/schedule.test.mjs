@@ -578,3 +578,21 @@ test('쇼핑 목록은 가게마다 사진, 파는 곳, 한정 여부, 값, 출�
   for (const [, id] of read('index.html').matchAll(/shopping\.html#([^"]+)"/g)) assert.ok(page.includes(` id="${id}"`), id);
   assert.ok(read('sw.js').includes("'shopping.html'"));
 });
+test('맛집과 쇼핑의 모든 가게는 찾기의 종류에 들어 있고, 빈 종류가 없다', () => {
+  for (const [name, mark] of [['food', /<li><b>[^<]*(?:어린이|키즈)/], ['shopping', /class="food-sum"><b>오사카에서만<\/b>/]]) {
+    const page = read(`${name}.html`);
+    const kinds = [...page.matchAll(/data-kind="([^"]+)"/g)].map((m) => m[1]);
+    const shops = page.split(/<(?=(?:article|details) class="(?:food-shop|more food-more))/).slice(1).map((part) => part.split(/<\/(?:article|details)>/)[0]);
+    const used = new Set();
+    for (const shop of shops) {
+      const id = shop.match(/id="([^"]+)"/)[1];
+      const own = shop.match(/^[^>]* data-kinds="([^"]+)"/)?.[1].split(' ') ?? [];
+      assert.ok(own.length, id);
+      for (const kind of own) { assert.ok(kinds.includes(kind), `${id} ${kind}`); used.add(kind); }
+      assert.equal(/^[^>]* data-only/.test(shop), mark.test(shop), id);
+    }
+    assert.deepEqual([...used].sort(), [...kinds].sort(), name);
+    assert.match(page, /finder\.js/);
+  }
+  assert.ok(read('sw.js').includes("'finder.js'"));
+});

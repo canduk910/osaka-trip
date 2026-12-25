@@ -66,6 +66,7 @@ node --test tests/*.test.mjs
 | `docs/schedule.js` | 일정·준비 데이터와 지금·다음 계산 |
 | `docs/checks.js`, `docs/today.js` | 체크 저장, 지금·다음과 완료 표시, 늦었어요, 비 오는 날, 오늘의 발견 |
 | `docs/model.js` | 홈의 3D 동선 모형(라이브러리 없이 WebGL, 지원하지 않는 기기에서는 숨김) |
+| `docs/finder.js` | 맛집과 쇼핑의 찾기. 가게의 `data-kinds`(종류), `data-only`(어린이 메뉴 또는 오사카에서만)와 적힌 글로 거름. 가게를 더하면 이 두 가지도 적음(테스트로 확인) |
 | `docs/map.js` | 홈의 지도. 날짜별 거점 좌표와 길, 맛집과 쇼핑 표시. 처음 고를 때 `leaflet.js`(1.9.4, 수정하지 않음)를 불러오고 국토지리원 타일을 씀 |
 | `docs/castle.js` | 여행지 화면의 3D 천수각(라이브러리 없이 WebGL, 지원하지 않는 기기에서는 숨김) |
 | `docs/sync.js`, `docs/family.js` | 가족 시트와 체크 맞추기, 연결 화면 |

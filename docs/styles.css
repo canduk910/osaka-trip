@@ -900,7 +900,7 @@ details[open] summary { margin-bottom: 8px; }
   body { padding-bottom: 0 !important; background: #fff; }
   .app-bar { position: static; backdrop-filter: none; }
   .best::placeholder { color: transparent; }
-  .press-hint, [aria-labelledby="shortcut-title"], .tabbar, .footer, .skip-link, .today, .done-check, .text-btn, .day-rain, .find-press, .preview-note, .date-nav, .jump-links, .shop-search, .cal-hint, .panels-all, .panel-links, .next-link, .places-section, .model, .gallery, .stop-ph, .map-links, .route-links, .meal-map, .map-link, .day-cover, .hero .ph, .page-cover .ph, .day-panel .ph { display: none !important; }
+  .press-hint, [aria-labelledby="shortcut-title"], .tabbar, .footer, .skip-link, .today, .done-check, .text-btn, .day-rain, .find-press, .preview-note, .date-nav, .jump-links, .shop-search, .finder, .cal-hint, .panels-all, .panel-links, .next-link, .places-section, .model, .gallery, .stop-ph, .map-links, .route-links, .meal-map, .map-link, .day-cover, .hero .ph, .page-cover .ph, .day-panel .ph { display: none !important; }
   .hero { min-height: 0; color: #000; background: none; }
   .hero::after { display: none; }
   .hero-intro { color: #333; }
@@ -942,6 +942,23 @@ details[open] summary { margin-bottom: 8px; }
 
 /* ───── 맛집 ───── */
 /* 상자와 선 없이 사진, 큰 가게 이름, 오른쪽에 맞춘 값으로만 나눈다. 메뉴는 docs/say.html의 주문 화면과 값이 같아야 한다 */
+/* 맛집과 쇼핑의 찾기 */
+.finder { margin-top: 12px; }
+.finder label { display: flex; align-items: center; gap: 12px; }
+.finder label svg { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.finder input { flex: 1; min-width: 0; min-height: 56px; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; appearance: none; }
+.finder input::placeholder { color: var(--slate); opacity: 1; font-weight: 500; }
+.finder label:focus-within svg { color: var(--accent); }
+.finder button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--slate); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.finder button[aria-pressed="true"] { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.finder-kinds { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.finder-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.finder-count { color: var(--ink); font-weight: 800; }
+.finder-count:empty { display: none; }
+.finder .finder-reset { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.finder-reset[hidden] { display: none; }
+.is-finding .food-day { padding-top: 48px; }
+.is-finding .food-day > .panel-links { display: none; }
 .food-day { padding-top: clamp(64px, 11vw, 112px); }
 .food-day h2 { color: var(--day); font-size: clamp(2.8rem, 13vw, 4.6rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; }
 .food-day h2 small { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
