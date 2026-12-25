@@ -436,7 +436,7 @@ test('준비 목록과 홈의 항목이 데이터와 같다', () => {
   assert.deepEqual(read('index.html').match(/data-check-ids="([^"]+)"/)[1].split(' ').sort(), [...ids].sort());
 });
 test('모든 페이지가 같은 캐시 버전을 쓴다', () => {
-  const pages = ['index', 'itinerary', 'places', 'food', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family', 'say'];
+  const pages = ['index', 'itinerary', 'places', 'food', 'shopping', 'transport', 'checklist', 'characters', 'credits', 'tickets', 'family', 'say'];
   const versions = new Set(pages.flatMap((p) => [...read(`${p}.html`).matchAll(/\?v=([\w-]+)/g)].map((m) => m[1])));
   assert.equal(versions.size, 1);
 });
@@ -511,7 +511,7 @@ test('여행지 화면의 사진은 모두 출처가 있다', () => {
 });
 
 const food = read('food.html');
-const plain = (text) => text.replace(/<[^>]+>|\s/g, '');
+const plain = (text) => text.replace(/<rt>.*?<\/rt>|<[^>]+>|\s/g, '');
 const dishes = (body) => new Map([...body.matchAll(/<span lang="ja">([\s\S]*?)<\/span>(?:<\/span>)?<\/b><em>([^<]+)<\/em>/g)].map(([, ja, price]) => [plain(ja), price]));
 test('맛집 화면과 일본어 주문 화면의 값이 같다', () => {
   const say = read('say.html');
@@ -534,4 +534,47 @@ test('맛집으로 가는 링크와 사진 출처가 모두 있다', () => {
   const credits = new Set([...read('credits.html').matchAll(/<li id="([^"]+)">/g)].map((m) => m[1]));
   for (const [, id] of food.matchAll(/href="\.\/credits\.html#([^"]+)"/g)) assert.ok(credits.has(id), id);
   for (const [, id] of food.matchAll(/href="\.\/itinerary\.html#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
+});
+
+test('역 표지판의 번호, 역 이름, 노선 색이 두 화면에서 맞다', () => {
+  const stations = { M16: '우메다', M18: '혼마치', M19: '신사이바시', M20: '난바', M22: '도부쓰엔마에', M23: '덴노지', C16: '혼마치', C18: '타니마치욘초메', T23: '타니마치욘초메', T27: '덴노지', NK01: '난카이 난바', NK03: '난카이 신이마미야', NK04: '하기노차야', NK32: '간사이공항', HS41: '오사카난바', HS45: '니시쿠조' };
+  const rides = (page) => [...read(page).matchAll(/<div class="leg (\w)">([\s\S]*?)<p class="leg-to">([\s\S]*?)<\/p>/g)].map(([, line, body, to]) => {
+    const signs = [...body.matchAll(/<span class="plate ([^"]+)"[^>]*>([\s\S]*?)<span class="cap"><em>[^<]+<\/em> <b>([^<]+)</g)];
+    assert.equal(signs.length, 2);
+    for (const [, kind, sign, name] of signs) {
+      const number = sign.match(/class="pl-band">([MCT]\d\d)</)?.[1] ?? sign.match(/class="pl-no">(\w\w<b>\d\d)</)?.[1].replace('<b>', '');
+      if (kind.startsWith('jr')) assert.ok(kind.split(' ')[1] === line, `${name} 색`);
+      else assert.equal(stations[number], name, `${page} ${number}`);
+      if (kind.startsWith('metro')) assert.ok(kind.split(' ')[1] === line && number[0].toLowerCase() === line, `${name} 색`);
+    }
+    return `${line} ${signs[0][3]} → ${signs[1][3]} ${to.replace(/<[^>]+>/g, '')}`;
+  });
+  const all = new Set(rides('transport.html'));
+  const daily = rides('itinerary.html');
+  assert.equal(daily.length, 13);
+  for (const ride of daily) assert.ok(all.has(ride), `교통 화면과 다름: ${ride}`);
+});
+test('일본어로 보여 주기의 한자에는 읽는 법이 있다', () => {
+  const say = read('say.html');
+  const bare = [...say.matchAll(/<li[^>]*>[\s\S]*?<\/li>|<summary>[\s\S]*?<\/summary>/g)].map(([block]) => block.replace(/<ruby>.*?<\/ruby>|<[^>]+>/g, ''));
+  // 가게가 어떻게 읽는지 확인하지 못한 두 낱말만 비워 둔다.
+  const left = bare.flatMap((text) => text.match(/[一-龯々]+/g) ?? []).filter((word) => !['黄金', '黒牛'].includes(word));
+  assert.deepEqual(left, []);
+  for (const [, reading] of say.matchAll(/<rt>(.*?)<\/rt>/g)) assert.match(reading, /^[ぁ-んー]+$/);
+});
+test('쇼핑 목록은 가게마다 사진, 파는 곳, 한정 여부, 값, 출처가 있고 어디서든 들어갈 수 있다', () => {
+  const page = read('shopping.html');
+  const credits = read('credits.html');
+  const shops = page.split('<article ').slice(1).map((part) => part.split('</article>')[0]);
+  assert.ok(shops.length >= 15);
+  for (const shop of shops) {
+    const id = shop.match(/id="([^"]+)"/)[1];
+    for (const part of ['class="food-where"', 'class="food-sum"', '<em>', 'class="food-src"']) assert.ok(shop.includes(part), `${id} ${part}`);
+    assert.ok(credits.includes(`id="${shop.match(/credits\.html#([^"]+)"/)[1]}"`), id);
+    assert.match(shop, /class="food-src">[\s\S]*href="https?:/, id);
+  }
+  for (const link of page.matchAll(/href="\.\/itinerary\.html#([^"]+)"/g)) assert.ok(read('itinerary.html').includes(`id="${link[1]}"`), link[1]);
+  for (const from of ['index', 'itinerary', 'food', 'places']) assert.ok(read(`${from}.html`).includes('./shopping.html'), from);
+  for (const [, id] of read('index.html').matchAll(/shopping\.html#([^"]+)"/g)) assert.ok(page.includes(` id="${id}"`), id);
+  assert.ok(read('sw.js').includes("'shopping.html'"));
 });

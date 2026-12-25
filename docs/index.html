@@ -10,13 +10,14 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./styles.css?v=20261224-5">
-  <script src="./schedule.js?v=20261224-5" defer></script>
-  <script src="./checks.js?v=20261224-5" defer></script>
-  <script src="./guide.js?v=20261224-5" defer></script>
-  <script src="./today.js?v=20261224-5" defer></script>
-  <script src="./model.js?v=20261224-5" defer></script>
-  <script src="./sync.js?v=20261224-5" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261225-1">
+  <script src="./schedule.js?v=20261225-1" defer></script>
+  <script src="./checks.js?v=20261225-1" defer></script>
+  <script src="./guide.js?v=20261225-1" defer></script>
+  <script src="./today.js?v=20261225-1" defer></script>
+  <script src="./model.js?v=20261225-1" defer></script>
+  <script src="./map.js?v=20261225-1" defer></script>
+  <script src="./sync.js?v=20261225-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -139,10 +140,11 @@
       </div>
     </section>
 
-    <!-- 3D 동선 모형. model.js가 WebGL을 쓸 수 있을 때만 보여 준다. -->
+    <!-- 나흘 동선. 3D 모형은 model.js가 WebGL을 쓸 수 있을 때만, 지도는 map.js가 그린다. -->
     <section class="home-section model" data-model data-day="1" aria-labelledby="model-title" hidden>
       <div class="shell section-title"><h2 id="model-title">모형으로 보는 나흘</h2><p>돌려 보고, 이름을 누르면 그 일정으로 가요</p></div>
-      <div class="shell model-days" role="group" aria-label="모형에 그릴 날짜">
+      <div class="shell model-modes" role="group" aria-label="보는 방법"><button type="button" data-view="3d" aria-pressed="true">3D 모형</button><button type="button" data-view="map" aria-pressed="false">지도</button></div>
+      <div class="shell model-days" role="group" aria-label="동선을 볼 날짜">
         <button type="button" data-model-day="1" data-day="1" aria-pressed="true">1/31 도착</button>
         <button type="button" data-model-day="2" data-day="2" aria-pressed="false">2/1 오사카성</button>
         <button type="button" data-model-day="3" data-day="3" aria-pressed="false">2/2 USJ</button>
@@ -150,6 +152,14 @@
       </div>
       <div class="model-stage"><canvas role="img" aria-label="동선 모형"></canvas><div class="model-labels" data-model-labels></div></div>
       <p class="shell model-note">띄운 선은 전철, 바닥의 점은 걷는 길이에요. 거리와 위치는 보기 쉽게 줄였어요.</p>
+      <div class="map-box" data-map hidden>
+        <div class="shell map-tools" role="group" aria-label="지도에 표시할 곳">
+          <button type="button" data-kind="eat" aria-pressed="true">맛집</button><button type="button" data-kind="shop" aria-pressed="true">쇼핑</button><button type="button" data-kind="see" aria-pressed="true">볼거리</button><button type="button" data-kind="move" aria-pressed="true">역·숙소</button><button type="button" data-map-grow>크게 보기</button>
+        </div>
+        <div class="map-stage" role="region" aria-label="그날 동선 지도"></div>
+        <div class="shell map-foot"><div class="map-info" aria-live="polite"></div><div class="map-steps"><button type="button" data-map-far hidden>공항까지 보기</button><button type="button" data-map-step="-1">이전</button><button type="button" data-map-step="1">다음</button></div></div>
+      </div>
+      <p class="shell model-note map-note" hidden>색 선은 전철 노선, 점선은 걷는 길, 끊긴 검은 선은 택시예요. 작은 점은 다른 맛집 후보, 살 것이 있는 가게, 갈아타는 역이에요. 유니버설 안의 점선은 순서만 이은 것이에요. 휴대폰에서는 두 손가락으로 움직여요. 비가 오지 않는 날의 일정이에요.</p>
     </section>
 
     <section class="shell home-section" aria-labelledby="facts-title">
@@ -198,6 +208,20 @@
       </div>
     </section>
 
+    <section class="home-section places-section" aria-labelledby="shopping-title">
+      <div class="shell section-title"><h2 id="shopping-title">이번에 사 올 것</h2><a href="./shopping.html">가격과 파는 곳 모두 보기</a></div>
+      <div class="places-wrap">
+        <ul class="places">
+          <li><a class="place" href="./shopping.html#montbell"><figure class="ph" data-day="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku,_Osaka.jpg/960px-New_Tsutenkaku,_Osaka.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku,_Osaka.jpg/500px-New_Tsutenkaku,_Osaka.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku,_Osaka.jpg/960px-New_Tsutenkaku,_Osaka.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/New_Tsutenkaku,_Osaka.jpg/1280px-New_Tsutenkaku,_Osaka.jpg 1280w" sizes="(max-width: 760px) 70vw, 300px" alt="맑은 낮, 상점가 지붕 위로 솟은 쓰텐카쿠" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-tower" aria-hidden="true"><b>쓰텐카쿠</b></div></figure><div><span class="when" data-day="2">2/1 월</span><b>몽벨 티셔츠</b><span>덴노지에만 있는 그림</span></div></a></li>
+          <li><a class="place" href="./shopping.html#nintendo"><figure class="ph" data-day="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Osaka_Station_south_gate_building_2017-04-01.jpg/960px-Osaka_Station_south_gate_building_2017-04-01.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Osaka_Station_south_gate_building_2017-04-01.jpg/500px-Osaka_Station_south_gate_building_2017-04-01.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Osaka_Station_south_gate_building_2017-04-01.jpg/960px-Osaka_Station_south_gate_building_2017-04-01.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Osaka_Station_south_gate_building_2017-04-01.jpg/1280px-Osaka_Station_south_gate_building_2017-04-01.jpg 1280w" sizes="(max-width: 760px) 70vw, 300px" alt="오사카역 남쪽에 선 사우스게이트 빌딩, 2017년 모습" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-shop" aria-hidden="true"><b>사우스게이트 빌딩</b></div></figure><div><span class="when" data-day="1">1/31 일</span><b>닌텐도 오사카</b><span>오사카 로고 상품</span></div></a></li>
+          <li><a class="place" href="./shopping.html#starbucks"><figure class="ph" data-day="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/960px-Dotonbori,_Osaka,_at_night,_November_2016.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/500px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/960px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/1280px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Dotonbori,_Osaka,_at_night,_November_2016.jpg/1920px-Dotonbori,_Osaka,_at_night,_November_2016.jpg 1920w" sizes="(max-width: 760px) 70vw, 300px" alt="밤의 도톤보리 강과 에비스바시 쪽 네온 간판" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-shop" aria-hidden="true"><b>도톤보리의 밤</b></div></figure><div><span class="when" data-day="1">1/31 일</span><b>오사카 머그</b><span>스타벅스, 2,800엔</span></div></a></li>
+          <li><a class="place" href="./shopping.html#fragrance"><figure class="ph" data-day="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg/960px-Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg/500px-Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg/960px-Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg/1280px-Umekita_Park_South_Park%2C_Rohto_Heart_Square_Umekita%2C_and_Grand_Green_Osaka_South_Building.jpg 1280w" sizes="(max-width: 760px) 70vw, 300px" alt="잔디 공원과 그랑그린 오사카 남관" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-shop" aria-hidden="true"><b>그랑그린 오사카</b></div></figure><div><span class="when" data-day="1">1/31 일</span><b>내 향수 만들기</b><span>3,000엔부터</span></div></a></li>
+          <li><a class="place" href="./shopping.html#sample"><figure class="ph" data-day="4"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Food_samples_1.jpg/960px-Food_samples_1.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Food_samples_1.jpg/500px-Food_samples_1.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Food_samples_1.jpg/960px-Food_samples_1.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Food_samples_1.jpg/1280px-Food_samples_1.jpg 1280w" sizes="(max-width: 760px) 70vw, 300px" alt="식당 진열장에 놓인 오므라이스와 파르페 모형" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-shop" aria-hidden="true"><b>음식 모형</b></div></figure><div><span class="when" data-day="4">2/3 수</span><b>음식 모형 만들기</b><span>3,480엔</span></div></a></li>
+          <li><a class="place" href="./shopping.html#batondor"><figure class="ph" data-day="4"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Pocky_%283832518108%29.jpg/960px-Pocky_%283832518108%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Pocky_%283832518108%29.jpg/500px-Pocky_%283832518108%29.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Pocky_%283832518108%29.jpg/960px-Pocky_%283832518108%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Pocky_%283832518108%29.jpg/1280px-Pocky_%283832518108%29.jpg 1280w" sizes="(max-width: 760px) 70vw, 300px" alt="색색의 포키 상자가 한 줄로 선 모습" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-shop" aria-hidden="true"><b>글리코 포키</b></div></figure><div><span class="when" data-day="4">2/3 수</span><b>바통도르</b><span>다카시마야, 막대 과자</span></div></a></li>
+          <li><a class="place" href="./shopping.html#tsukigesho"><figure class="ph" data-day="1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg/960px-Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg/500px-Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg/960px-Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg/1280px-Tokyo_-_traditional_sweet_shop_04_%2815785549762%29.jpg 1280w" sizes="(max-width: 760px) 70vw, 300px" alt="토끼 모양 만주가 줄지어 놓인 상자. 다른 가게의 것" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><div class="art ico-shop" aria-hidden="true"><b>만주</b></div></figure><div><span class="when" data-day="1">1/31 일</span><b>쓰키게쇼</b><span>만주 6개, 1,050엔</span></div></a></li>
+        </ul>
+      </div>
+    </section>
     <section class="shell home-section" aria-labelledby="shortcut-title">
       <div class="section-title"><h2 id="shortcut-title">바로 가기</h2></div>
       <div class="shortcuts">
@@ -223,6 +247,6 @@
       </div>
     </section>
   </main>
-  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><nav aria-label="기타"><a href="./food.html">맛집과 가격</a><a href="./say.html">일본어로 보여 주기</a><a href="./tickets.html">티켓 지갑</a><a href="./credits.html">사진 출처</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></nav></footer>
+  <footer class="shell footer"><a href="./">오사카 겨울 가족여행</a><nav aria-label="기타"><a href="./food.html">맛집과 가격</a><a href="./shopping.html">쇼핑 목록</a><a href="./say.html">일본어로 보여 주기</a><a href="./tickets.html">티켓 지갑</a><a href="./credits.html">사진 출처</a><a href="#top">맨 위로 <span aria-hidden="true">↑</span></a></nav></footer>
 </body>
 </html>

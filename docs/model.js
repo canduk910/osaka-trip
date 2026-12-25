@@ -657,10 +657,11 @@
     const scale = Math.min(2, window.devicePixelRatio || 1);
     const width = Math.round(stage.clientWidth * scale);
     const height = Math.round(stage.clientHeight * scale);
-    if (!width || !height || (canvas.width === width && canvas.height === height)) return;
+    if (!width || !height) return;
+    request(); // 지도에서 돌아왔을 때는 크기가 같아도 이름표 자리를 다시 잡는다
+    if (canvas.width === width && canvas.height === height) return;
     canvas.width = width;
     canvas.height = height;
-    request();
   };
 
   /* ───── 시작 ───── */

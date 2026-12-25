@@ -176,7 +176,9 @@
       button.append(...item.childNodes);
       item.append(button);
       button.addEventListener('click', () => {
-        const line = new SpeechSynthesisUtterance(item.querySelector('[lang="ja"]').textContent);
+        const words = item.querySelector('[lang="ja"]').cloneNode(true);
+        for (const reading of words.querySelectorAll('rt')) reading.remove(); // 한자 위에 적은 읽는 법까지 두 번 읽지 않게 한다
+        const line = new SpeechSynthesisUtterance(words.textContent);
         Object.assign(line, { voice, lang: 'ja-JP', rate: .8 });
         line.onstart = () => button.classList.add('is-on');
         line.onend = line.onerror = () => button.classList.remove('is-on');
