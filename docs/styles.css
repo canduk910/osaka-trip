@@ -869,7 +869,7 @@ details[open] summary { margin-bottom: 8px; }
   .places-page:not(:has(.sight:target)) .sights { display: none; }
   .places-page:not(:has(.sight:target)) .sight, .sight:target { display: block; }
   .sight + .sight { margin-top: 28px; }
-  .sight .ph, .sight-next, .castle-model { display: none !important; }
+  .sight .ph, .food-ph, .sight-next, .castle-model { display: none !important; }
   .sight h1 { font-size: 1.7rem; }
   .sight-see { margin-top: 12px; gap: 8px; }
   .sight-see h2, .sight-one b, .sight-one em { font-size: 1.05rem; }
@@ -882,9 +882,57 @@ details[open] summary { margin-bottom: 8px; }
   .memory { break-inside: avoid; }
 }
 
+/* ───── 맛집 ───── */
+/* 상자와 선 없이 사진, 큰 가게 이름, 오른쪽에 맞춘 값으로만 나눈다. 메뉴는 docs/say.html의 주문 화면과 값이 같아야 한다 */
+.food-day { padding-top: clamp(64px, 11vw, 112px); }
+.food-day h2 { color: var(--day); font-size: clamp(2.8rem, 13vw, 4.6rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; }
+.food-day h2 small { font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
+.food-day > header p { margin-top: 12px; font-size: 1.08rem; text-wrap: pretty; }
+.food-meal { margin-top: 48px; }
+.food-meal h3 { color: var(--day); font-size: 1.15rem; font-weight: 800; }
+.food-meal h3 small { margin-left: 4px; color: var(--slate); font-size: .95rem; font-weight: 600; letter-spacing: 0; }
+.food-shop { margin-top: 18px; }
+.food-shop + .food-shop { margin-top: 52px; }
+.food-shop h4 { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; }
+.food-shop h4 [lang="ja"] { display: block; margin-top: 6px; color: var(--slate); font-size: .92rem; font-weight: 500; line-height: 1.4; }
+.food-where { margin-top: 4px; font-weight: 700; }
+.food-shop h4 ~ p:not([class]) { margin-top: 8px; text-wrap: pretty; }
+.food .menu { margin-top: 20px; gap: 14px; }
+.food .menu b { font-size: 1.05rem; }
+.food .menu em { font-size: 1.12rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.food-sum { margin-top: 22px; color: var(--slate); font-size: .92rem; }
+.food-sum b { display: block; color: var(--ink); font-size: 1.45rem; font-weight: 800; letter-spacing: -.04em; }
+.food-links { margin-top: 14px; }
+.food-links a { margin: 0 12px 0 -6px; color: var(--ink); font-size: .98rem; font-weight: 700; }
+.food-src { margin-top: 0; color: var(--slate); font-size: .84rem; }
+.food-ph { margin-bottom: 18px; display: grid; gap: 3px; }
+.food-ph .ph .credit { white-space: normal; border-radius: 11px; }
+.food-ph[data-two] { grid-template-columns: 3fr 2fr; }
+.food-ph[data-two] .ph { aspect-ratio: auto; height: clamp(230px, 64vw, 400px); }
+.food-more { margin-top: 20px; }
+.food-shop + .food-more { margin-top: 36px; }
+.food-more + .food-more { margin-top: 0; }
+.food-more summary { font-size: 1.08rem; }
+.food-more small { margin-left: 4px; color: var(--slate); font-size: .88rem; font-weight: 500; }
+.food-more[open] { padding-bottom: 28px; }
+.food-more[open] > summary { color: var(--ink); font-weight: 800; }
+.meals-more { margin-top: 14px; }
+.meals-more a { display: inline-block; padding-block: 10px; font-weight: 700; }
+.food-day > .panel-links { margin-top: 36px; }
+@media (max-width: 760px) {
+  .food-ph { margin-inline: calc(-1 * var(--gut)); }
+  .food-ph .ph { border-radius: 0; }
+}
+@media (min-width: 761px) {
+  .food-shop.has-ph { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 64px); align-items: start; }
+  .food-shop.has-ph + .food-shop, .food-shop + .food-shop.has-ph { margin-top: 72px; }
+  .food-shop:not(.has-ph), .food-more { max-width: 34rem; }
+  .food-ph { margin-bottom: 0; }
+}
+
 /* ───── 일본어로 보여 주기 ───── */
 /* 선과 상자 없이 큰 글자와 여백으로만 나눈다. 일본어는 일본 글꼴로 그려야 한자 모양이 바르다 */
-.say [lang="ja"], .say-big { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
+.say [lang="ja"], .food [lang="ja"], .say-big { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; letter-spacing: 0; }
 .nb { white-space: nowrap; }
 .say .page-cover { margin-bottom: 0; }
 .say .page-cover h1 + p { margin-top: 14px; color: var(--slate); }

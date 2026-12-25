@@ -122,7 +122,7 @@
       drop: 2, short: '30분만 보고 나와요' },
     { id: 'd1-dotonbori', day: 1, time: '17:30~19:15', start: '17:30', end: '19:15', title: '도톤보리 저녁과 호젠지', mapUrl: map('imai'),
       look: ['커다란 게의 다리가 움직이는지 봐요', 'dotonbori'],
-      short: '이마이 줄이 25분을 넘으면 551 본점에서 만두를 포장해 숙소에서 먹어요. 본점 지도는 자세히에 있어요',
+      short: '이마이 줄이 25분을 넘으면 551 본점에서 만두를 포장해 숙소에서 먹어요. 앉아서 먹으려면 치보나 하리주로 가요',
       rain: { title: '난바CITY 시로키츠네에서 저녁', note: '다이마루 지하에서 미도스지선을 한 정거장 타고 난바로 와요. 숙소와 이어진 난바CITY 남관 1층이고 주문은 21:15까지예요. 아이와 어른 것은 시로키츠네 메뉴에서 골라요. 점심을 여기서 먹었으면 본관 지하 1층 사치후쿠야로 가요.', noteLink: ['시로키츠네 메뉴', './say.html#order-shiro'], mapUrl: map('shiro'), routes: [train(null, 'shiro', '지금 있는 곳 → 시로키츠네')] },
       routes: [walk('daimaru', 'ebisu', '다이마루 → 도톤보리 에비스바시'), walk('ebisu', 'hozenji', '에비스바시 → 호젠지')] },
     { id: 'd1-rest', day: 1, time: '19:15 이후', start: '19:15', title: '숙소에서 쉬기', mapUrl: map('namba'),

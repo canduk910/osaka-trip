@@ -10,12 +10,12 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./styles.css?v=20261224-4">
-  <script src="./schedule.js?v=20261224-4" defer></script>
-  <script src="./checks.js?v=20261224-4" defer></script>
-  <script src="./guide.js?v=20261224-4" defer></script>
-  <script src="./sync.js?v=20261224-4" defer></script>
-  <script src="./say.js?v=20261224-4" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261224-5">
+  <script src="./schedule.js?v=20261224-5" defer></script>
+  <script src="./checks.js?v=20261224-5" defer></script>
+  <script src="./guide.js?v=20261224-5" defer></script>
+  <script src="./sync.js?v=20261224-5" defer></script>
+  <script src="./say.js?v=20261224-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -135,17 +135,19 @@
 
     <section id="order" aria-labelledby="order-title">
       <h2 id="order-title">주문</h2>
-      <p class="say-note"><span class="press-hint">가게를 누르면 메뉴가 나와요. </span><span data-say-hint hidden>개수를 고르면 한 화면에 모아 보여 줘요. </span>가격은 12월 23일에 본 것이라 다를 수 있어요. 알레르기가 있으면 <a href="#say-allergy">재료를 확인해 달라는 문장</a>도 꼭 보여 줘요.</p>
+      <p class="say-note"><span class="press-hint">가게를 누르면 메뉴가 나와요. </span><span data-say-hint hidden>개수를 고르면 한 화면에 모아 보여 줘요. </span>가격은 12월 24일에 본 것이라 다를 수 있어요. 알레르기가 있으면 <a href="#say-allergy">재료를 확인해 달라는 문장</a>도 꼭 보여 줘요.</p>
       <div class="say-days">
         <section data-day="1" aria-labelledby="order-1">
           <h3 id="order-1">1월 31일</h3>
           <details id="order-shiro">
             <summary><b>시로키츠네</b> <small>점심을 바꿀 때, 비 오는 날</small></summary>
-            <p class="say-shop"><span lang="ja"><span>白狐</span></span> 난바CITY 남관 1층이에요. 지금 값은 미확인이에요. 2024~2026년 손님 사진과 기사에서는 어린이 세트 748엔, 닭튀김 우동 1,078엔이었어요.</p>
+            <p class="say-shop"><span lang="ja"><span>白狐</span></span> 난바CITY 남관 1층이에요.</p>
             <ul class="menu">
-            <li><b>어린이 세트 <span lang="ja"><span>こぎつね<wbr>定食</span></span></b><p>작은 우동과 밥, 주스에 장난감이 따라와요. 몇 살까지인지는 미확인이니 <a href="#say-kids">어린이 메뉴를 시킬 수 있는지</a> 물어봐요.</p></li>
-            <li><b>닭튀김 우동 <span lang="ja"><span>鶏天<wbr>うどん<wbr>（単品）</span></span></b><p>우동 위에 닭튀김을 올려요.</p></li>
-            <li><b>큰 새우튀김덮밥 <span lang="ja"><span>天然<wbr>大海老<wbr>天丼</span></span></b><p>이 집의 대표 메뉴예요.</p></li>
+            <li><b>어린이 세트 <span lang="ja"><span>こぎつね<wbr>定食</span></span></b><em>638엔</em><p>초등학생까지예요. 장난감까지 받으면(おもちゃ有り) 748엔이에요.</p></li>
+            <li><b>키츠네우동 <span lang="ja"><span>きつね<wbr>うどん</span></span></b><em>968엔</em></li>
+            <li><b>닭고기달걀덮밥과 작은 우동 <span lang="ja"><span>親子丼と<wbr>小うどん<wbr>定食</span></span></b><em>1,463엔</em></li>
+            <li><b>닭튀김 우동 <span lang="ja"><span>鶏天うどん<wbr>（単品）</span></span></b><em>1,078엔</em><p>차가운 우동이에요.</p></li>
+            <li><b>새우튀김 우동 <span lang="ja"><span>天ぷらうどん<wbr>（上）</span></span></b><em>1,628엔</em></li>
             </ul>
           </details>
           <details id="order-imai">
@@ -161,7 +163,39 @@
             <summary><b>551 호라이</b> <small>저녁 줄이 길 때</small></summary>
             <p class="say-shop"><span lang="ja"><span>551蓬莱</span></span></p>
             <ul class="menu">
-            <li data-unit="箱"><b>돼지고기 만두 4개들이 <span lang="ja"><span>豚まん<wbr>（4コ入り）</span></span></b><em>1,000엔</em><p>유니버설 시티워크점 가격이에요.</p></li>
+            <li data-unit="箱"><b>돼지고기 만두 4개들이 <span lang="ja"><span>豚まん<wbr>（4コ入り）</span></span></b><em>1,000엔</em></li>
+            <li data-unit="箱"><b>돼지고기 만두 2개들이 <span lang="ja"><span>豚まん<wbr>（2コ入り）</span></span></b><em>500엔</em></li>
+            </ul>
+          </details>
+          <details id="order-sachi">
+            <summary><b>사치후쿠야 카페</b> <small>점심</small></summary>
+            <p class="say-shop"><span lang="ja"><span>さち福やCAFE</span></span> 난바CITY 본관 지하 1층이에요. 야후 지도에 손님이 올린 값이고 날짜가 없어요.</p>
+            <ul class="menu">
+            <li><b>닭튀김 정식 <span lang="ja"><span>鶏の<wbr>黄金唐揚<wbr>定食</span></span></b><em>1,300엔</em></li>
+            <li><b>햄버그 정식 <span lang="ja"><span>和風おろし<wbr>バーグ<wbr>定食</span></span></b><em>1,300엔</em><p>간 무를 올려요.</p></li>
+            <li><b>치킨난반 정식 <span lang="ja"><span>チキン南蛮と<wbr>たっぷり温野菜<wbr>定食</span></span></b><em>1,350엔</em><p>새콤달콤한 닭튀김에 타르타르소스예요.</p></li>
+            <li><b>갓 구운 달걀말이 <span lang="ja"><span>焼きたて<wbr>玉子焼</span></span></b><em>380엔</em></li>
+            </ul>
+          </details>
+          <details id="order-chibo">
+            <summary><b>치보 도톤보리빌딩점</b> <small>저녁 줄이 길 때</small></summary>
+            <p class="say-shop"><span lang="ja"><span>千房 道頓堀ビル店</span></span> 이마이에서 2~3분예요. 가게 공식 값이에요.</p>
+            <ul class="menu">
+            <li data-unit="枚"><b>돼지고기 오코노미야키 <span lang="ja"><span>豚玉</span></span></b><em>1,280엔</em></li>
+            <li data-unit="枚"><b>여러 재료를 넣은 믹스 <span lang="ja"><span>ミックス焼</span></span></b><em>1,650엔</em></li>
+            <li data-unit="枚"><b>도톤보리야키 곱빼기 <span lang="ja"><span>道頓堀焼<wbr>（大盛）</span></span></b><em>2,250엔</em><p>나눠 먹기 좋은 크기예요.</p></li>
+            <li><b>돼지고기 야키소바 <span lang="ja"><span>豚焼そば</span></span></b><em>1,280엔</em></li>
+            <li><b>돼지고기 달걀말이 <span lang="ja"><span>とんぺい焼</span></span></b><em>780엔</em></li>
+            </ul>
+          </details>
+          <details id="order-harijyu">
+            <summary><b>하리주 카레숍</b> <small>저녁 줄이 길 때</small></summary>
+            <p class="say-shop"><span lang="ja"><span>はり重 カレーショップ</span></span> 도톤보리 서쪽 끝예요. 가게 공식 값이에요.</p>
+            <ul class="menu">
+            <li><b>하이라이스 <span lang="ja"><span>ハヤシ<wbr>ライス</span></span></b><em>1,540엔</em><p>맵지 않아 아이에게 무난해요.</p></li>
+            <li><b>카레라이스 <span lang="ja"><span>カレー<wbr>ライス</span></span></b><em>990엔</em><p>얼마나 매운지는 미확인이에요.</p></li>
+            <li><b>비프커틀릿 카레 <span lang="ja"><span>ビーフカツ<wbr>カレー</span></span></b><em>1,540엔</em></li>
+            <li><b>민스커틀릿 <span lang="ja"><span>ミンチカツ</span></span></b><em>1,210엔</em></li>
             </ul>
           </details>
         </section>
@@ -173,6 +207,9 @@
             <ul class="menu">
             <li data-unit="枚"><b>파이차, 파이 반죽 피자 <span lang="ja"><span>パイッツァ</span></span></b><em>1,600~2,200엔</em><p>샐러드와 수프가 함께 나와요. 종류는 메뉴판에서 가리켜요. <span lang="ja">半熟卵</span>이 적힌 것은 달걀이 덜 익었어요.</p></li>
             <li><b>키즈 플레이트 <span lang="ja"><span>キッズ<wbr>プレート</span></span></b><em>880엔</em><p>베이컨 파스타, 감자튀김, 소시지, 샐러드, 과일이에요. 몇 살까지인지는 미확인이니 <a href="#say-kids">어린이 메뉴를 시킬 수 있는지</a> 물어봐요.</p></li>
+            <li data-unit="枚"><b>베이컨과 반숙 달걀 파이차 <span lang="ja"><span>ベーコンと<wbr>半熟卵の<wbr>パイッツァ</span></span></b><em>1,600엔</em><p>달걀이 덜 익어서 어른이 먹어요.</p></li>
+            <li data-unit="枚"><b>네 가지 치즈 파이차 <span lang="ja"><span>クワトロ<wbr>フォルマッジョ</span></span></b><em>2,200엔</em></li>
+            <li><b>파스타 런치 <span lang="ja"><span>パスタ<wbr>ランチ</span></span></b><em>1,550엔</em></li>
             </ul>
           </details>
           <details id="order-doria">
@@ -182,6 +219,8 @@
             <li><b>콘버터 도리아 <span lang="ja"><span>コーンバター<wbr>ドリア</span></span></b><em>440엔</em><p>10세 이하 어린이 메뉴예요. 식기 쉬운 그릇에 담아 주스와 함께 나와요.</p></li>
             <li><b>키즈 도리아 플레이트 <span lang="ja"><span>キッズ<wbr>ドリア<wbr>プレート</span></span></b><em>660엔</em><p>치킨과 소시지가 함께 나와요.</p></li>
             <li><b>닭고기 풋콩 치즈크림 도리아 <span lang="ja"><span>チキンと枝豆の<wbr>チーズクリーム<wbr>ドリア</span></span></b><em>1,089엔</em></li>
+            <li><b>미트소스 도리아 <span lang="ja"><span>濃厚<wbr>ミートソース<wbr>ドリア</span></span></b><em>1,221엔</em></li>
+            <li><b>새우 모차렐라 도리아 <span lang="ja"><span>海老と<wbr>モッツァレラの<wbr>ドリア</span></span></b><em>1,496엔</em></li>
             </ul>
           </details>
           <details id="order-sennariya">
@@ -190,11 +229,13 @@
             <ul class="menu">
             <li><b>믹스주스 M <span lang="ja"><span>ミックス<wbr>ジュース<wbr>（M）</span></span></b><em>750엔</em><p>우유가 들어가요.</p></li>
             <li><b>믹스주스 L <span lang="ja"><span>ミックス<wbr>ジュース<wbr>（L）</span></span></b><em>950엔</em></li>
+            <li><b>푸딩 아라모드 <span lang="ja"><span>プリン<wbr>アラモード</span></span></b><em>980엔</em><p>푸딩에 과일과 크림을 올려요.</p></li>
+            <li><b>옛날 푸딩 <span lang="ja"><span>レトロ<wbr>プリン</span></span></b><em>700엔</em></li>
             </ul>
           </details>
           <details id="order-nabeya">
             <summary><b>나베야</b> <small>저녁</small></summary>
-            <p class="say-shop"><span lang="ja"><span>すき焼・鍋物 なべや</span></span> 냄비가 한 사람 앞에 하나씩 나와요. 손님 사진 속 값은 730~1,300엔이고 지금 값은 미확인이에요. 현금만 받아요.</p>
+            <p class="say-shop"><span lang="ja"><span>すき焼・鍋物 なべや</span></span> 냄비가 한 사람 앞에 하나씩 나와요. 가게가 알린 값은 없어요. 손님 글에서는 소고기가 1,150엔(2026년 2월), 닭고기가 1,130엔(2023년쯤)이었어요. 음료는 한 사람이 하나씩 시키고 현금만 받아요.</p>
             <ul class="menu">
             <li><b>소고기 스키야키 <span lang="ja"><span>牛肉<wbr>すき焼き</span></span></b><p>날달걀이 나오면 아이 것은 찍어 먹지 말고 냄비에 넣어 완전히 익혀요.</p></li>
             <li><b>돼지고기 스키야키 <span lang="ja"><span>豚肉<wbr>すき焼き</span></span></b></li>
@@ -211,6 +252,9 @@
             <li data-unit="本"><b>옥수수 꼬치 <span lang="ja"><span>トウモロコシ</span></span></b><em>165엔</em></li>
             <li data-unit="本"><b>소고기 꼬치 <span lang="ja"><span>名物<wbr>串かつ<wbr>（牛）</span></span></b><em>165엔</em></li>
             <li><b>볶음밥 <span lang="ja"><span>下町の<wbr>チャーハン</span></span></b><em>638엔</em></li>
+            <li><b>꼬치 모둠 10개 <span lang="ja"><span>おまかせ<wbr>盛り合わせ</span></span></b><em>1,738엔</em></li>
+            <li><b>오므라이스 <span lang="ja"><span>オムライス</span></span></b><em>858엔</em></li>
+            <li><b>키츠네우동 <span lang="ja"><span>きつね<wbr>うどん</span></span></b><em>638엔</em></li>
             </ul>
           </details>
         </section>
@@ -233,6 +277,9 @@
             <li><b>버터맥주 <span lang="ja"><span>バタービール<wbr>（マグカップ<wbr>なし）</span></span></b><em>900엔</em><p>알코올이 없고 많이 달아요. 기념 머그까지 받으면 1,500엔이에요.</p></li>
             <li><b>버터맥주 푸딩 <span lang="ja"><span>バタービール・<wbr>プディング</span></span></b><em>800엔</em></li>
             <li><b>샌드위치 키즈 플레이트 <span lang="ja"><span>サンドウィッチ・<wbr>キッズ<wbr>プレート</span></span></b><em>1,800엔</em><p>11세까지 주문할 수 있어요.</p></li>
+            <li><b>피시앤칩스 <span lang="ja"><span>フィッシュ＆<wbr>チップス</span></span></b><em>2,600엔</em></li>
+            <li><b>돼지 립 <span lang="ja"><span>ポークリブ</span></span></b><em>2,600엔</em></li>
+            <li><b>훈제 치킨과 셰퍼드 파이 <span lang="ja"><span>ロティサリー・<wbr>スモークチキン＆<wbr>シェパーズパイ</span></span></b><em>3,000엔</em></li>
             </ul>
           </details>
           <details id="order-aizuya">
@@ -247,6 +294,35 @@
             <p class="say-shop"><span lang="ja"><span>大阪アメリカ村 甲賀流</span></span></p>
             <ul class="menu">
             <li><b>소스 마요 타코야키 9개 <span lang="ja"><span>ソースマヨ<wbr>（9個）</span></span></b><em>630엔</em></li>
+            <li><b>모둠 16개 <span lang="ja"><span>タコパ<wbr>プレート</span></span></b><em>1,300엔</em></li>
+            </ul>
+          </details>
+          <details id="order-kinopio">
+            <summary><b>키노피오 카페</b> <small>닌텐도 월드</small></summary>
+            <p class="say-shop"><span lang="ja"><span>キノピオ・カフェ</span></span> 닌텐도 월드이에요. 유니버설 공식 값이에요.</p>
+            <ul class="menu">
+            <li><b>햄버거 키즈 세트 <span lang="ja"><span>ハンバーガー・<wbr>キッズセット</span></span></b><em>1,800엔</em><p>만 11세까지예요.</p></li>
+            <li><b>마리오 버거 <span lang="ja"><span>マリオ・<wbr>バーガー</span></span></b><em>2,600엔</em></li>
+            <li><b>오므라이스와 새우 크림조림 <span lang="ja"><span>シェフ特製<wbr>オムライス</span></span></b><em>2,500엔</em></li>
+            <li><b>버섯 피자볼 <span lang="ja"><span>スーパーキノコ・<wbr>ピッツァボウル</span></span></b><em>1,900엔</em></li>
+            </ul>
+          </details>
+          <details id="order-cwdoria">
+            <summary><b>고베 모토마치 도리아</b> <small>저녁</small></summary>
+            <p class="say-shop"><span lang="ja"><span>神戸元町ドリア</span></span> 시티워크 5층이에요. 시티워크 공식 값이에요.</p>
+            <ul class="menu">
+            <li><b>어린이 오므도리아 <span lang="ja"><span>お子様<wbr>オムドリア</span></span></b><em>495엔</em></li>
+            <li><b>새우 모차렐라 도리아 <span lang="ja"><span>海老とモッツァレラの<wbr>イセエビ風味<wbr>クリームドリア</span></span></b><em>1,518엔</em></li>
+            <li><b>네 가지 치즈 도리아 <span lang="ja"><span>クアトロ<wbr>フォルマッジ<wbr>ドリア</span></span></b><em>1,826엔</em></li>
+            </ul>
+          </details>
+          <details id="order-shinobu">
+            <summary><b>시노부안</b> <small>저녁</small></summary>
+            <p class="say-shop"><span lang="ja"><span>しのぶ庵</span></span> 시티워크 5층이에요. 시티워크 공식 값이에요.</p>
+            <ul class="menu">
+            <li><b>튀김과 차가운 소바 <span lang="ja"><span>天ざる蕎麦</span></span></b><em>1,408엔</em></li>
+            <li><b>돈가스 달걀 정식 <span lang="ja"><span>カツの<wbr>玉子とじ<wbr>御膳</span></span></b><em>1,518엔</em></li>
+            <li><b>고기 소바 <span lang="ja"><span>肉盛り<wbr>つけ蕎麦</span></span></b><em>1,298엔</em></li>
             </ul>
           </details>
         </section>
@@ -267,6 +343,43 @@
             <p class="say-shop"><span lang="ja"><span>りくろー<wbr>おじさんの店</span></span></p>
             <ul class="menu">
             <li><b>갓 구운 치즈케이크 한 판 <span lang="ja"><span>焼きたて<wbr>チーズケーキ 6号</span></span></b><em>1,165엔</em><p>지름 18cm예요. 바닥에 건포도가 있어요. 칼은 따로 달라고 해요(10엔). <span lang="ja">ナイフを1本ください。</span></p></li>
+            </ul>
+          </details>
+          <details id="order-maru">
+            <summary><b>마루후쿠 커피점</b> <small>아침</small></summary>
+            <p class="say-shop"><span lang="ja"><span>丸福珈琲店 千日前本店</span></span> 숙소에서 걸어서 13분쯤예요. 구루나비에 적힌 값이고 날짜와 세금 표시가 없어요.</p>
+            <ul class="menu">
+            <li><b>핫케이크 <span lang="ja"><span>ホット<wbr>ケーキ</span></span></b><em>800엔</em></li>
+            <li data-unit="杯"><b>블렌드 커피 <span lang="ja"><span>ブレンド<wbr>珈琲</span></span></b><em>630엔</em><p>730엔이라는 기사도 있어요.</p></li>
+            </ul>
+          </details>
+          <details id="order-kyk">
+            <summary><b>돈가스 KYK</b> <small>점심 줄이 길 때</small></summary>
+            <p class="say-shop"><span lang="ja"><span>とんかつKYK 南海店</span></span> 난바CITY 지하 1층, 자유헌에서 6분쯤예요. 가게 공식 값이에요.</p>
+            <ul class="menu">
+            <li><b>돈가스 모둠 점심 <span lang="ja"><span>KYK<wbr>ミックス<wbr>ランチ</span></span></b><em>1,350엔</em><p>평일 14:00까지예요.</p></li>
+            <li><b>안심과 새우튀김 점심 <span lang="ja"><span>ヘレひとくちかつと<wbr>海老フライ<wbr>ランチ</span></span></b><em>1,380엔</em><p>평일 14:00까지예요.</p></li>
+            <li><b>어린이 돈가스 <span lang="ja"><span>ジュニア<wbr>とんかつ膳</span></span></b><em>980엔</em><p>초등학생까지이고 주스와 장난감이 있어요.</p></li>
+            <li><b>키즈 플레이트 <span lang="ja"><span>キッズ<wbr>プレート</span></span></b><em>680엔</em><p>초등학생까지예요.</p></li>
+            </ul>
+          </details>
+          <details id="order-kamukura">
+            <summary><b>가무쿠라</b> <small>공항 저녁</small></summary>
+            <p class="say-shop"><span lang="ja"><span>神座Premium</span></span> 보안검색 뒤 2층 푸드코트예요. 2026년 5월에 문을 열 때 값이에요.</p>
+            <ul class="menu">
+            <li><b>차슈 달걀 라멘 <span lang="ja"><span>チャーシュー<wbr>煮玉子<wbr>ラーメン</span></span></b><em>2,000엔</em></li>
+            <li><b>닭 차슈 라멘 <span lang="ja"><span>鶏チャーシュー<wbr>ラーメン</span></span></b><em>3,290엔</em></li>
+            </ul>
+          </details>
+          <details id="order-onigiri">
+            <summary><b>오니기리버거</b> <small>공항에서 늦었을 때</small></summary>
+            <p class="say-shop"><span lang="ja"><span>OnigiriBurger</span></span> 같은 층, 포장이에요. 가게 공식 값이고 세금 표시가 없어요.</p>
+            <ul class="menu">
+            <li><b>기본 오니기리버거 <span lang="ja"><span>おにぎり<wbr>バーガー</span></span></b><em>500엔</em></li>
+            <li><b>참치마요 <span lang="ja"><span>ツナマヨ</span></span></b><em>600엔</em></li>
+            <li><b>큰 새우 <span lang="ja"><span>ぷりぷり<wbr>大エビ</span></span></b><em>1,200엔</em></li>
+            <li><b>소고기 바비큐 <span lang="ja"><span>阿波黒牛<wbr>BBQ焼肉</span></span></b><em>1,500엔</em></li>
+            <li><b>된장국 <span lang="ja"><span>味噌汁</span></span></b><em>200엔</em></li>
             </ul>
           </details>
         </section>
