@@ -22,7 +22,7 @@ python3 -m http.server 8000 --directory docs
 node --test tests/*.test.mjs
 ```
 
-`docs/tickets.html`은 오프라인 티켓 지갑 페이지입니다. 티켓 원본 파일(PDF, JPEG, PNG)을 파일 선택기로 등록해 이 기기 브라우저의 IndexedDB에 저장하고, 서비스 워커가 지갑 화면을 캐시해 첫 방문 뒤 비행기 모드에서도 열 수 있게 합니다. 홈·일정·여행지·맛집·교통·준비·캐릭터 페이지는 지갑과 다른 캐시에 저장합니다. 티켓은 종류별로 모여 화면 가득 넘겨 보고, 삭제는 '파일 관리와 삭제' 안에만 있습니다. 실제 티켓 파일은 저장소에 넣지 마세요.
+`docs/tickets.html`은 오프라인 티켓 지갑 페이지입니다. 티켓 원본 파일(PDF, JPEG, PNG)을 파일 선택기로 등록해 이 기기 브라우저의 IndexedDB에 저장하고, 서비스 워커가 지갑 화면을 캐시해 첫 방문 뒤 비행기 모드에서도 열 수 있게 합니다. 홈·일정·여행지·맛집·쇼핑·교통·준비·캐릭터 페이지는 지갑과 다른 캐시에 저장합니다. 티켓은 종류별로 모여 화면 가득 넘겨 보고, 삭제는 '파일 관리와 삭제' 안에만 있습니다. 실제 티켓 파일은 저장소에 넣지 마세요.
 
 ## 준비할 때 기능
 
@@ -55,6 +55,7 @@ node --test tests/*.test.mjs
 | `docs/itinerary.html` | 4일 상세 일정 |
 | `docs/places.html` | 여행지 아홉 곳에서 볼 것과 아이에게 읽어 줄 이야기. 주소 끝의 `#castle`처럼 한 곳만 보이고, 없으면 목록이 보임(CSS `:target`) |
 | `docs/food.html` | 맛집: 날짜와 끼니별 식당, 메뉴와 가격, 셋이 먹는 값. 같은 메뉴는 `docs/say.html`과 값이 같아야 함(테스트로 확인) |
+| `docs/shopping.html` | 쇼핑: 종류별 상품, 파는 곳, 한정 여부, 값. 가게를 바꾸면 `docs/map.js`의 쇼핑 거점도 고침(테스트로 확인) |
 | `docs/transport.html` | 공항·시내 교통, 시간표, 지연 시 대안 |
 | `docs/checklist.html` | 출발 전 체크리스트 |
 | `docs/characters.html` | 캐릭터 가게와 루쿠아 정리권 안내 |
@@ -65,6 +66,7 @@ node --test tests/*.test.mjs
 | `docs/schedule.js` | 일정·준비 데이터와 지금·다음 계산 |
 | `docs/checks.js`, `docs/today.js` | 체크 저장, 지금·다음과 완료 표시, 늦었어요, 비 오는 날, 오늘의 발견 |
 | `docs/model.js` | 홈의 3D 동선 모형(라이브러리 없이 WebGL, 지원하지 않는 기기에서는 숨김) |
+| `docs/map.js` | 홈의 지도. 날짜별 거점 좌표와 길, 맛집과 쇼핑 표시. 처음 고를 때 `leaflet.js`(1.9.4, 수정하지 않음)를 불러오고 국토지리원 타일을 씀 |
 | `docs/castle.js` | 여행지 화면의 3D 천수각(라이브러리 없이 WebGL, 지원하지 않는 기기에서는 숨김) |
 | `docs/sync.js`, `docs/family.js` | 가족 시트와 체크 맞추기, 연결 화면 |
 | `design/`, `apps-script/` | 설계 문서, 가족 공유 스크립트와 [연결 안내](apps-script/README.md) |
@@ -91,7 +93,7 @@ node --test tests/*.test.mjs
 ## 고칠 때 지킬 것
 
 - **개인정보를 넣지 않습니다.** 저장소와 사이트가 모두 공개입니다. 티켓 원본, QR, 예약번호, 승객 이름, 숙소 이름, 연락처, 가족용 링크와 암호는 커밋하지 않습니다. `docs/`에 둔 파일은 문서(`.md`)까지 그대로 웹에 공개됩니다. PDF는 `.gitignore`로 막아 두었습니다.
-- **일정은 여러 페이지에 겹쳐 있습니다.** 시각이나 장소를 바꾸면 홈·일정·교통·준비·캐릭터 페이지와 `docs/schedule.js`를 함께 고치고 테스트를 돌립니다. 가게나 동선이 바뀌면 `docs/say.html`과 `docs/model.js`도 봅니다.
+- **일정은 여러 페이지에 겹쳐 있습니다.** 시각이나 장소를 바꾸면 홈·일정·교통·준비·캐릭터 페이지와 `docs/schedule.js`를 함께 고치고 테스트를 돌립니다. 가게나 동선이 바뀌면 `docs/say.html`과 `docs/model.js`, `docs/map.js`도 봅니다.
 - **구글맵 링크는 장소 ID로 겁니다.** 장소와 경로는 `docs/schedule.js`의 `PLACES`에서 만들고 `docs/itinerary.html`과 같아야 합니다(테스트로 확인). 숙소 이름은 넣지 않고 난카이 난바역을 출발·도착점으로 씁니다.
 - **캐시 버전을 올립니다.** CSS나 JS를 바꾸면 HTML의 `?v=` 값을 올리고, 지갑이 쓰는 파일(`tickets.html`, `tickets.js`, `guide.js`, `styles.css`, `assets/favicon.png`)이나 안내 페이지 파일(`docs/sw.js`의 `GUIDE_FILES`)이면 `docs/sw.js`의 `VERSION`도 올립니다.
 - **디자인은 심플하게 유지합니다.** 새 박스, 테두리, 배경색을 더하지 않고 여백, 글자 크기, 시간표의 점으로 구분합니다.
