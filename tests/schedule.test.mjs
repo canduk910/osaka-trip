@@ -596,3 +596,9 @@ test('맛집과 쇼핑의 모든 가게는 찾기의 종류에 들어 있고, �
   }
   assert.ok(read('sw.js').includes("'finder.js'"));
 });
+
+test('쇼핑의 모든 가게에 실제 상품 사진을 볼 수 있는 링크가 있다', () => {
+  const shops = read('shopping.html').match(/<article class="food-shop[\s\S]*?<\/article>/g);
+  assert.ok(shops.length);
+  for (const shop of shops) assert.match(shop, /class="food-links">.*href="https:\/\/[^"]+" aria-label="[^"]+ 사진">[^<]+사진 ↗<\/a>/, shop.match(/id="([^"]+)"/)[1]);
+});

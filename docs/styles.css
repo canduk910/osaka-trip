@@ -979,6 +979,7 @@ details[open] summary { margin-bottom: 8px; }
 .food-sum b { display: block; color: var(--ink); font-size: 1.45rem; font-weight: 800; letter-spacing: -.04em; }
 .food-links { margin-top: 14px; }
 .food-links a { margin: 0 12px 0 -6px; color: var(--ink); font-size: .98rem; font-weight: 700; }
+.food-links a:first-child:not(.meal-map) { margin-left: 0; }
 .food-src { margin-top: 0; color: var(--slate); font-size: .84rem; }
 .food-ph { margin-bottom: 18px; display: grid; gap: 3px; }
 .food-ph .ph .credit { white-space: normal; border-radius: 11px; }
